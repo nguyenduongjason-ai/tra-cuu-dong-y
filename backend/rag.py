@@ -1,6 +1,8 @@
 from backend.schemas import AskResponse
 from backend.vector_store import search
 from backend.ollama_client import chat_ollama
+from backend.prompts import PROMPT_THEO_CHE_DO
+from backend.redflag import kiem_tra_cap_cuu
 
 def ask_rag(cau_hoi: str, che_do: str) -> AskResponse:
     """
@@ -13,6 +15,18 @@ def ask_rag(cau_hoi: str, che_do: str) -> AskResponse:
     Returns:
         AskResponse: Kết quả trả lời
     """
+    # Kiểm tra cảnh báo cấp cứu trước
+    if kiem_tra_cap_cuu(cau_hoi):
+        return AskResponse(
+            cau_tra_loi="Đây có thể là dấu hiệu nguy hiểm. Hãy đi bệnh viện ngay hoặc gọi 115.",
+            nguon=[],
+            can_hoi_them=False,
+            canh_bao_cap_cuu=True
+        )
+    
+    # Xác định prompt theo chế độ
+    prompt_template = PROMPT_THEO_CHE_DO.get(che_do, PROMPT_THEO_CHE_DO["nguoi_dan"])
+    
     # Bước 1: Tìm kiếm trong vector store
     results = search(cau_hoi, k=5)
     
@@ -54,7 +68,7 @@ Câu hỏi: {cau_hoi}
 
 Chỉ trả lời từ đoạn sách dưới đây, kèm tên sách và trang, không thêm kiến thức ngoài sách
 
-Trả lời theo chế độ '{che_do}':
+{prompt_template}
 """
     
     # Gọi Ollama để trả lời
