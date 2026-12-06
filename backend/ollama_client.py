@@ -1,0 +1,59 @@
+import requests
+import json
+
+def chat_ollama(prompt: str, model: str = "qwen3:8b") -> str:
+    """
+    Gọi Ollama API để trả lời câu hỏi
+    
+    Args:
+        prompt (str): Câu hỏi cần hỏi
+        model (str): Model để sử dụng, mặc định là qwen3:8b
+        
+    Returns:
+        str: Trả lời từ model
+        
+    Note:
+        KHÔNG dùng qwen3-coder:30b để trả lời vì quá lớn cho 12GB VRAM.
+        Q4_K_M ~4,68GB, tổng với ngữ cảnh 8K ~5,81GB.
+    """
+    
+    url = "http://localhost:11434/api/chat"
+    
+    payload = {
+        "model": model,
+        "messages": [
+            {
+                "role": "user",
+                "content": prompt
+            }
+        ],
+        "stream": False,
+        "options": {
+            "temperature": 0.2,
+            "num_ctx": 8192
+        }
+    }
+    
+    try:
+        response = requests.post(url, json=payload)
+        response.raise_for_status()
+        
+        # Parse response JSON
+        result = response.json()
+        return result.get("message", {}).get("content", "")
+        
+    except requests.exceptions.RequestException as e:
+        raise Exception(f"Lỗi khi gọi Ollama API: {str(e)}")
+    except json.JSONDecodeError as e:
+        raise Exception(f"Lỗi parse JSON từ Ollama: {str(e)}")
+
+# Test function
+if __name__ == "__main__":
+    # Test với một câu hỏi đơn giản
+    test_prompt = "Chào bạn"
+    try:
+        result = chat_ollama(test_prompt)
+        print("Kết quả test:")
+        print(result)
+    except Exception as e:
+        print(f"Lỗi test: {e}")
