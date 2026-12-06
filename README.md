@@ -4,33 +4,53 @@ Hệ thống tra cứu Y học cổ truyền giúp người dùng tìm hiểu g�
 
 ## Tính Năng
 
-- Tra cứu bệnh lý theo triệu chứng (mất ngủ, cảm lạnh, v.v.)
+- Tra cứu bệnh lý theo triệu chứng (mất ngủ, cảm lạnh, sốt, ho, ...)
 - Tra cứu thảo dược theo tên và công dụng
-- Phân tích gốc rễ bệnh lý theo học thuyết Y học cổ truyền
-- Hiển thị bài thuốc và cách dùng chi tiết
+- Tra cứu bài thuốc
+- Chatbot tư vấn: gõ triệu chứng hoặc tên thảo dược, hệ thống trả về gốc rễ bệnh lý, phương dược, cách dùng và nguồn trích dẫn
+
+## Cách Chạy
+
+Dữ liệu được tải bằng `fetch()`, nên **không mở `index.html` trực tiếp bằng `file://`** (trình duyệt sẽ chặn fetch). Chạy bằng HTTP server:
+
+```bash
+cd tra-cuu-dong-y
+python -m http.server 8000
+```
+
+Rồi mở trình duyệt vào <http://localhost:8000>.
 
 ## Cấu Trúc Dự Án
 
 ```
-y-hoc-co-truyen-system/
-├── index.html          # Giao diện chính
+tra-cuu-dong-y/
+├── index.html          # Giao diện chính (chỉ load 3 file JS dưới đây)
 ├── style.css           # CSS cho giao diện
-├── system_loader.js    # Tải dữ liệu bệnh lý và thảo dược
-├── system_functions.js # Các hàm xử lý chính
-├── system_main.js      # Hàm main và xử lý chatbot
+├── system_loader.js    # Tải benh_ly.json và thao_duoc.json bằng fetch()
+├── system_functions.js # Tìm kiếm chung, định dạng câu trả lời
+├── system_main.js      # Khởi tạo, chatbot, danh sách tra cứu, điều hướng
 ├── benh_ly.json        # Dữ liệu bệnh lý
-└── thao_duoc.json      # Dữ liệu thảo dược
+├── thao_duoc.json      # Dữ liệu thảo dược
+└── README.md
 ```
 
-## Cách Sử Dụng
+## Định Dạng Dữ Liệu
 
-1. Mở file `index.html` trong trình duyệt web
-2. Nhập các triệu chứng như: "Tôi bị mất ngủ", "Cảm lạnh nên dùng thuốc gì"
-3. Hệ thống sẽ trả lời dựa trên dữ liệu Y học cổ truyền
+- `benh_ly.json`: `{ "disease_database": { "version": "1.0", "records": [...] } }`.
+  Mỗi bệnh lý có: `id`, `name`, `description`, `symptoms[]`, `root_cause` (tạng tượng, âm dương ngũ hành, khí huyết chuyển hóa), `treatment_principle`, `formula` (tên bài thuốc, danh sách thảo dược kèm liều lượng, cách dùng), `source`, `related_diseases`.
+- `thao_duoc.json`: `{ "herb_database": { "version": "1.0", "records": [...] } }`.
+  Mỗi thảo dược có: `id`, `name`, `latin_name`, `category`, `properties` (tính, vị, kinh mạch, công dụng), `composition`, `usage` (cách dùng, liều lượng, lưu ý), `benefits[]`, `side_effects[]`, `source`, `related_herbs`.
 
-## Dữ Liệu
+Muốn thêm bệnh lý hay thảo dược mới, chỉ cần thêm một bản ghi vào file JSON tương ứng, không cần sửa code JS.
 
-Hệ thống đã bao gồm dữ liệu mẫu cho:
+## Cách Tìm Kiếm Hoạt Động
+
+- Câu hỏi được chuẩn hóa về chữ thường và bỏ dấu tiếng Việt, nên "cam lanh", "Cảm Lạnh", "cảm lạnh" đều khớp nhau.
+- Hệ thống chấm điểm mọi bản ghi: khớp tên bệnh / tên thảo dược được điểm cao nhất, rồi đến triệu chứng, công dụng, lợi ích. Trả về tất cả kết quả khớp, xếp theo điểm giảm dần.
+- Ví dụ: "mất ngủ" → Mất ngủ (BL001); "cảm lạnh", "sốt", "ho" → Cảm lạnh (BL002); "Bạc Hà" → Bạc Hà (TD001); "Đương Quy" → Đương Quy (TD002).
+
+## Dữ Liệu Hiện Có
+
 - Bệnh lý: Mất ngủ, Cảm lạnh
 - Thảo dược: Bạc Hà, Đương Quy
 
@@ -38,13 +58,17 @@ Hệ thống đã bao gồm dữ liệu mẫu cho:
 
 - HTML5
 - CSS3
-- JavaScript ES6
+- JavaScript ES6 (fetch, async/await)
 - JSON data format
 
 ## Yêu Cầu Hệ Thống
 
 - Trình duyệt web hỗ trợ JavaScript (Chrome, Firefox, Edge)
-- Kết nối internet để tải dữ liệu (nếu có)
+- Python 3 (để chạy `python -m http.server`) hoặc bất kỳ HTTP server tĩnh nào
+
+## Lưu Ý Y Tế
+
+Thông tin chỉ mang tính tham khảo, không thay thế chẩn đoán và điều trị. Vui lòng hỏi ý kiến thầy thuốc trước khi dùng.
 
 ## Tác Giả
 

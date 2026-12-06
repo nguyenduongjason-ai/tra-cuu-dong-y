@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+dist/
+build/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Secrets - không bao giờ commit file chứa khóa / mật khẩu
+.env
+.env.*
+!.env.example
