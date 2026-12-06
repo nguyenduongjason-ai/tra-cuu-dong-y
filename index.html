@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Y Học Cổ Truyền - Hệ Thống Tra Cứu Sức Khỏe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Y HỌC CỔ TRUYỀN</h1>
+            <h2>HỆ THỐNG TRA CỨU SỨC KHỎE</h2>
+            <p>Tìm hiểu gốc rễ của các bất ổn sức khỏe và hướng đến việc khỏe mạnh</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <div class="nav-item" onclick="redirectTo('tra-cuu-benh')">
+                <img src="assets/search-icon.png" alt="Tra cứu bệnh lý">
+                <span>Tra cứu theo triệu chứng</span>
+            </div>
+            <div class="nav-item" onclick="redirectTo('tra-cuu-thao-duoc')">
+                <img src="assets/herb-icon.png" alt="Tra cứu thảo dược">
+                <span>Tra cứu thảo dược</span>
+            </div>
+            <div class="nav-item" onclick="redirectTo('tra-cuu-bai-thuoc')">
+                <img src="assets/pill-icon.png" alt="Tra cứu bài thuốc">
+                <span>Tra cứu bài thuốc</span>
+            </div>
+            <div class="nav-item" onclick="redirectTo('gioi-thieu')">
+                <img src="assets/info-icon.png" alt="Giới thiệu">
+                <span>Giới thiệu</span>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="welcome-section">
+                <h3>HƯỚNG DẪN SỬ DỤNG</h3>
+                <p>🔍 Nhập triệu chứng bạn đang gặp phải để tìm hiểu gốc rễ bệnh lý</p>
+                <p>🌿 Tìm kiếm thảo dược theo tên hoặc công dụng</p>
+                <p>💊 Tra cứu bài thuốc phù hợp với tình trạng sức khỏe của bạn</p>
+            </div>
+
+            <!-- Chatbot Section -->
+            <div class="chatbot-section">
+                <h3>TƯ VẤN SỨC KHỎE TRỰC TIẾP</h3>
+                <div class="chatbot-interface">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot">Xin chào! Tôi là trợ lý Y học cổ truyền. Bạn đang gặp phải triệu chứng gì? Tôi sẽ giúp bạn tìm hiểu gốc rễ bệnh lý.</div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="userInput" placeholder="Nhập triệu chứng của bạn...">
+                        <button onclick="sendMessage()">Gửi</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 Hệ thống tra cứu Y học cổ truyền - Hướng đến sức khỏe toàn diện</p>
+        </footer>
+    </div>
+
+    <script src="system_loader.js"></script>
+    <script src="system_functions.js"></script>
+    <script src="system_main.js"></script>
+</body>
+</html>
