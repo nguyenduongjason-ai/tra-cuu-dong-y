@@ -18,9 +18,9 @@ def ask_rag(cau_hoi: str, che_do: str) -> AskResponse:
     # Kiểm tra cảnh báo cấp cứu trước
     if kiem_tra_cap_cuu(cau_hoi):
         return AskResponse(
-            cau_tra_loi="Đây có thể là dấu hiệu nguy hiểm. Hãy đi bệnh viện ngay hoặc gọi 115.",
+            cau_tra_loi="Đây có thể là dấu hiệu nguy hiểm. Hãy đi bệnh viện ngay hoặc gọi 115. Bạn có thêm triệu chứng nào kèm theo không, và bắt đầu từ bao lâu rồi?",
             nguon=[],
-            can_hoi_them=False,
+            can_hoi_them=True,
             canh_bao_cap_cuu=True
         )
     
