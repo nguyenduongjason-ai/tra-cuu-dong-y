@@ -1,0 +1,77 @@
+from backend.schemas import AskResponse
+from backend.vector_store import search
+from backend.ollama_client import chat_ollama
+
+def ask_rag(cau_hoi: str, che_do: str) -> AskResponse:
+    """
+    Hàm trả lời câu hỏi sử dụng RAG
+    
+    Args:
+        cau_hoi (str): Câu hỏi
+        che_do (str): Chế độ
+        
+    Returns:
+        AskResponse: Kết quả trả lời
+    """
+    # Bước 1: Tìm kiếm trong vector store
+    results = search(cau_hoi, k=5)
+    
+    # Lọc các kết quả có verification_status == "verified"
+    verified_results = [r for r in results if r['metadata'].get('verification_status') == 'verified']
+    
+    if not verified_results:
+        # Nếu không có đoạn nào verified
+        return AskResponse(
+            cau_tra_loi="Tôi chưa tìm thấy trong sách. Bạn có thể nói rõ hơn về triệu chứng / tên bệnh / tên thuốc không?",
+            nguon=[],
+            can_hoi_them=True,
+            canh_bao_cap_cuu=False
+        )
+    
+    # Tạo prompt RAG từ các đoạn sách tìm được
+    context_parts = []
+    sources = []
+    
+    for result in verified_results:
+        text = result['text']
+        metadata = result['metadata']
+        
+        # Thêm thông tin nguồn
+        source_info = f"Tên sách: {metadata.get('nguon_sach', 'Không rõ')}"
+        if metadata.get('id'):
+            source_info += f", ID: {metadata.get('id')}"
+        sources.append(source_info)
+        
+        context_parts.append(text)
+    
+    # Tạo prompt
+    context = "\n\n".join(context_parts)
+    prompt = f"""
+Câu hỏi: {cau_hoi}
+
+Đoạn sách liên quan:
+{context}
+
+Chỉ trả lời từ đoạn sách dưới đây, kèm tên sách và trang, không thêm kiến thức ngoài sách
+
+Trả lời theo chế độ '{che_do}':
+"""
+    
+    # Gọi Ollama để trả lời
+    try:
+        response_text = chat_ollama(prompt)
+        
+        return AskResponse(
+            cau_tra_loi=response_text,
+            nguon=sources,
+            can_hoi_them=False,
+            canh_bao_cap_cuu=False
+        )
+    except Exception as e:
+        # Nếu có lỗi khi gọi Ollama, trả về thông báo lỗi
+        return AskResponse(
+            cau_tra_loi=f"Lỗi xử lý câu hỏi: {str(e)}",
+            nguon=[],
+            can_hoi_them=True,
+            canh_bao_cap_cuu=False
+        )

@@ -2,6 +2,8 @@ from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from backend.database import init_db, engine
 from backend.models import Base
+from backend.schemas import AskRequest, AskResponse
+from backend.rag import ask_rag
 
 app = FastAPI(title="tra-cuu-dong-y")
 
@@ -22,6 +24,13 @@ async def startup_event():
 @app.get("/health")
 async def health_check():
     return {"status": "ok"}
+
+@app.post("/api/ask", response_model=AskResponse)
+async def ask_endpoint(request: AskRequest):
+    """
+    Endpoint để hỏi câu hỏi
+    """
+    return ask_rag(request.cau_hoi, request.che_do)
 
 if __name__ == "__main__":
     import uvicorn
