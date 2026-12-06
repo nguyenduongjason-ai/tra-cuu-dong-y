@@ -1,0 +1,36 @@
+{
+  "food_database": {
+    "records": [
+      {
+        "ten": "Rau má",
+        "nen_an_cho_benh_id": ["BL002"],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "Giải cảm, thanh nhiệt"
+      },
+      {
+        "ten": "Gừng",
+        "nen_an_cho_benh_id": ["BL002"],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "Giải cảm, tăng cường sức đề kháng"
+      },
+      {
+        "ten": "Lê",
+        "nen_an_cho_benh_id": ["BL001"],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "Thanh nhiệt, an thần"
+      },
+      {
+        "ten": "Đỗ Phụ",
+        "nen_an_cho_benh_id": ["BL001"],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "Bổ huyết, an thần"
+      },
+      {
+        "ten": "Cà chua",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": ["BL002"],
+        "ghi_chu": "Giải độc, kháng viêm"
+      }
+    ]
+  }
+}

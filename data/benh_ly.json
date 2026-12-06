@@ -1,0 +1,34 @@
+{
+  "disease_database": {
+    "records": [
+      {
+        "id": "BL001",
+        "ten": "Mất ngủ",
+        "ten_khoa_hoc": "Insomnia",
+        "trieu_chung": ["mất ngủ", "hồi hộp", "tim đập mạnh"],
+        "mo_ta": "Bệnh mất ngủ là tình trạng không thể ngủ hoặc thức dậy giữa đêm, gây mệt mỏi và ảnh hưởng đến sức khỏe.",
+        "bai_thuoc_id": ["BT001"],
+        "nen_an": [],
+        "nen_kieng": [],
+        "nguon_sach": "Hoàng Đế Nội Kinh",
+        "trang": 156,
+        "verification_status": "pending",
+        "hinh": "BL001.jpg"
+      },
+      {
+        "id": "BL002", 
+        "ten": "Cảm lạnh",
+        "ten_khoa_hoc": "Common Cold",
+        "trieu_chung": ["sốt", "đau họng", "ho", "nghẹt mũi"],
+        "mo_ta": "Cảm lạnh là bệnh lý đường hô hấp do virus gây ra, thường gặp vào mùa lạnh.",
+        "bai_thuoc_id": ["BT002"],
+        "nen_an": [],
+        "nen_kieng": [],
+        "nguon_sach": "Bách Thảo Cương Mục",
+        "trang": 89,
+        "verification_status": "pending",
+        "hinh": "BL002.jpg"
+      }
+    ]
+  }
+}

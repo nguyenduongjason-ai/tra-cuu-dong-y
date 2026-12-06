@@ -1,0 +1,32 @@
+{
+  "herb_database": {
+    "records": [
+      {
+        "id": "TD001",
+        "ten": "Bạc Hà",
+        "ten_khoa_hoc": "Mentha haplocalyx",
+        "ten_han_viet": "Bạc Hà",
+        "tac_dung": "Giải cảm, thanh nhiệt, giảm đau đầu",
+        "cach_dung": "Sắc thuốc, hãm trà, dùng tươi",
+        "lieu_luong": "3-10g mỗi ngày",
+        "luu_y": "Người bị huyết hư không nên dùng",
+        "nguon_sach": "Bách Thảo Cương Mục",
+        "verification_status": "pending",
+        "hinh": "TD001.jpg"
+      },
+      {
+        "id": "TD002",
+        "ten": "Đương Quy",
+        "ten_khoa_hoc": "Angelica sinensis",
+        "ten_han_viet": "Đương Quy",
+        "tac_dung": "Bổ huyết, điều kinh, hoạt huyết",
+        "cach_dung": "Sắc thuốc, nấu canh, sắc trà",
+        "lieu_luong": "10-15g mỗi ngày",
+        "luu_y": "Người bị huyết nhiệt không nên dùng",
+        "nguon_sach": "Hoàng Đế Nội Kinh",
+        "verification_status": "pending",
+        "hinh": "TD002.jpg"
+      }
+    ]
+  }
+}
