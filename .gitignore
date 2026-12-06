@@ -14,3 +14,13 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Database and cache
+*.db
+__pycache__
+data/vector_db/
+uploads/
+
+# Python
+*.pyc
+__pycache__/
