@@ -8,3 +8,4 @@ cryptography
 faster-whisper
 chromadb
 sentence-transformers
+PyJWT
