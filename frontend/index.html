@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tra cứu Đông y</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Tra cứu Đông y</h1>
+        
+        <!-- Chế độ -->
+        <div class="mode-selector">
+            <button class="mode-btn" data-mode="nguoi_dan">Người dân</button>
+            <button class="mode-btn" data-mode="nguoi_lon_tuoi">Người lớn tuổi</button>
+            <button class="mode-btn" data-mode="hoc_lam_dong_y">Học làm Đông y</button>
+        </div>
+
+        <!-- Đăng nhập -->
+        <div id="loginSection" class="login-section">
+            <h2>Đăng nhập</h2>
+            <div class="form-group">
+                <input type="tel" id="loginPhone" placeholder="Số điện thoại" required>
+                <input type="password" id="loginPin" placeholder="PIN 6 số" required>
+                <button id="loginBtn" class="send-btn">Đăng nhập</button>
+            </div>
+        </div>
+
+        <!-- Hồ sơ người dùng -->
+        <div id="profileSection" class="profile-section" style="display: none;">
+            <h2>Hồ sơ người dùng</h2>
+            <div class="form-group">
+                <input type="text" id="profileName" placeholder="Tên">
+                <input type="number" id="profileAge" placeholder="Tuổi">
+                <select id="profileGender">
+                    <option value="">Chọn giới tính</option>
+                    <option value="nam">Nam</option>
+                    <option value="nu">Nữ</option>
+                    <option value="khac">Khác</option>
+                </select>
+                <input type="text" id="profileAddress" placeholder="Địa chỉ (ví dụ: số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành)">
+                <button id="updateProfileBtn" class="send-btn">Cập nhật hồ sơ</button>
+                <button id="logoutBtn" class="send-btn" style="background-color: #f44336;">Đăng xuất</button>
+            </div>
+        </div>
+
+        <!-- Ô hỏi -->
+        <div class="question-area">
+            <textarea id="questionInput" placeholder="Nhập câu hỏi của bạn..." rows="3"></textarea>
+            <div class="button-group">
+                <button id="micBtn" class="mic-btn">🎤</button>
+                <button id="sendBtn" class="send-btn">➤ Gửi</button>
+            </div>
+        </div>
+
+        <!-- Khung trả lời -->
+        <div id="answerContainer" class="answer-container">
+            <!-- Câu trả lời sẽ được hiển thị ở đây -->
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

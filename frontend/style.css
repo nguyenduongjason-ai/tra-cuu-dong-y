@@ -1,0 +1,176 @@
+/* CSS cơ bản cho ứng dụng PWA */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+    background-color: #f8f9fa;
+    color: #333;
+    padding: 16px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 24px;
+    color: #2e7d32;
+}
+
+/* Chế độ */
+.mode-selector {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    gap: 8px;
+}
+
+.mode-btn {
+    flex: 1;
+    padding: 16px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #4caf50;
+    color: white;
+    cursor: pointer;
+    min-height: 48px;
+    transition: background-color 0.3s;
+}
+
+.mode-btn:hover {
+    background-color: #388e3c;
+}
+
+.mode-btn.active {
+    background-color: #2e7d32;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Ô hỏi */
+.question-area {
+    margin-bottom: 24px;
+}
+
+#questionInput {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    resize: vertical;
+    min-height: 80px;
+}
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.mic-btn, .send-btn {
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    min-height: 48px;
+    transition: background-color 0.3s;
+}
+
+.mic-btn {
+    background-color: #2196f3;
+    color: white;
+    flex: 1;
+}
+
+.mic-btn:hover {
+    background-color: #1976d2;
+}
+
+.mic-btn.recording {
+    background-color: #f44336;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+.send-btn {
+    background-color: #4caf50;
+    color: white;
+}
+
+.send-btn:hover {
+    background-color: #388e3c;
+}
+
+/* Khung trả lời */
+.answer-container {
+    background-color: white;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    min-height: 100px;
+}
+
+.answer-container p {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.answer-container .source {
+    font-size: 14px;
+    color: #666;
+    margin-top: 8px;
+    padding-left: 8px;
+    border-left: 3px solid #4caf50;
+}
+
+.answer-container .emergency {
+    background-color: #ffebee;
+    border-left: 3px solid #f44336;
+    color: #d32f2f;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 4px;
+}
+
+.answer-container .follow-up {
+    background-color: #e3f2fd;
+    border-left: 3px solid #2196f3;
+    color: #1565c0;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 4px;
+}
+
+.answer-container .follow-up p {
+    margin-bottom: 8px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    body {
+        padding: 8px;
+    }
+    
+    .mode-selector {
+        flex-direction: column;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+}
