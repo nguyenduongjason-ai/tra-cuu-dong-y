@@ -7350,6 +7350,66 @@
         "verification_status": "pending",
         "phien_ban": 1,
         "hinh": ""
+      },
+      {
+        "id": "TDN490",
+        "ten": "Thực diêm",
+        "ten_khoa_hoc": "",
+        "ten_han_viet": "",
+        "tac_dung": "[Loài muối khoáng, số 490] Muối ăn, vị ngọt, mặn, tính hàn không độc, chữa chứng khí nghịch, tích đờm, đau bụng, giết trùng độc, tiêu phù thũng, sưng lở.",
+        "cach_dung": "",
+        "lieu_luong": "",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển đầu (NXB Y học, 2007)",
+        "trang": 44,
+        "verification_status": "pending",
+        "phien_ban": 1,
+        "hinh": ""
+      },
+      {
+        "id": "TDN491",
+        "ten": "Tiêu thạch",
+        "ten_khoa_hoc": "",
+        "ten_han_viet": "",
+        "tac_dung": "[Loài muối khoáng, số 491] Diêm (Diêm tiêu), vị đắng, tính hàn, không độc, chữa bụng đầy trướng, họng tắc, bệnh tích tụ, đái buốt và đau bụng.",
+        "cach_dung": "",
+        "lieu_luong": "",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển đầu (NXB Y học, 2007)",
+        "trang": 44,
+        "verification_status": "pending",
+        "phien_ban": 1,
+        "hinh": ""
+      },
+      {
+        "id": "TDN492",
+        "ten": "Bằng sa",
+        "ten_khoa_hoc": "",
+        "ten_han_viet": "",
+        "tac_dung": "[Loài muối khoáng, số 492] Hàn the, vị cay, đắng, tính hơi ấm, không độc, chữa chứng tích cục, đờm đọng, họng đau, nhọt lở và mắt mờ.",
+        "cach_dung": "",
+        "lieu_luong": "",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển đầu (NXB Y học, 2007)",
+        "trang": 44,
+        "verification_status": "pending",
+        "phien_ban": 1,
+        "hinh": ""
+      },
+      {
+        "id": "TDN493",
+        "ten": "Lưu hoàng",
+        "ten_khoa_hoc": "",
+        "ten_han_viet": "",
+        "tac_dung": "[Loài muối khoáng, số 493] Sinh (Diêm vàng), vị mặn, mùi hôi tanh, tính ấm, có độc, trị lở loét có trùng, thận lạnh, liệt dương, bổ lao, tổn, chặn cơn kinh giật trẻ con.",
+        "cach_dung": "",
+        "lieu_luong": "",
+        "luu_y": "Sách ghi vị này có độc hoặc nguy hiểm: chỉ dùng khi có thầy thuốc chỉ định.",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển đầu (NXB Y học, 2007)",
+        "trang": 44,
+        "verification_status": "pending",
+        "phien_ban": 1,
+        "hinh": ""
       }
     ]
   }
