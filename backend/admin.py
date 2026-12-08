@@ -1,12 +1,16 @@
 """Task 19C: API cho thầy thuốc / quản trị duyệt và sửa dữ liệu đông y.
 
 Quyền:
-- GET  /api/admin/cho-duyet          : admin, bac_si
-- POST /api/admin/duyet/{loai}/{id}  : admin, bac_si (verified | rejected)
-- PUT  /api/admin/sua/{loai}/{id}    : CHỈ bac_si (admin nhận 403)
-Chưa đăng nhập -> 401, người dân -> 403.
+- GET  /api/admin/cho-duyet          : admin, bac_si (admin CHỈ xem)
+- POST /api/admin/duyet/{loai}/{id}  : CHỈ bac_si (verified | rejected)
+- PUT  /api/admin/sua/{loai}/{id}    : CHỈ bac_si
+Chưa đăng nhập -> 401, người dân / admin gọi duyệt-sửa -> 403.
 
-Thứ tự mỗi thao tác: ghi JSON (nguồn gốc) -> dựng lại vector -> ghi audit_log.
+Mỗi thao tác duyệt / từ chối / sửa chạy TRỌN trong du_lieu.khoa_thao_tac():
+  1. kiểm tra (bản ghi tồn tại, điều kiện duyệt, trường được sửa) — chưa ghi gì
+  2. ghi audit_log "dang_xu_ly"; KHÔNG ghi được thì dừng, không đổi JSON / vector
+  3. ghi JSON (nguồn gốc) -> dựng lại vector
+  4. cập nhật audit_log kết quả cuối ("xong" / "that_bai", vector_dong_bo)
 Nếu dựng vector lỗi thì XOÁ các chunk liên quan (an toàn: không còn nội dung cũ
 được trả lời) và báo trong kết quả; chạy lại `python -m backend.ingest` để dựng lại.
 """
@@ -25,7 +29,7 @@ from backend.vector_store import xoa_chunk
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 
-xem_va_duyet = yeu_cau_vai_tro(VAI_TRO_ADMIN, VAI_TRO_BAC_SI)
+chi_xem = yeu_cau_vai_tro(VAI_TRO_ADMIN, VAI_TRO_BAC_SI)
 chi_bac_si = yeu_cau_vai_tro(VAI_TRO_BAC_SI)
 
 
@@ -70,19 +74,35 @@ def _dong_bo_vector(loai: str, id_: str, ban_truoc: Dict[str, Any]) -> Dict[str,
         }
 
 
-def _ghi_audit(db: Session, user: User, hanh_dong: str, loai: str, id_: str, chi_tiet: Dict[str, Any]) -> None:
-    db.add(AuditLog(
-        user_id=user.id,
-        hanh_dong=hanh_dong,
-        doi_tuong_loai=loai,
-        doi_tuong_id=id_,
-        chi_tiet=json.dumps(chi_tiet, ensure_ascii=False),
-    ))
-    db.commit()
+def _mo_audit(db: Session, user: User, hanh_dong: str, loai: str, id_: str, chi_tiet: Dict[str, Any]) -> AuditLog:
+    """Ghi audit "dang_xu_ly" TRƯỚC khi đổi dữ liệu. Lỗi -> 503, không đổi gì."""
+    try:
+        log = AuditLog(user_id=user.id, hanh_dong=hanh_dong, doi_tuong_loai=loai, doi_tuong_id=id_,
+                       chi_tiet=json.dumps({**chi_tiet, "ket_qua": "dang_xu_ly"}, ensure_ascii=False))
+        db.add(log)
+        db.commit()
+        return log
+    except Exception as e:
+        db.rollback()
+        print(f"[admin] Không ghi được audit, huỷ thao tác {hanh_dong} {loai}/{id_}: {e}")
+        raise HTTPException(status_code=503, detail="Không ghi được nhật ký thao tác, chưa thay đổi gì. Thử lại sau.")
+
+
+def _dong_audit(db: Session, log: AuditLog, chi_tiet: Dict[str, Any]) -> bool:
+    """Cập nhật kết quả cuối vào audit. Lỗi thì giữ nguyên dòng "dang_xu_ly" và báo."""
+    try:
+        cu = json.loads(log.chi_tiet or "{}")
+        log.chi_tiet = json.dumps({**cu, **chi_tiet}, ensure_ascii=False)
+        db.commit()
+        return True
+    except Exception as e:
+        db.rollback()
+        print(f"[admin] Không cập nhật được audit id={log.id}: {e}")
+        return False
 
 
 @router.get("/cho-duyet")
-def cho_duyet(user: User = Depends(xem_va_duyet)) -> Dict[str, Any]:
+def cho_duyet(user: User = Depends(chi_xem)) -> Dict[str, Any]:
     """Bệnh / thuốc / món ăn đang chờ duyệt, kèm nội dung đầy đủ để thầy thuốc đọc."""
     try:
         ds: List[Dict[str, Any]] = du_lieu.ds_cho_duyet()
@@ -92,41 +112,71 @@ def cho_duyet(user: User = Depends(xem_va_duyet)) -> Dict[str, Any]:
 
 
 @router.post("/duyet/{loai}/{id_}")
-def duyet(loai: str, id_: str, body: DuyetRequest, user: User = Depends(xem_va_duyet),
+def duyet(loai: str, id_: str, body: DuyetRequest, user: User = Depends(chi_bac_si),
           db: Session = Depends(get_db)) -> Dict[str, Any]:
-    """Duyệt (verified) hoặc từ chối (rejected) một bản ghi."""
-    try:
-        truoc, sau = du_lieu.cap_nhat_trang_thai(loai, id_, body.trang_thai,
-                                                nguoi_duyet_id=user.id, ghi_chu=body.ghi_chu)
-    except (du_lieu.KhongTimThay, du_lieu.LoiDuLieu) as e:
-        raise _loi_http(e)
+    """Thầy thuốc duyệt (verified) hoặc từ chối (rejected) một bản ghi."""
+    hanh_dong = "duyet" if body.trang_thai == "verified" else "tu_choi"
+    with du_lieu.khoa_thao_tac():
+        try:
+            hien_tai = du_lieu.lay_ban_ghi(loai, id_)
+            if body.trang_thai == "verified":
+                loi = du_lieu.loi_khi_duyet(loai, hien_tai)
+                if loi:
+                    raise du_lieu.LoiDuLieu("Không duyệt được: " + "; ".join(loi))
+        except (du_lieu.KhongTimThay, du_lieu.LoiDuLieu) as e:
+            raise _loi_http(e)
 
-    kq_vector = _dong_bo_vector(loai, id_, truoc)
-    _ghi_audit(db, user, "duyet" if body.trang_thai == "verified" else "tu_choi", loai, id_, {
-        "trang_thai_cu": du_lieu.trang_thai(truoc),
-        "trang_thai_moi": body.trang_thai,
-        "ghi_chu": body.ghi_chu or "",
-        "vector_dong_bo": kq_vector["vector_dong_bo"],
-    })
-    return {"loai": loai, "id": id_, "verification_status": sau["verification_status"], **kq_vector}
+        log = _mo_audit(db, user, hanh_dong, loai, id_, {
+            "trang_thai_cu": du_lieu.trang_thai(hien_tai),
+            "trang_thai_moi": body.trang_thai,
+            "ghi_chu": body.ghi_chu or "",
+        })
+        try:
+            truoc, sau = du_lieu.cap_nhat_trang_thai(loai, id_, body.trang_thai,
+                                                    nguoi_duyet_id=user.id, ghi_chu=body.ghi_chu)
+        except Exception as e:
+            _dong_audit(db, log, {"ket_qua": "that_bai", "loi": str(e)})
+            if isinstance(e, (du_lieu.KhongTimThay, du_lieu.LoiDuLieu)):
+                raise _loi_http(e)
+            raise
+        kq_vector = _dong_bo_vector(loai, id_, truoc)
+        audit_ok = _dong_audit(db, log, {"ket_qua": "xong", "vector_dong_bo": kq_vector["vector_dong_bo"]})
+
+    kq = {"loai": loai, "id": id_, "verification_status": sau["verification_status"], **kq_vector}
+    if not audit_ok:
+        kq["canh_bao_audit"] = "Đã lưu nhưng chưa cập nhật được kết quả vào nhật ký."
+    return kq
 
 
 @router.put("/sua/{loai}/{id_}")
 def sua(loai: str, id_: str, body: SuaRequest, user: User = Depends(chi_bac_si),
         db: Session = Depends(get_db)) -> Dict[str, Any]:
     """Thầy thuốc sửa nội dung. Bản ghi quay về pending, phải duyệt lại."""
-    try:
-        truoc, sau = du_lieu.sua_noi_dung(loai, id_, body.thay_doi, nguoi_sua_id=user.id)
-    except (du_lieu.KhongTimThay, du_lieu.LoiDuLieu) as e:
-        raise _loi_http(e)
+    with du_lieu.khoa_thao_tac():
+        try:
+            sach = du_lieu.kiem_tra_thay_doi(loai, body.thay_doi)
+            hien_tai = du_lieu.lay_ban_ghi(loai, id_)
+        except (du_lieu.KhongTimThay, du_lieu.LoiDuLieu) as e:
+            raise _loi_http(e)
 
-    kq_vector = _dong_bo_vector(loai, id_, truoc)
-    _ghi_audit(db, user, "sua", loai, id_, {
-        "trang_thai_cu": du_lieu.trang_thai(truoc),
-        "trang_thai_moi": sau["verification_status"],
-        "thay_doi": {k: {"cu": truoc.get(k), "moi": sau.get(k)} for k in body.thay_doi},
-        "ghi_chu": body.ghi_chu or "",
-        "vector_dong_bo": kq_vector["vector_dong_bo"],
-    })
-    return {"loai": loai, "id": id_, "verification_status": sau["verification_status"],
-            "ban_ghi": sau, **kq_vector}
+        log = _mo_audit(db, user, "sua", loai, id_, {
+            "trang_thai_cu": du_lieu.trang_thai(hien_tai),
+            "trang_thai_moi": "pending",
+            "thay_doi": {k: {"cu": hien_tai.get(k), "moi": v} for k, v in sach.items()},
+            "ghi_chu": body.ghi_chu or "",
+        })
+        try:
+            truoc, sau = du_lieu.sua_noi_dung(loai, id_, body.thay_doi, nguoi_sua_id=user.id)
+        except Exception as e:
+            _dong_audit(db, log, {"ket_qua": "that_bai", "loi": str(e)})
+            if isinstance(e, (du_lieu.KhongTimThay, du_lieu.LoiDuLieu)):
+                raise _loi_http(e)
+            raise
+        kq_vector = _dong_bo_vector(loai, id_, truoc)
+        audit_ok = _dong_audit(db, log, {"ket_qua": "xong", "vector_dong_bo": kq_vector["vector_dong_bo"]})
+
+    kq = {"loai": loai, "id": id_, "verification_status": sau["verification_status"],
+          "ban_ghi": sau, **kq_vector}
+    if not audit_ok:
+        kq["canh_bao_audit"] = "Đã lưu nhưng chưa cập nhật được kết quả vào nhật ký."
+    return kq

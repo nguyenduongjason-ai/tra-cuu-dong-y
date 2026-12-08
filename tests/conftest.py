@@ -60,3 +60,24 @@ def kho(tmp_path, monkeypatch):
     vector_store.dat_lai_ket_noi()
     yield thu_muc
     vector_store.dat_lai_ket_noi()
+
+
+@pytest.fixture
+def kho_duyet_duoc(kho):
+    """Như kho, nhưng bản sao tạm có đủ số trang / nguồn để thuốc, món ăn duyệt được.
+
+    Chỉ sửa bản sao trong thư mục tạm; trạng thái vẫn pending, không duyệt sẵn gì.
+    """
+    import json as _json
+    p = kho / "thao_duoc.json"
+    goc = _json.load(open(p, encoding="utf-8"))
+    for i, t in enumerate(goc["herb_database"]["records"], start=1):
+        t["trang"] = 40 + i
+    _json.dump(goc, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    p = kho / "thuc_an.json"
+    goc = _json.load(open(p, encoding="utf-8"))
+    for i, m in enumerate(goc["food_database"]["records"], start=1):
+        m["nguon_sach"] = "Sách thử món ăn"
+        m["trang"] = 100 + i
+    _json.dump(goc, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    return kho

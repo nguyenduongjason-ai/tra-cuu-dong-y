@@ -36,7 +36,8 @@ def tai_khoan(client, role="nguoi_dan"):
 
 
 @pytest.fixture
-def kho_co_vector(kho):
+def kho_co_vector(kho_duyet_duoc):
+    kho = kho_duyet_duoc
     # Bệnh thử trỏ tới thuốc có thật TD001 (chỉ trong bản sao tạm)
     p = kho / "benh_ly.json"
     goc = json.load(open(p, encoding="utf-8"))
@@ -100,10 +101,19 @@ def test_duyet_va_sua_401_403(client, kho_co_vector):
     assert audit("TD001") == []
 
 
-# ---------- Admin duyệt được, không sửa được ----------
+# ---------- Admin chỉ xem; bác sĩ duyệt ----------
 
-def test_admin_duyet_duoc_ghi_json_vector_audit(client, kho_co_vector):
-    h, uid = tai_khoan(client, "admin")
+def test_admin_khong_duyet_khong_tu_choi(client, kho_co_vector):
+    h, _ = tai_khoan(client, "admin")
+    for tt in ("verified", "rejected"):
+        r = client.post("/api/admin/duyet/thuoc/TD001", json={"trang_thai": tt}, headers=h)
+        assert r.status_code == 403
+    assert du_lieu.lay_ban_ghi("thuoc", "TD001")["verification_status"] == "pending"
+    assert audit("TD001") == []
+
+
+def test_bac_si_duyet_ghi_json_vector_audit(client, kho_co_vector):
+    h, uid = tai_khoan(client, "bac_si")
     r = client.post("/api/admin/duyet/thuoc/TD001", json={"trang_thai": "verified", "ghi_chu": "khớp sách"},
                     headers=h)
     assert r.status_code == 200, r.text
@@ -117,6 +127,7 @@ def test_admin_duyet_duoc_ghi_json_vector_audit(client, kho_co_vector):
     [(user_id, hanh_dong, loai, chi_tiet, luc)] = audit("TD001")
     assert (user_id, hanh_dong, loai) == (uid, "duyet", "thuoc")
     assert chi_tiet["ghi_chu"] == "khớp sách" and chi_tiet["trang_thai_cu"] == "pending"
+    assert chi_tiet["ket_qua"] == "xong" and chi_tiet["vector_dong_bo"] is True
     assert luc is not None
 
 
@@ -137,7 +148,7 @@ def test_tu_choi(client, kho_co_vector):
 
 
 def test_trang_thai_khong_hop_le_422(client, kho_co_vector):
-    h, _ = tai_khoan(client, "admin")
+    h, _ = tai_khoan(client, "bac_si")
     for tt in ("pending", "da_duyet", ""):
         r = client.post("/api/admin/duyet/thuoc/TD001", json={"trang_thai": tt}, headers=h)
         assert r.status_code == 422

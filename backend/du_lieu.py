@@ -4,8 +4,11 @@
   bọc ngoài ({"disease_database": {"records": [...]}}...).
 - Ghi nguyên tử: ghi ra file tạm cùng thư mục rồi os.replace, không bao giờ để
   file JSON dở dang khi mất điện / lỗi giữa chừng.
-- Một khoá (RLock) cho mọi thao tác đọc-sửa-ghi trong tiến trình. Máy chủ chạy
-  MỘT tiến trình uvicorn; nếu sau này chạy nhiều worker phải đổi sang khoá file.
+- khoa_thao_tac(): khoá dùng chung cho cả một thao tác (đọc, ghi JSON, dựng
+  vector, ghi audit). Gồm khoá luồng (RLock) + khoá file .khoa_du_lieu trong thư
+  mục dữ liệu, nên chặn được cả lệnh `python -m backend.ingest` chạy cùng lúc với
+  máy chủ, và vẫn đúng nếu sau này chạy nhiều worker. Gọi lồng nhau trong cùng
+  luồng được (đếm số lần vào).
 - Đường dẫn thư mục cấu hình bằng DONG_Y_DATA_DIR (test dùng thư mục tạm).
 
 Không có hàm nào ở đây ghi vector: đồng bộ vector nằm ở backend.ingest.
@@ -15,6 +18,8 @@ import json
 import os
 import tempfile
 import threading
+import time
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -49,7 +54,64 @@ TRUONG_DUOC_SUA = {
 DO_DAI_TOI_DA = 5000  # ký tự mỗi chuỗi
 SO_PHAN_TU_TOI_DA = 100  # phần tử mỗi danh sách
 
-_khoa = threading.RLock()
+_khoa_luong = threading.RLock()
+_cuc_bo = threading.local()
+THOI_GIAN_CHO_KHOA = 60  # giây
+
+
+def _khoa_file(fd) -> None:
+    het_han = time.monotonic() + THOI_GIAN_CHO_KHOA
+    while True:
+        try:
+            if os.name == "nt":
+                import msvcrt
+                os.lseek(fd, 0, os.SEEK_SET)
+                msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return
+        except OSError:
+            if time.monotonic() > het_han:
+                raise TimeoutError("Dữ liệu đang được thao tác khác giữ quá lâu, thử lại sau")
+            time.sleep(0.05)
+
+
+def _mo_khoa_file(fd) -> None:
+    if os.name == "nt":
+        import msvcrt
+        os.lseek(fd, 0, os.SEEK_SET)
+        msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+    else:
+        import fcntl
+        fcntl.flock(fd, fcntl.LOCK_UN)
+
+
+@contextmanager
+def khoa_thao_tac():
+    """Giữ khoá dữ liệu trong suốt một thao tác. Lồng nhau trong cùng luồng được."""
+    with _khoa_luong:
+        sau = getattr(_cuc_bo, "sau", 0)
+        if sau:
+            _cuc_bo.sau = sau + 1
+            try:
+                yield
+            finally:
+                _cuc_bo.sau -= 1
+            return
+        thu_muc = thu_muc_du_lieu()
+        os.makedirs(thu_muc, exist_ok=True)
+        fd = os.open(os.path.join(thu_muc, ".khoa_du_lieu"), os.O_RDWR | os.O_CREAT, 0o600)
+        try:
+            _khoa_file(fd)
+            _cuc_bo.sau = 1
+            try:
+                yield
+            finally:
+                _cuc_bo.sau = 0
+                _mo_khoa_file(fd)
+        finally:
+            os.close(fd)
 
 
 class KhongTimThay(LookupError):
@@ -73,8 +135,8 @@ def _duong_dan(loai: str) -> str:
 def _doc_tho(loai: str) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
     """Đọc file, trả (dữ liệu gốc, danh sách bản ghi trỏ vào dữ liệu gốc).
 
-    Món ăn chưa có id được gán id theo vị trí (TA001, TA002...) để API gọi được;
-    id này được ghi hẳn vào file ở lần ghi kế tiếp.
+    Mọi bản ghi phải có id cố định trong file (không tự gán theo vị trí, vì chèn /
+    xoá / sắp xếp sẽ làm id trỏ sang bản ghi khác).
     """
     duong_dan = _duong_dan(loai)
     khoa_boc = LOAI[loai][1]
@@ -88,13 +150,9 @@ def _doc_tho(loai: str) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
         raise LoiDuLieu(f"{LOAI[loai][0]} sai cấu trúc, cần {{\"{khoa_boc}\": {{\"records\": [...]}}}}")
     ds = goc[khoa_boc]["records"]
 
-    if loai == "mon_an":
-        for i, r in enumerate(ds):
-            if not r.get("id"):
-                r["id"] = f"TA{i + 1:03d}"
-    ids = [r.get("id") for r in ds]
+    ids = [r.get("id") if isinstance(r, dict) else None for r in ds]
     trung = {x for x in ids if ids.count(x) > 1}
-    if trung or not all(ids):
+    if trung or not all(isinstance(x, str) and x for x in ids):
         raise LoiDuLieu(f"{LOAI[loai][0]} có id trống hoặc trùng: {sorted(str(x) for x in trung)}")
     return goc, ds
 
@@ -119,12 +177,12 @@ def _ghi_nguyen_tu(loai: str, goc: Dict[str, Any]) -> None:
 
 def lay_danh_sach(loai: str) -> List[Dict[str, Any]]:
     """Bản sao danh sách bản ghi của một loại (sửa bản sao không ảnh hưởng file)."""
-    with _khoa:
+    with khoa_thao_tac():
         return copy.deepcopy(_doc_tho(loai)[1])
 
 
 def lay_ban_ghi(loai: str, id_: str) -> Dict[str, Any]:
-    with _khoa:
+    with khoa_thao_tac():
         for r in _doc_tho(loai)[1]:
             if r.get("id") == id_:
                 return copy.deepcopy(r)
@@ -139,7 +197,7 @@ def trang_thai(record: Optional[Dict[str, Any]]) -> str:
 
 def ds_cho_duyet() -> List[Dict[str, Any]]:
     """Mọi bản ghi đang chờ duyệt (pending hoặc thiếu trạng thái), đủ nội dung."""
-    with _khoa:
+    with khoa_thao_tac():
         kq = []
         for loai in LOAI:
             for r in _doc_tho(loai)[1]:
@@ -149,22 +207,40 @@ def ds_cho_duyet() -> List[Dict[str, Any]]:
         return kq
 
 
+def _chuoi_co_noi_dung(x: Any) -> bool:
+    return isinstance(x, str) and bool(x.strip())
+
+
 def loi_khi_duyet(loai: str, record: Dict[str, Any]) -> List[str]:
     """Các lý do KHÔNG được duyệt bản ghi này (rỗng = được duyệt).
 
-    Bệnh trỏ tới bài thuốc chưa có trong thao_duoc.json (ví dụ BT001, BT002)
-    thì không cho duyệt, tránh duyệt một bệnh mà phần bài thuốc bị thiếu.
+    Mọi loại: phải có tên, nguồn sách và số trang (số nguyên > 0).
+    Bệnh: mọi bai_thuoc_id phải trỏ tới thuốc CÓ THẬT và ĐÃ DUYỆT (ví dụ BT001,
+    BT002 chưa có -> không duyệt; thầy thuốc duyệt thuốc trước hoặc bỏ liên kết).
+    Kiểm tra kiểu an toàn: dữ liệu sai kiểu thì báo lỗi, không làm sập.
     """
     loi = []
-    if not (record.get("ten") or "").strip():
+    if not isinstance(record, dict):
+        return ["Bản ghi sai cấu trúc"]
+    if not _chuoi_co_noi_dung(record.get("ten")):
         loi.append("Thiếu tên")
-    if not (record.get("nguon_sach") or "").strip() and loai != "mon_an":
+    if not _chuoi_co_noi_dung(record.get("nguon_sach")):
         loi.append("Thiếu nguồn sách")
+    trang = record.get("trang")
+    if isinstance(trang, bool) or not isinstance(trang, int) or trang <= 0:
+        loi.append("Thiếu số trang (phải là số nguyên lớn hơn 0)")
     if loai == "benh":
-        co_thuoc = {t["id"] for t in _doc_tho("thuoc")[1]}
-        thieu = [m for m in record.get("bai_thuoc_id") or [] if m not in co_thuoc]
-        if thieu:
-            loi.append(f"Bài thuốc chưa có dữ liệu: {', '.join(thieu)}")
+        lien_ket = record.get("bai_thuoc_id") or []
+        if not isinstance(lien_ket, list) or not all(isinstance(m, str) for m in lien_ket):
+            loi.append("bai_thuoc_id phải là danh sách mã thuốc")
+        else:
+            thuoc = {t["id"]: t for t in _doc_tho("thuoc")[1]}
+            thieu = [m for m in lien_ket if m not in thuoc]
+            chua_duyet = [m for m in lien_ket if m in thuoc and trang_thai(thuoc[m]) != "verified"]
+            if thieu:
+                loi.append(f"Bài thuốc chưa có dữ liệu: {', '.join(thieu)}")
+            if chua_duyet:
+                loi.append(f"Thuốc liên kết chưa được duyệt: {', '.join(chua_duyet)}")
     return loi
 
 
@@ -178,7 +254,7 @@ def cap_nhat_trang_thai(loai: str, id_: str, trang_thai_moi: str, nguoi_duyet_id
         raise LoiDuLieu(f"Trạng thái không hợp lệ: {trang_thai_moi}")
     if ghi_chu is not None and (not isinstance(ghi_chu, str) or len(ghi_chu) > DO_DAI_TOI_DA):
         raise LoiDuLieu("Ghi chú không hợp lệ")
-    with _khoa:
+    with khoa_thao_tac():
         goc, ds = _doc_tho(loai)
         r = next((x for x in ds if x.get("id") == id_), None)
         if r is None:
@@ -213,14 +289,8 @@ def _kiem_tra_gia_tri(truong: str, kieu: type, gia_tri: Any) -> Any:
     raise LoiDuLieu(f"Không sửa được {truong}")
 
 
-def sua_noi_dung(loai: str, id_: str, thay_doi: Dict[str, Any],
-                 nguoi_sua_id: Optional[int] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
-    """Sửa các trường nội dung được phép. Trả (bản trước, bản sau).
-
-    - Trường lạ, id, verification_status... -> LoiDuLieu (không lặng lẽ bỏ qua).
-    - Sửa nội dung thì bản ghi quay về pending: nội dung mới phải được duyệt lại,
-      kể cả khi bản cũ đã verified.
-    """
+def kiem_tra_thay_doi(loai: str, thay_doi: Dict[str, Any]) -> Dict[str, Any]:
+    """Kiểm tra (không ghi gì) và trả bản đã làm sạch của các trường muốn sửa."""
     if loai not in TRUONG_DUOC_SUA:
         raise KhongTimThay(f"Loại dữ liệu không hợp lệ: {loai}")
     if not isinstance(thay_doi, dict) or not thay_doi:
@@ -232,8 +302,19 @@ def sua_noi_dung(loai: str, id_: str, thay_doi: Dict[str, Any],
     sach = {k: _kiem_tra_gia_tri(k, cho_phep[k], v) for k, v in thay_doi.items()}
     if "ten" in sach and not sach["ten"]:
         raise LoiDuLieu("Tên không được để trống")
+    return sach
 
-    with _khoa:
+
+def sua_noi_dung(loai: str, id_: str, thay_doi: Dict[str, Any],
+                 nguoi_sua_id: Optional[int] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """Sửa các trường nội dung được phép. Trả (bản trước, bản sau).
+
+    - Trường lạ, id, verification_status... -> LoiDuLieu (không lặng lẽ bỏ qua).
+    - Sửa nội dung thì bản ghi quay về pending: nội dung mới phải được duyệt lại,
+      kể cả khi bản cũ đã verified.
+    """
+    sach = kiem_tra_thay_doi(loai, thay_doi)
+    with khoa_thao_tac():
         goc, ds = _doc_tho(loai)
         r = next((x for x in ds if x.get("id") == id_), None)
         if r is None:
@@ -251,7 +332,7 @@ def benh_lien_quan(loai: str, id_: str) -> List[str]:
     """Id các bệnh có đoạn văn chứa nội dung của thuốc / món ăn này."""
     if loai == "benh":
         return []
-    with _khoa:
+    with khoa_thao_tac():
         if loai == "thuoc":
             return [b["id"] for b in _doc_tho("benh")[1] if id_ in (b.get("bai_thuoc_id") or [])]
         if loai == "mon_an":

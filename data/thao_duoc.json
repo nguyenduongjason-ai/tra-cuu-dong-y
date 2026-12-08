@@ -11,6 +11,7 @@
         "lieu_luong": "3-10g mỗi ngày",
         "luu_y": "Người bị huyết hư không nên dùng",
         "nguon_sach": "Bách Thảo Cương Mục",
+        "trang": 0,
         "verification_status": "pending",
         "hinh": "TD001.jpg"
       },
@@ -24,6 +25,7 @@
         "lieu_luong": "10-15g mỗi ngày",
         "luu_y": "Người bị huyết nhiệt không nên dùng",
         "nguon_sach": "Hoàng Đế Nội Kinh",
+        "trang": 0,
         "verification_status": "pending",
         "hinh": "TD002.jpg"
       }

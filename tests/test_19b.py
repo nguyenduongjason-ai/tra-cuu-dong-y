@@ -32,6 +32,7 @@ def doc(thu_muc, ten):
 # ---------- Đọc ----------
 
 def test_doc_du_lieu_va_id_mon_an(kho):
+    # id món ăn cố định trong file (19D), không gán theo vị trí
     assert [b["id"] for b in du_lieu.lay_danh_sach("benh")] == ["BL001", "BL002"]
     assert [t["id"] for t in du_lieu.lay_danh_sach("thuoc")] == ["TD001", "TD002"]
     assert [m["id"] for m in du_lieu.lay_danh_sach("mon_an")] == ["TA001", "TA002", "TA003", "TA004", "TA005"]
@@ -48,7 +49,7 @@ def test_ban_sao_khong_anh_huong_file(kho):
     assert du_lieu.lay_ban_ghi("benh", "BL001")["ten"] == "Mất ngủ"
 
 
-def test_ds_cho_duyet(kho):
+def test_ds_cho_duyet(kho_duyet_duoc):
     ds = du_lieu.ds_cho_duyet()
     assert len(ds) == 9  # 2 bệnh + 2 thuốc + 5 món (món thiếu trạng thái = pending)
     assert {d["loai"] for d in ds} == {"benh", "thuoc", "mon_an"}
@@ -67,10 +68,10 @@ def test_trung_id_bi_bao_loi(kho):
 
 # ---------- Đổi trạng thái ----------
 
-def test_duyet_thuoc_ghi_file_giu_cau_truc(kho):
+def test_duyet_thuoc_ghi_file_giu_cau_truc(kho_duyet_duoc):
     truoc, sau = du_lieu.cap_nhat_trang_thai("thuoc", "TD001", "verified", nguoi_duyet_id=7, ghi_chu="đúng sách")
     assert truoc["verification_status"] == "pending" and sau["verification_status"] == "verified"
-    goc = doc(kho, "thao_duoc.json")
+    goc = doc(kho_duyet_duoc, "thao_duoc.json")
     assert list(goc) == ["herb_database"]
     r = goc["herb_database"]["records"]
     assert r[0]["verification_status"] == "verified"
@@ -116,7 +117,7 @@ def test_sua_kiem_tra_kieu(kho):
         du_lieu.sua_noi_dung("benh", "BL001", {})
 
 
-def test_sua_ban_da_duyet_quay_ve_pending(kho):
+def test_sua_ban_da_duyet_quay_ve_pending(kho_duyet_duoc):
     du_lieu.cap_nhat_trang_thai("thuoc", "TD001", "verified")
     truoc, sau = du_lieu.sua_noi_dung("thuoc", "TD001", {"lieu_luong": "5g mỗi ngày"}, nguoi_sua_id=3)
     assert truoc["verification_status"] == "verified"
@@ -133,16 +134,16 @@ def test_ghi_mon_an_luu_id(kho):
 
 # ---------- Ghi nguyên tử + khoá ----------
 
-def test_ghi_loi_giu_nguyen_file_cu(kho, monkeypatch):
-    goc_bytes = (kho / "thao_duoc.json").read_bytes()
+def test_ghi_loi_giu_nguyen_file_cu(kho_duyet_duoc, monkeypatch):
+    goc_bytes = (kho_duyet_duoc / "thao_duoc.json").read_bytes()
 
     def hong(*a, **k):
         raise OSError("ổ đĩa đầy")
     monkeypatch.setattr(du_lieu.json, "dump", hong)
     with pytest.raises(OSError):
         du_lieu.cap_nhat_trang_thai("thuoc", "TD001", "verified")
-    assert (kho / "thao_duoc.json").read_bytes() == goc_bytes
-    assert not list(kho.glob(".tam_*"))
+    assert (kho_duyet_duoc / "thao_duoc.json").read_bytes() == goc_bytes
+    assert not list(kho_duyet_duoc.glob(".tam_*"))
 
 
 def test_ghi_dong_thoi_khong_mat_thay_doi(kho):
@@ -169,7 +170,7 @@ def test_ingest_all_chay_lai_khong_nhan_doi(kho):
     assert "food_TA003" in ids
 
 
-def test_dong_bo_thuoc_cap_nhat_benh_lien_quan(kho):
+def test_dong_bo_thuoc_cap_nhat_benh_lien_quan(kho_duyet_duoc):
     du_lieu.sua_noi_dung("benh", "BL001", {"bai_thuoc_id": ["TD001"]})
     ingest.ingest_all()
     # Thuốc còn pending: đoạn văn bệnh không có liều lượng
@@ -189,7 +190,7 @@ def test_dong_bo_thuoc_cap_nhat_benh_lien_quan(kho):
     assert vector_store.lay_chunk("herb_TD001")["metadata"]["verification_status"] == "pending"
 
 
-def test_dong_bo_mon_an_ca_benh_cu_va_moi(kho):
+def test_dong_bo_mon_an_ca_benh_cu_va_moi(kho_duyet_duoc):
     du_lieu.cap_nhat_trang_thai("mon_an", "TA003", "verified")  # Lê -> nên ăn cho BL001
     ingest.ingest_all()
     assert "Lê" in vector_store.lay_chunk("disease_BL001")["text"]
@@ -200,7 +201,7 @@ def test_dong_bo_mon_an_ca_benh_cu_va_moi(kho):
     assert "Lê" not in vector_store.lay_chunk("disease_BL001")["text"]
 
 
-def test_search_chi_tra_ban_da_duyet(kho):
+def test_search_chi_tra_ban_da_duyet(kho_duyet_duoc):
     ingest.ingest_all()
     assert vector_store.search("bạc hà", k=5) == []  # chưa có gì verified
     du_lieu.cap_nhat_trang_thai("thuoc", "TD001", "verified")

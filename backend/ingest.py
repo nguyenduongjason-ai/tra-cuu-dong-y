@@ -154,7 +154,15 @@ def dong_bo(loai: str, id_: str, ban_truoc: Optional[Dict[str, Any]] = None) -> 
     Thuốc hoặc món ăn đổi thì đoạn văn của các bệnh có chứa nó cũng phải dựng lại,
     kể cả bệnh mà bản ghi CŨ trỏ tới (ban_truoc), để không còn nội dung cũ.
     Trả danh sách vector id đã ghi.
+
+    Chạy trong khoa_thao_tac(): JSON đọc ra và vector ghi vào thuộc cùng một thời
+    điểm, thao tác khác không chen vào giữa để ghi đè bằng trạng thái cũ.
     """
+    with du_lieu.khoa_thao_tac():
+        return _dong_bo(loai, id_, ban_truoc)
+
+
+def _dong_bo(loai: str, id_: str, ban_truoc: Optional[Dict[str, Any]]) -> List[str]:
     thuoc_theo_id, mon_an = _ngu_canh()
     record = du_lieu.lay_ban_ghi(loai, id_)
     da_ghi = [_ghi_vector(loai, record, thuoc_theo_id, mon_an)]
@@ -173,8 +181,14 @@ def ingest_all() -> int:
     """Dựng lại toàn bộ vector từ JSON (JSON là nguồn gốc).
 
     Chạy lại bao nhiêu lần cũng được: ghi đè theo id, xoá chunk không còn trong JSON.
-    Trả số chunk đã ghi.
+    Trả số chunk đã ghi. Giữ khoá dữ liệu suốt quá trình (máy chủ đang duyệt/sửa
+    thì lệnh này chờ, và ngược lại).
     """
+    with du_lieu.khoa_thao_tac():
+        return _ingest_all()
+
+
+def _ingest_all() -> int:
     thuoc_theo_id, mon_an = _ngu_canh()
     con_lai = set()
     for loai in ('benh', 'thuoc', 'mon_an'):

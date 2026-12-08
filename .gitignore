@@ -27,3 +27,7 @@ __pycache__/
 
 # Python virtualenv
 .venv/
+
+# Khoá thao tác dữ liệu (Task 19D)
+data/.khoa_du_lieu
+data/.tam_*
