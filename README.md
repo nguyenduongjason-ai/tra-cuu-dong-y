@@ -50,7 +50,8 @@ tra-cuu-dong-y/
 
 - `data/*.json` là **nguồn gốc duy nhất** của bệnh / thuốc / món ăn.
 - `data/vector_db/` chỉ là bản dựng lại từ JSON, chạy lại `python -m backend.ingest` là có lại.
-- `data/app.db` chỉ giữ người dùng, vai trò, nhật ký thao tác, lịch sử hỏi đáp, cache.
+- `data/app.db` giữ người dùng, vai trò và nhật ký thao tác duyệt / sửa (`audit_log`).
+- Bảng lịch sử hỏi đáp (`History`) và cache câu trả lời (`AnswerCache`) mới có model trong `backend/models.py`, **chưa được ghi hay đọc ở đâu**. Sẽ dùng từ Task 22 (cache) hoặc một task riêng (lịch sử); hiện câu hỏi / câu trả lời không được lưu.
 
 ## Định dạng dữ liệu
 
@@ -68,7 +69,9 @@ Dữ liệu lồng một cấp, `records` nằm trong dict con. Mỗi bản ghi 
 
 `verification_status` là `pending` / `verified` / `rejected`. RAG chỉ trả lời từ bản ghi `verified`.
 
-Điều kiện để được duyệt (`verified`): có `ten`, `nguon_sach` không rỗng, `trang` là số nguyên > 0; bệnh thì mọi bài thuốc trong `bai_thuoc_id` phải đã `verified`. Chỉ tài khoản vai trò `bac_si` được duyệt / từ chối / sửa; `admin` chỉ xem. Sửa nội dung thì bản ghi quay về `pending`.
+Mỗi bản ghi có `phien_ban` (số nguyên, bản ghi cũ thiếu trường coi là 1). Mỗi lần duyệt / từ chối / sửa thành công, phiên bản tăng 1. Trang admin gửi kèm phiên bản lúc mở form; nếu bản ghi đã bị người khác đổi trước đó, API trả 409 và không ghi gì. Không sửa tay `phien_ban`.
+
+Điều kiện để được duyệt (`verified`): có `ten`, `nguon_sach` không rỗng, `trang` là số nguyên > 0; bệnh thì mọi bài thuốc trong `bai_thuoc_id` phải đã `verified`. Chỉ tài khoản vai trò `bac_si` được duyệt / từ chối / sửa; `admin` chỉ xem. `bac_si` mở lại được cả bản đã duyệt hoặc đã từ chối để sửa; sửa nội dung thì bản ghi quay về `pending`.
 
 Dữ liệu mới luôn thêm ở trạng thái `pending`, chép đúng từ sách kèm tên sách và trang, rồi chạy lại ingest; thầy thuốc duyệt trên `frontend/admin.html`.
 
@@ -101,7 +104,7 @@ curl http://localhost:8000/health   # {"status": "ok"}
 Lưu ý:
 
 - Model trả lời là **Qwen3:8b** qua Ollama (Q4_K_M ~4,68 GB, tổng với ngữ cảnh 8K ~5,81 GB, vừa VRAM 12 GB). Không dùng `qwen3-coder:30b` để trả lời vì quá lớn cho 12 GB VRAM.
-- Embedding **BGE-M3** (`BAAI/bge-m3`) chạy bằng sentence-transformers, tự tải lần đầu khi ingest — không cần `ollama pull bge-m3`.
+- Embedding **BGE-M3** (`BAAI/bge-m3`) chạy bằng sentence-transformers, tự tải lần đầu khi ingest, không tải qua Ollama.
 - Chạy lại ingest không nhân đôi chunk: chunk được ghi đè theo id, chunk không còn trong JSON thì bị gỡ.
 
 ### 2. Frontend
@@ -133,8 +136,11 @@ Không có API nào tự nâng quyền.
 ```bash
 pip install -r backend/requirements-dev.txt
 python -m pytest tests
-node --check frontend/app.js frontend/admin.js
+node --check frontend/app.js
+node --check frontend/admin.js
 ```
+
+`node --check` phải chạy riêng từng file: viết `node --check a.js b.js` thì chỉ `a.js` được kiểm tra.
 
 Test dùng thư mục dữ liệu, DB và vector tạm, không đụng `data/` thật, không cần Ollama hay tải model.
 
@@ -143,6 +149,7 @@ Test dùng thư mục dữ liệu, DB và vector tạm, không đụng `data/` t
 - Task 1–18: nền tảng, backend lõi, RAG có nguồn, độ sâu theo chế độ, cảnh báo cấp cứu, giọng nói, đăng nhập, hồ sơ, PWA — xong
 - Task 19 (19.0 / 19A / 19B / 19C / 19D): vai trò, nhật ký, kho JSON, API duyệt / sửa, khoá thao tác — xong
 - Task 20 / 20A: giao diện admin duyệt — xong
+- Task 20B / 20C: số phiên bản chặn form cũ ghi đè, xem theo trạng thái, mở lại bản đã duyệt / từ chối để sửa, chữ tối thiểu 18px — xong
 - Task 21: nhập 50 bệnh / 50 thuốc từ sách — **bị chặn**, chờ sách nguồn, danh sách đã chốt và thầy thuốc duyệt
 - Task 22–24: hàng đợi + cache, quyên góp, triển khai — chưa làm
 

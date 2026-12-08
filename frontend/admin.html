@@ -14,7 +14,15 @@
         <p id="loginLink" style="display: none;"><a href="index.html" class="back-link">Đăng nhập ở trang tra cứu</a></p>
         <div id="adminPanel" style="display: none;">
             <p id="roleInfo" class="role-info"></p>
-            <div class="filter-bar">
+            <p class="filter-label">Trạng thái:</p>
+            <div class="filter-bar" role="group" aria-label="Lọc theo trạng thái">
+                <button class="filter-btn active" data-trang-thai="pending">Chờ duyệt</button>
+                <button class="filter-btn" data-trang-thai="verified">Đã duyệt</button>
+                <button class="filter-btn" data-trang-thai="rejected">Đã từ chối</button>
+                <button class="filter-btn" data-trang-thai="tat_ca">Tất cả</button>
+            </div>
+            <p class="filter-label">Loại:</p>
+            <div class="filter-bar" role="group" aria-label="Lọc theo loại">
                 <button class="filter-btn active" data-loai="">Tất cả</button>
                 <button class="filter-btn" data-loai="benh">Bệnh</button>
                 <button class="filter-btn" data-loai="thuoc">Thuốc</button>
@@ -28,6 +36,7 @@
         </div>
         <div id="editSection" class="edit-section" style="display: none;">
             <h2 id="editTitle"></h2>
+            <div id="editWarning" class="warning-box" style="display: none;"></div>
             <div id="editForm" class="form-group"></div>
             <label for="editNote">Ghi chú sửa (bắt buộc ghi lý do)</label>
             <textarea id="editNote" rows="3"></textarea>

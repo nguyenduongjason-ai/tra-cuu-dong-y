@@ -24,7 +24,7 @@
 
 - **JSON trong `data/` là nguồn gốc duy nhất** của bệnh / thuốc / món ăn (`benh_ly.json`, `thao_duoc.json`, `thuc_an.json`). Mọi thay đổi nội dung và trạng thái duyệt đều ghi vào JSON trước.
 - **Vector (ChromaDB `data/vector_db/`) chỉ là bản dựng lại từ JSON**, không sửa tay. Sau mỗi thao tác duyệt/sửa, backend dựng lại chunk liên quan; lỗi thì gỡ chunk đó và báo, chạy lại `python -m backend.ingest` để dựng toàn bộ.
-- **SQLite (`data/app.db`) chỉ giữ** người dùng, vai trò, nhật ký thao tác (`audit_log`), lịch sử hỏi đáp và cache — KHÔNG giữ nội dung y học.
+- **SQLite (`data/app.db`) chỉ giữ** người dùng, vai trò, nhật ký thao tác (`audit_log`) — KHÔNG giữ nội dung y học. Bảng lịch sử hỏi đáp (`History`) và cache (`AnswerCache`) mới có model, **chưa được ghi hay đọc**; cache làm ở Task 22, lịch sử làm ở một task riêng.
 - Mọi thao tác ghi JSON + vector chạy trong một khoá chung (`du_lieu.khoa_thao_tac()`, có khoá file), kể cả khi chạy `python -m backend.ingest` ở tiến trình khác.
 
 ### Quy tắc duyệt dữ liệu (đã làm ở Task 19C/19D)
@@ -34,6 +34,8 @@
 - Muốn `verified` phải có `ten`, `nguon_sach` không rỗng và `trang` là số nguyên > 0.
 - Bệnh chỉ được duyệt khi mọi bài thuốc nó trỏ tới (`bai_thuoc_id`) đã tồn tại và đã `verified`.
 - Sửa nội dung thì bản ghi quay về `pending`, phải duyệt lại. Từ chối bắt buộc ghi lý do.
+- `bac_si` mở lại được bản `verified` hoặc `rejected` để sửa (Task 20B/20C); lưu xong quay về `pending`.
+- Mỗi bản ghi có `phien_ban`; duyệt / từ chối / sửa phải gửi `phien_ban_du_kien` khớp phiên bản hiện tại, không khớp trả 409 và không ghi gì (kiểm tra nằm trong khoá). Thành công thì tăng 1, audit ghi `phien_ban_cu` / `phien_ban_moi`.
 - Mỗi thao tác ghi `audit_log` trước khi đổi dữ liệu; không ghi được nhật ký thì không đổi gì.
 
 ## Tiến độ
@@ -46,7 +48,9 @@
 | 19B | Kho dữ liệu JSON (`backend/du_lieu.py`) + đồng bộ vector theo bản ghi | ✅ Xong |
 | 19C | API admin: danh sách chờ duyệt, duyệt / từ chối, sửa | ✅ Xong |
 | 19D | Khoá thao tác, siết điều kiện duyệt, chỉ `bac_si` duyệt | ✅ Xong |
-| 20 / 20A | Giao diện `frontend/admin.html`, chữ ≥ 18px, hiện trường `hinh` | ✅ Xong |
+| 20 / 20A | Giao diện `frontend/admin.html`, nút 18px, hiện trường `hinh` | ✅ Xong |
+| 20B | Số phiên bản chặn form cũ ghi đè (409), `GET /api/admin/ban-ghi` lọc theo trạng thái | ✅ Xong |
+| 20C | Admin lọc trạng thái, mở lại bản đã duyệt / từ chối để sửa, chữ tối thiểu 18px | ✅ Xong |
 | 21 | Nhập dữ liệu thật từ sách | ⛔ Bị chặn (xem Task 21) |
 | 22–24 | Hàng đợi + cache, quyên góp, triển khai | ⏳ Chưa làm |
 
@@ -107,7 +111,7 @@ Kiểm thử: `python -m pytest tests` (dùng dữ liệu tạm, không đụng 
 - **Mục tiêu:** Nhúng được văn bản tiếng Việt và tìm đoạn liên quan bằng vector.
 - **File cần tạo/sửa:** `backend/embed.py`, `backend/vector_store.py`
 - **Chi tiết kỹ thuật:** Dùng `sentence-transformers`, model `BAAI/bge-m3`; `embed(text: str) -> list[float]` trả vector 1024 chiều; `vector_store.py` dùng ChromaDB, thư mục `data/vector_db/`, collection `dong_y`, hàm `add_chunk(id: str, text: str, metadata: dict) -> None` và `search(query: str, k: int = 5) -> list[dict]`; metadata bắt buộc có `verification_status`, `nguon_sach`.
-- **Tiêu chí nghiệm thu (Test):** `python -c "from backend.embed import embed; print(len(embed('mất ngủ')))"` ra `1024`; `ollama pull bge-m3` hoặc tải model lần đầu thành công, không lỗi VRAM.
+- **Tiêu chí nghiệm thu (Test):** `python -c "from backend.embed import embed; print(len(embed('mất ngủ')))"` ra `1024`; tải model `BAAI/bge-m3` lần đầu (sentence-transformers tự tải, không dùng Ollama cho embedding) thành công, không lỗi VRAM.
 
 #### Task 8 — Ingest JSON sách thành chunk và vector
 
@@ -241,7 +245,7 @@ Kiểm thử: `python -m pytest tests` (dùng dữ liệu tạm, không đụng 
 
 - **Mục tiêu:** Chạy được toàn bộ hệ thống trên máy RTX 3060 và cho nhóm nhỏ người quen thử qua tên miền.
 - **File cần tạo/sửa:** `README.md`, `backend/app.py`
-- **Chi tiết kỹ thuật:** Chạy theo thứ tự: `ollama serve`, `ollama pull qwen3:8b`, `python -m backend.ingest` (lần đầu tự tải model nhúng `BAAI/bge-m3` qua sentence-transformers, không cần `ollama pull bge-m3`), `uvicorn backend.app:app --port 8000`; mở công khai bằng Cloudflare Tunnel, cấu hình quan trọng:
+- **Chi tiết kỹ thuật:** Chạy theo thứ tự: `ollama serve`, `ollama pull qwen3:8b`, `python -m backend.ingest` (lần đầu tự tải model nhúng `BAAI/bge-m3` qua sentence-transformers, không tải qua Ollama), `uvicorn backend.app:app --port 8000`; mở công khai bằng Cloudflare Tunnel, cấu hình quan trọng:
   ```bash
   cloudflared tunnel --url http://localhost:8000
   ```
@@ -261,8 +265,8 @@ Kiểm thử: `python -m pytest tests` (dùng dữ liệu tạm, không đụng 
 - [ ] Ai là thầy thuốc duyệt đầu tiên, tài khoản admin của họ là gì?
 - [ ] Nhà cung cấp SMS OTP sau này dùng bên nào, hay giữ PIN 6 số lâu dài?
 - [ ] Gợi ý thầy thuốc / nhà thuốc gần địa chỉ: làm ở giai đoạn sau, chưa làm ở v1.
-- [ ] Hai thầy thuốc cùng sửa một bản ghi: hiện người lưu sau ghi đè người trước. Có cần thêm số phiên bản (`phien_ban`) và từ chối khi bản đang sửa đã cũ không? (Nên làm trước khi có từ 2 thầy thuốc trở lên.)
-- [ ] Bản ghi đã `verified` hiện không mở lại để sửa trên `admin.html` (chỉ hiện bản chờ duyệt). Có cần nút "mở lại để sửa" (đưa về `pending`, ghi nhật ký) không?
+- [x] Hai thầy thuốc cùng sửa một bản ghi → đã quyết: thêm `phien_ban`, form cũ nhận 409 (Task 20B/20C).
+- [x] Mở lại bản `verified` / `rejected` để sửa → đã quyết: `bac_si` được mở lại, lưu xong về `pending` (Task 20B/20C).
 
 ## Định nghĩa hoàn thành v1
 

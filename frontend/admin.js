@@ -1,9 +1,12 @@
 // Task 20: trang duyệt dữ liệu cho thầy thuốc (bac_si) và quản trị (admin, chỉ xem).
+// Task 20C: lọc theo trạng thái, mở lại bản đã duyệt / đã từ chối để sửa, gửi kèm
+// phiên bản để backend chặn form cũ ghi đè (409).
 // AN TOÀN: mọi dữ liệu lấy từ API đều hiển thị bằng textContent, không dùng innerHTML.
 
 const API_BASE = "http://localhost:8000";
 
 const TEN_LOAI = { benh: "Bệnh", thuoc: "Thuốc", mon_an: "Món ăn" };
+const TEN_TRANG_THAI = { pending: "Chờ duyệt", verified: "Đã duyệt", rejected: "Đã từ chối", tat_ca: "Tất cả trạng thái" };
 
 // Trường được sửa theo từng loại (khớp TRUONG_DUOC_SUA ở backend/du_lieu.py).
 // kieu: "chuoi" (ô 1 dòng), "doan" (ô nhiều dòng), "ds" (mỗi mục một dòng), "so" (số trang)
@@ -28,7 +31,7 @@ const TRUONG_SUA = {
 };
 
 // Trường không hiện trong phần nội dung thẻ (đã hiện ở đầu thẻ hoặc là thông tin kỹ thuật)
-const TRUONG_AN = new Set(["id", "ten", "nguon_sach", "trang", "verification_status", "hinh"]);
+const TRUONG_AN = new Set(["id", "ten", "nguon_sach", "trang", "verification_status", "hinh", "phien_ban"]);
 const NHAN_TRUONG = {};
 Object.values(TRUONG_SUA).forEach(ds => ds.forEach(([k, nhan]) => { NHAN_TRUONG[k] = nhan; }));
 Object.assign(NHAN_TRUONG, {
@@ -39,7 +42,8 @@ Object.assign(NHAN_TRUONG, {
 let vaiTro = null;
 let danhSach = [];
 let loaiDangLoc = "";
-let dangSua = null; // { loai, id, ban_ghi }
+let trangThaiDangLoc = "pending";
+let dangSua = null; // { loai, id, ban_ghi, phien_ban, trang_thai }
 
 const $ = id => document.getElementById(id);
 
@@ -133,12 +137,12 @@ async function khoiDong() {
         ? `Thầy thuốc: ${me.ten || ""} (được duyệt, từ chối, sửa)`
         : `Quản trị: ${me.ten || ""} (chỉ xem, không duyệt / sửa)`;
     $("adminPanel").style.display = "block";
-    await taiChoDuyet();
+    await taiDanhSach();
 }
 
-async function taiChoDuyet() {
+async function taiDanhSach() {
     try {
-        const res = await goiApi("/api/admin/cho-duyet");
+        const res = await goiApi(`/api/admin/ban-ghi?trang_thai=${encodeURIComponent(trangThaiDangLoc)}`);
         if (!res.ok) {
             hienThongBao(await docLoi(res), true);
             return;
@@ -161,9 +165,10 @@ function veDanhSach() {
     const hop = $("pendingList");
     hop.replaceChildren();
     const loc = danhSach.filter(b => !loaiDangLoc || b.loai === loaiDangLoc);
-    $("pendingCount").textContent = `Đang chờ duyệt: ${loc.length} mục`;
+    const tenLoc = TEN_TRANG_THAI[trangThaiDangLoc] || trangThaiDangLoc;
+    $("pendingCount").textContent = `${tenLoc}: ${loc.length} mục`;
     if (!loc.length) {
-        hop.appendChild(taoPhanTu("p", "", "Không có mục nào đang chờ duyệt."));
+        hop.appendChild(taoPhanTu("p", "", `Không có mục nào (${tenLoc.toLowerCase()}).`));
         return;
     }
     loc.forEach(b => hop.appendChild(taoThe(b)));
@@ -175,6 +180,9 @@ function taoThe(b) {
     the.appendChild(taoPhanTu("h3", "", nd.ten || b.ten || "(chưa có tên)"));
     the.appendChild(taoPhanTu("div", "card-meta",
         `${TEN_LOAI[b.loai] || b.loai} · Mã: ${b.id} · Nguồn: ${giaTriHienThi(nd.nguon_sach)} · Trang: ${giaTriHienThi(nd.trang)}`));
+    const tt = b.verification_status || "pending";
+    the.appendChild(taoPhanTu("div", `card-status status-${tt}`,
+        `Trạng thái: ${TEN_TRANG_THAI[tt] || tt} · Phiên bản: ${b.phien_ban ?? 1}`));
 
     // Tên file hình chỉ hiện dạng chữ (không tải ảnh từ đường dẫn trong dữ liệu)
     const dongHinh = taoPhanTu("div", "card-field");
@@ -190,15 +198,24 @@ function taoThe(b) {
         the.appendChild(dong);
     });
 
+    // Chỉ thầy thuốc có nút thao tác; quản trị chỉ xem ở mọi trạng thái.
     if (vaiTro === "bac_si") {
         const nhom = taoPhanTu("div", "card-actions");
-        const nutDuyet = taoPhanTu("button", "btn-approve", "Duyệt");
-        const nutTuChoi = taoPhanTu("button", "btn-reject", "Từ chối");
-        const nutSua = taoPhanTu("button", "btn-edit", "Sửa");
-        const cacNut = [nutDuyet, nutTuChoi, nutSua];
-        nutDuyet.addEventListener("click", () => doiTrangThai(b, "verified", cacNut));
-        nutTuChoi.addEventListener("click", () => doiTrangThai(b, "rejected", cacNut));
-        nutSua.addEventListener("click", () => moFormSua(b));
+        let cacNut;
+        if (tt === "pending") {
+            const nutDuyet = taoPhanTu("button", "btn-approve", "Duyệt");
+            const nutTuChoi = taoPhanTu("button", "btn-reject", "Từ chối");
+            const nutSua = taoPhanTu("button", "btn-edit", "Sửa");
+            cacNut = [nutDuyet, nutTuChoi, nutSua];
+            nutDuyet.addEventListener("click", () => doiTrangThai(b, "verified", cacNut));
+            nutTuChoi.addEventListener("click", () => doiTrangThai(b, "rejected", cacNut));
+            nutSua.addEventListener("click", () => moFormSua(b));
+        } else {
+            // Bản đã duyệt / đã từ chối: chỉ mở lại để sửa (lưu xong quay về chờ duyệt)
+            const nutMoLai = taoPhanTu("button", "btn-edit", "Mở lại để sửa");
+            cacNut = [nutMoLai];
+            nutMoLai.addEventListener("click", () => moFormSua(b));
+        }
         cacNut.forEach(n => nhom.appendChild(n));
         the.appendChild(nhom);
     }
@@ -216,6 +233,15 @@ function baoKetQua(data, viec) {
     else hienThongBao(`${viec} xong.`);
 }
 
+// 409: người khác đã đổi bản ghi sau khi trang này tải -> không ghi, tải lại danh sách
+async function xuLyXungDot(res, maBanGhi) {
+    const chiTiet = await docLoi(res);
+    dongFormSua();
+    await taiDanhSach();
+    hienThongBao(`Không lưu: bản ghi ${maBanGhi} đã bị người khác thay đổi trong lúc bạn đang xem. `
+        + `Danh sách đã được tải lại, vui lòng xem lại nội dung mới rồi làm lại. (${chiTiet})`, true);
+}
+
 async function doiTrangThai(b, trangThai, cacNut) {
     const viec = trangThai === "verified" ? "Duyệt" : "Từ chối";
     const ghiChu = window.prompt(`${viec} "${b.ten || b.id}" (${b.id}).\nGhi chú (ví dụ: đã đối chiếu sách trang ...):`, "");
@@ -230,15 +256,20 @@ async function doiTrangThai(b, trangThai, cacNut) {
     try {
         const res = await goiApi(`/api/admin/duyet/${encodeURIComponent(b.loai)}/${encodeURIComponent(b.id)}`, {
             method: "POST",
-            body: JSON.stringify({ trang_thai: trangThai, ghi_chu: ghiChu.trim() }),
+            body: JSON.stringify({ trang_thai: trangThai, ghi_chu: ghiChu.trim(), phien_ban_du_kien: b.phien_ban ?? 1 }),
         });
+        if (res.status === 409) {
+            await xuLyXungDot(res, b.id);
+            return;
+        }
         if (!res.ok) {
             hienThongBao(await docLoi(res), true);  // detail đã nói rõ lý do
             cacNut.forEach(n => { n.disabled = false; });
             return;
         }
-        baoKetQua(await res.json(), viec);
-        await taiChoDuyet();
+        const kq = await res.json();
+        await taiDanhSach();
+        baoKetQua(kq, viec);
     } catch (e) {
         if (e.message !== "401") {
             hienThongBao("Không kết nối được máy chủ.", true);
@@ -249,8 +280,19 @@ async function doiTrangThai(b, trangThai, cacNut) {
 
 function moFormSua(b) {
     const nd = b.noi_dung || {};
-    dangSua = { loai: b.loai, id: b.id, ban_ghi: nd };
+    const tt = b.verification_status || "pending";
+    dangSua = { loai: b.loai, id: b.id, ban_ghi: nd, phien_ban: b.phien_ban ?? 1, trang_thai: tt };
     $("editTitle").textContent = `Sửa ${TEN_LOAI[b.loai] || b.loai} ${b.id}`;
+    const canhBao = $("editWarning");
+    if (tt === "pending") {
+        canhBao.textContent = "";
+        canhBao.style.display = "none";
+    } else {
+        canhBao.textContent = `Mục này đang ở trạng thái "${TEN_TRANG_THAI[tt] || tt}". `
+            + "Sau khi lưu sửa, mục sẽ quay về \"Chờ duyệt\" và KHÔNG được dùng để trả lời "
+            + "cho đến khi thầy thuốc duyệt lại.";
+        canhBao.style.display = "block";
+    }
     const form = $("editForm");
     form.replaceChildren();
     (TRUONG_SUA[b.loai] || []).forEach(([k, nhan, kieu]) => {
@@ -318,22 +360,31 @@ async function luuSua() {
         hienThongBao("Chưa có thay đổi nào.", true);
         return;
     }
-    if (!window.confirm(`Lưu sửa ${dangSua.id}? Sau khi sửa, mục này phải được duyệt lại.`)) return;
+    const loiNhac = dangSua.trang_thai === "pending"
+        ? `Lưu sửa ${dangSua.id}? Sau khi sửa, mục này phải được duyệt lại.`
+        : `Lưu sửa ${dangSua.id}? Mục đang "${TEN_TRANG_THAI[dangSua.trang_thai] || dangSua.trang_thai}" `
+          + "sẽ quay về \"Chờ duyệt\" và không được dùng để trả lời cho đến khi duyệt lại.";
+    if (!window.confirm(loiNhac)) return;
 
     const nut = $("saveEditBtn");
     nut.disabled = true;
     try {
         const res = await goiApi(`/api/admin/sua/${encodeURIComponent(dangSua.loai)}/${encodeURIComponent(dangSua.id)}`, {
             method: "PUT",
-            body: JSON.stringify({ thay_doi: thayDoi, ghi_chu: ghiChu }),
+            body: JSON.stringify({ thay_doi: thayDoi, ghi_chu: ghiChu, phien_ban_du_kien: dangSua.phien_ban }),
         });
+        if (res.status === 409) {
+            await xuLyXungDot(res, dangSua.id);
+            return;
+        }
         if (!res.ok) {
             hienThongBao(`Sửa không được: ${await docLoi(res)}`, true);
             return;
         }
-        baoKetQua(await res.json(), "Sửa");
+        const kq = await res.json();
         dongFormSua();
-        await taiChoDuyet();
+        await taiDanhSach();
+        baoKetQua(kq, "Sửa");
     } catch (e) {
         if (e.message !== "401") hienThongBao("Không kết nối được máy chủ.", true);
     } finally {
@@ -342,18 +393,27 @@ async function luuSua() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll(".filter-btn").forEach(nut => {
+    document.querySelectorAll(".filter-btn[data-loai]").forEach(nut => {
         nut.addEventListener("click", () => {
-            document.querySelectorAll(".filter-btn").forEach(n => n.classList.remove("active"));
+            document.querySelectorAll(".filter-btn[data-loai]").forEach(n => n.classList.remove("active"));
             nut.classList.add("active");
             loaiDangLoc = nut.dataset.loai || "";
             veDanhSach();
         });
     });
+    document.querySelectorAll(".filter-btn[data-trang-thai]").forEach(nut => {
+        nut.addEventListener("click", async () => {
+            document.querySelectorAll(".filter-btn[data-trang-thai]").forEach(n => n.classList.remove("active"));
+            nut.classList.add("active");
+            trangThaiDangLoc = nut.dataset.trangThai || "pending";
+            dongFormSua();
+            await taiDanhSach();
+        });
+    });
     $("reloadBtn").addEventListener("click", async () => {
         const nut = $("reloadBtn");
         nut.disabled = true;
-        try { await taiChoDuyet(); } finally { nut.disabled = false; }
+        try { await taiDanhSach(); } finally { nut.disabled = false; }
     });
     $("saveEditBtn").addEventListener("click", luuSua);
     $("cancelEditBtn").addEventListener("click", dongFormSua);
