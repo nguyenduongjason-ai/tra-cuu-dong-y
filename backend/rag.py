@@ -10,11 +10,31 @@ CAU_CHUA_TIM_THAY = (
     "Bạn có thể nói rõ hơn về triệu chứng / tên bệnh / tên thuốc không?"
 )
 
+DISCLAIMER = (
+    "Thông tin chỉ mang tính tham khảo, không thay thế chẩn đoán và điều trị. "
+    "Vui lòng hỏi ý kiến thầy thuốc trước khi dùng."
+)
+# Chế độ bắt buộc có disclaimer do backend tự gắn (không tin hoàn toàn vào model)
+CHE_DO_CAN_DISCLAIMER = {"nguoi_dan", "nguoi_lon_tuoi"}
+
+
+def gan_disclaimer(cau_tra_loi: str, che_do: str) -> str:
+    """Gắn disclaimer vào cuối câu trả lời nếu chế độ cần và model chưa tự thêm."""
+    if che_do not in PROMPT_THEO_CHE_DO:
+        che_do = "nguoi_dan"
+    if che_do not in CHE_DO_CAN_DISCLAIMER:
+        return cau_tra_loi
+    if "không thay thế chẩn đoán" in cau_tra_loi.lower():
+        return cau_tra_loi
+    return cau_tra_loi.rstrip() + "\n\n" + DISCLAIMER
+
+
 # Khoảng cách tối đa (L2 bình phương của BGE-M3, đã chuẩn hoá: 0 = giống hệt, 2 = không liên quan).
 # Đoạn sách xa hơn ngưỡng này coi như KHÔNG liên quan -> hỏi lại, không trả lời.
 # Đo 08/12/2026 với 9 chunk: câu liên quan 0.64-0.78 (mất ngủ, ho nghẹt mũi, bạc hà);
 # câu không liên quan 1.21-1.29 (bệnh xyz, sửa xe máy, giá vàng); đoạn "hơi dính" 1.03-1.12.
-# Chỉnh lại khi dữ liệu lớn lên.
+# Chỉnh lại khi dữ liệu lớn lên, bằng BỘ CÂU HỎI THẬT (khẩu ngữ người lớn tuổi);
+# KHÔNG nới ngưỡng chỉ để có câu trả lời.
 NGUONG_KHOANG_CACH = 0.9
 
 
@@ -85,7 +105,7 @@ TUYỆT ĐỐI không tự thêm tên khoa học, liều lượng, bài thuốc 
         )
 
     return AskResponse(
-        cau_tra_loi=response_text,
+        cau_tra_loi=gan_disclaimer(response_text, che_do),
         nguon=sources,
         can_hoi_them=False,
         canh_bao_cap_cuu=False,

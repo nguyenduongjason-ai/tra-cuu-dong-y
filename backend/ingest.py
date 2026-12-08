@@ -42,6 +42,11 @@ def load_json(path: str) -> List[Dict[str, Any]]:
     return []
 
 
+def da_duyet(record: Dict[str, Any]) -> bool:
+    """Bản ghi đã được thầy thuốc duyệt chưa (thiếu trường thì coi như chưa)."""
+    return (record or {}).get('verification_status', 'pending') == 'verified'
+
+
 def chunk_benh(b: Dict[str, Any], thuoc_theo_id: Dict[str, Dict[str, Any]] = None,
                mon_an: List[Dict[str, Any]] = None) -> str:
     """
@@ -51,6 +56,9 @@ def chunk_benh(b: Dict[str, Any], thuoc_theo_id: Dict[str, Dict[str, Any]] = Non
       (tên, tác dụng, cách dùng, liều lượng); không có thì BỎ QUA (không đưa mã
       nội bộ như BT001 cho model, tránh model đọc mã ra cho người dùng).
     - Món ăn: lấy từ thuc_an.json các món nên ăn / nên kiêng cho bệnh này.
+    - AN TOÀN: chỉ ghép thuốc / món ăn có verification_status = "verified".
+      Bệnh đã duyệt nhưng thuốc/món còn chờ duyệt thì KHÔNG đưa nội dung chưa
+      duyệt vào đoạn văn. Món ăn chưa có verification_status coi như "pending".
     """
     thuoc_theo_id = thuoc_theo_id or {}
     mon_an = mon_an or []
@@ -67,6 +75,9 @@ def chunk_benh(b: Dict[str, Any], thuoc_theo_id: Dict[str, Dict[str, Any]] = Non
     bai_thuoc = []
     for ma in b.get('bai_thuoc_id', []) or []:
         t = thuoc_theo_id.get(ma)
+        if t and not da_duyet(t):
+            print(f"  Bỏ qua: bệnh {b.get('id')} trỏ tới {ma} chưa được duyệt")
+            continue
         if t:
             bai_thuoc.append(
                 f"{t.get('ten', ma)}: {t.get('tac_dung', '')}; cách dùng {t.get('cach_dung', '')}; "
@@ -81,6 +92,8 @@ def chunk_benh(b: Dict[str, Any], thuoc_theo_id: Dict[str, Dict[str, Any]] = Non
     nen_an = list(b.get('nen_an', []) or [])
     nen_kieng = list(b.get('nen_kieng', []) or [])
     for m in mon_an:
+        if not da_duyet(m):
+            continue
         if benh_id and benh_id in (m.get('nen_an_cho_benh_id') or []):
             nen_an.append(m.get('ten', ''))
         if benh_id and benh_id in (m.get('nen_kieng_cho_benh_id') or []):
@@ -158,7 +171,7 @@ def ingest_all() -> int:
             # Tạo metadata
             metadata = {
                 'type': type_name,
-                'verification_status': record.get('verification_status', 'unknown'),
+                'verification_status': record.get('verification_status') or 'pending',
                 'nguon_sach': record.get('nguon_sach') or '',
                 'id': record.get('id') or '',
                 'ten': record.get('ten') or '',

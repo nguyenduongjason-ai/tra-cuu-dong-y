@@ -94,7 +94,11 @@ function setupModeButtons() {
 }
 
 // Gửi câu hỏi đến backend
+let maCauHoiMoiNhat = 0; // chỉ hiện câu trả lời của câu hỏi gửi sau cùng
+
 async function guiCauHoi(cauHoi, cheDo) {
+    const maCauHoi = ++maCauHoiMoiNhat;
+    answerContainer.innerHTML = '<p>Đang tìm trong sách...</p>';
     try {
         const response = await fetch(`${API_BASE}/api/ask`, {
             method: "POST",
@@ -112,12 +116,15 @@ async function guiCauHoi(cauHoi, cheDo) {
         }
 
         const data = await response.json();
+        // Người dùng đã gửi câu khác sau câu này: bỏ câu trả lời cũ
+        if (maCauHoi !== maCauHoiMoiNhat) return;
         hienThiTraLoi(data);
         
         // Lưu chế độ vào localStorage
         localStorage.setItem('cheDo', cheDo);
         
     } catch (error) {
+        if (maCauHoi !== maCauHoiMoiNhat) return;
         console.error('Lỗi khi gửi câu hỏi:', error);
         answerContainer.innerHTML = '<p style="color: red;">Không thể kết nối đến máy chủ. Vui lòng thử lại sau.</p>';
     }
@@ -209,11 +216,13 @@ async function toggleRecording() {
         audioTracks.forEach(track => track.stop());
 
         // Gom chunk thành Blob
-        const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+        // Đúng định dạng trình duyệt đã ghi (Chrome: webm, Firefox: ogg, Safari: mp4)
+        const mimeType = (recorder.mimeType || 'audio/webm').split(';')[0];
+        const audioBlob = new Blob(audioChunks, { type: mimeType });
 
         // Tạo FormData và gửi đến backend
         const formData = new FormData();
-        formData.append('file', audioBlob, 'ghi-am.webm');
+        formData.append('file', audioBlob, 'ghi-am' + duoiFileAmThanh(mimeType));
         
         try {
             const response = await fetch(`${API_BASE}/api/stt`, {
@@ -263,6 +272,21 @@ async function toggleRecording() {
             alert("Bạn chưa cho phép dùng micro.");
         }
     }
+}
+
+// Đuôi file theo định dạng ghi âm (backend nhận .webm .wav .mp3 .ogg .m4a)
+function duoiFileAmThanh(mimeType) {
+    const bang = {
+        'audio/webm': '.webm',
+        'audio/ogg': '.ogg',
+        'audio/mp4': '.m4a',
+        'audio/x-m4a': '.m4a',
+        'audio/aac': '.m4a',
+        'audio/mpeg': '.mp3',
+        'audio/wav': '.wav',
+        'audio/x-wav': '.wav'
+    };
+    return bang[mimeType] || '.webm';
 }
 
 // Biến toàn cục cho ghi âm

@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Depends, UploadFile, HTTPException
+from fastapi import FastAPI, Depends, UploadFile, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from backend.database import init_db, engine, get_db, hash_pin, verify_pin
@@ -56,7 +56,7 @@ def ask_endpoint(request: AskRequest):
     return ask_rag(request.cau_hoi, request.che_do)
 
 @app.post("/api/stt")
-async def speech_to_text_endpoint(file: UploadFile):
+async def speech_to_text_endpoint(request: Request, file: UploadFile):
     """
     Endpoint để chuyển đổi giọng nói thành văn bản
 
@@ -66,21 +66,40 @@ async def speech_to_text_endpoint(file: UploadFile):
     Returns:
         dict: Văn bản đã chuyển đổi
     """
+    # Chặn sớm theo Content-Length (Starlette đã đọc body vào file tạm trước khi
+    # tới đây, nên kiểm tra header là cách từ chối sớm nhất ở tầng ứng dụng).
+    try:
+        do_dai = int(request.headers.get("content-length") or 0)
+    except ValueError:
+        do_dai = 0
+    if do_dai > STT_MAX_BYTES + 64 * 1024:
+        raise HTTPException(status_code=413, detail="File âm thanh quá lớn (tối đa 10MB)")
+
     # Không dùng tên file người dùng gửi (tránh ghi đè file khác bằng "../")
     duoi = os.path.splitext(file.filename or "")[1].lower() or ".webm"
     if duoi not in DUOI_AM_THANH:
         raise HTTPException(status_code=400, detail="Định dạng âm thanh không hỗ trợ")
 
-    content = await file.read()
-    if not content:
-        raise HTTPException(status_code=400, detail="File âm thanh rỗng")
-    if len(content) > STT_MAX_BYTES:
-        raise HTTPException(status_code=413, detail="File âm thanh quá lớn (tối đa 10MB)")
-
+    # Đọc từng đoạn 1MB, vượt 10MB thì dừng ngay (không đọc cả file lớn vào RAM)
     os.makedirs("uploads", exist_ok=True)
     upload_path = os.path.join("uploads", f"{uuid.uuid4().hex}{duoi}")
-    with open(upload_path, "wb") as buffer:
-        buffer.write(content)
+    tong = 0
+    try:
+        with open(upload_path, "wb") as buffer:
+            while True:
+                doan = await file.read(1024 * 1024)
+                if not doan:
+                    break
+                tong += len(doan)
+                if tong > STT_MAX_BYTES:
+                    raise HTTPException(status_code=413, detail="File âm thanh quá lớn (tối đa 10MB)")
+                buffer.write(doan)
+        if tong == 0:
+            raise HTTPException(status_code=400, detail="File âm thanh rỗng")
+    except HTTPException:
+        if os.path.exists(upload_path):
+            os.remove(upload_path)
+        raise
 
     try:
         # Whisper chạy lâu: đưa sang threadpool để không chặn người khác

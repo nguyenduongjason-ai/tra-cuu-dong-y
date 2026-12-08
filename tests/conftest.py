@@ -1,0 +1,33 @@
+"""Cấu hình chung cho test.
+
+- Thay backend.embed bằng hàm giả (không tải model BGE-M3 ~2GB khi test).
+- Đặt khoá giả cho JWT/Fernet (không dùng khoá thật).
+"""
+import hashlib
+import os
+import sys
+import types
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+from cryptography.fernet import Fernet  # noqa: E402
+
+# Khoá sinh ngẫu nhiên mỗi lần chạy test, không bao giờ là khoá thật
+os.environ["JWT_SECRET"] = "test-" + Fernet.generate_key().decode()
+os.environ["FERNET_KEY"] = Fernet.generate_key().decode()
+
+DIM = 16
+
+
+def _embed_gia(text: str) -> list:
+    """Vector giả, cố định theo nội dung (cùng chữ -> cùng vector)."""
+    h = hashlib.sha256((text or "").encode("utf-8")).digest()
+    return [b / 255.0 for b in h[:DIM]]
+
+
+if "backend.embed" not in sys.modules:
+    fake = types.ModuleType("backend.embed")
+    fake.embed = _embed_gia
+    sys.modules["backend.embed"] = fake
