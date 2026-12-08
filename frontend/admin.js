@@ -40,13 +40,13 @@ Object.assign(NHAN_TRUONG, {
     ly_do_ve_cho_duyet: "Lý do về chờ duyệt", thoi_diem_ve_cho_duyet: "Lúc về chờ duyệt",
 });
 
-// Task 20D: thuốc / món ăn đang "Đã duyệt" bị sửa hoặc từ chối thì bệnh đã duyệt liên quan
-// cũng về "Chờ duyệt" (backend tự làm). Báo trước để thầy thuốc biết.
-const CANH_BAO_BENH_LIEN_QUAN = "Các bệnh đã duyệt có dùng mục này cũng sẽ về \"Chờ duyệt\" "
-    + "và phải được duyệt lại riêng (duyệt lại mục này không tự duyệt lại bệnh).";
+// Task 20E: chỉ THUỐC đang "Đã duyệt" bị sửa hoặc từ chối thì bệnh đã duyệt liên quan
+// cũng về "Chờ duyệt" (backend tự làm). Món ăn là phần bổ trợ, không làm bệnh về chờ duyệt.
+const CANH_BAO_BENH_LIEN_QUAN = "Các bệnh đã duyệt có dùng thuốc này cũng sẽ về \"Chờ duyệt\" "
+    + "và phải được duyệt lại riêng (duyệt lại thuốc này không tự duyệt lại bệnh).";
 
 function anhHuongBenh(loai, trangThai) {
-    return (loai === "thuoc" || loai === "mon_an") && trangThai === "verified";
+    return loai === "thuoc" && trangThai === "verified";
 }
 
 let vaiTro = null;

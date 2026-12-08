@@ -37,7 +37,8 @@
 - `bac_si` mở lại được bản `verified` hoặc `rejected` để sửa (Task 20B/20C); lưu xong quay về `pending`.
 - Mỗi bản ghi có `phien_ban`; duyệt / từ chối / sửa phải gửi `phien_ban_du_kien` khớp phiên bản hiện tại, không khớp trả 409 và không ghi gì (kiểm tra nằm trong khoá). Thành công thì tăng 1, audit ghi `phien_ban_cu` / `phien_ban_moi`.
 - Mỗi thao tác ghi `audit_log` trước khi đổi dữ liệu; không ghi được nhật ký thì không đổi gì.
-- Thuốc hoặc món ăn đang `verified` bị sửa hoặc từ chối thì mọi bệnh đang `verified` liên quan về `pending` trong cùng khoá, phiên bản bệnh tăng 1 (Task 20D). Thuốc liên quan qua `benh.bai_thuoc_id`; món ăn qua `nen_an_cho_benh_id` / `nen_kieng_cho_benh_id`, tính cả liên kết cũ lẫn mới. JSON bệnh ghi trước JSON thuốc / món ăn, rồi mới dựng vector. Audit của thao tác chính và kết quả API có `benh_bi_ha`. Duyệt lại thuốc / món ăn KHÔNG tự duyệt lại bệnh; thầy thuốc duyệt bệnh riêng.
+- Thuốc đang `verified` bị sửa hoặc từ chối thì mọi bệnh đang `verified` có thuốc đó trong `benh.bai_thuoc_id` về `pending` trong cùng khoá, phiên bản bệnh tăng 1 (Task 20D/20E). JSON bệnh ghi trước JSON thuốc, rồi mới dựng vector. Audit của thao tác chính và kết quả API có `benh_bi_ha`. Duyệt lại thuốc KHÔNG tự duyệt lại bệnh; thầy thuốc duyệt bệnh riêng.
+- Bệnh cần mọi thuốc liên kết đã `verified` mới duyệt được. Món ăn là phần bổ trợ: không phải điều kiện duyệt bệnh, và sửa / từ chối món ăn KHÔNG làm bệnh về `pending` (API vẫn trả `benh_bi_ha: []`). Đoạn văn của bệnh chỉ đưa vào món ăn đã `verified`, nên món ăn bị sửa / từ chối tự biến khỏi đoạn văn bệnh khi dựng lại vector (Task 20E).
 
 ## Tiến độ
 
@@ -53,6 +54,7 @@
 | 20B | Số phiên bản chặn form cũ ghi đè (409), `GET /api/admin/ban-ghi` lọc theo trạng thái | ✅ Xong |
 | 20C | Admin lọc trạng thái, mở lại bản đã duyệt / từ chối để sửa, chữ tối thiểu 18px | ✅ Xong |
 | 20D | Log tiếng Việt UTF-8 trên Windows; thuốc / món ăn mất `verified` thì bệnh đã duyệt liên quan về chờ duyệt | ✅ Xong |
+| 20E | Chỉ hạ bệnh khi thuốc mất `verified`; món ăn không làm bệnh về chờ duyệt | ✅ Xong |
 | 21 | Nhập dữ liệu thật từ sách | ⛔ Bị chặn (xem Task 21) |
 | 22–24 | Hàng đợi + cache, quyên góp, triển khai | ⏳ Chưa làm |
 

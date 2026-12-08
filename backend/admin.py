@@ -12,10 +12,10 @@ Không khớp phiên bản hiện tại -> 409, không ghi JSON / vector / audit
 Thành công thì phiên bản tăng 1. bac_si sửa được cả bản verified / rejected
 (mở lại để sửa); sửa xong bản ghi quay về pending.
 
-Task 20D: sửa / từ chối thuốc hoặc món ăn đang verified thì mọi bệnh đã duyệt liên
-quan về pending trong cùng khoá (JSON bệnh ghi trước, rồi mới dựng vector). Audit
-của thao tác chính ghi benh_bi_ha; API trả benh_bi_ha. Duyệt lại thuốc / món ăn
-KHÔNG tự duyệt lại bệnh.
+Task 20D/20E: sửa / từ chối THUỐC đang verified thì mọi bệnh đã duyệt có thuốc đó
+về pending trong cùng khoá (JSON bệnh ghi trước, rồi mới dựng vector). Audit của
+thao tác chính ghi benh_bi_ha; API trả benh_bi_ha. Duyệt lại thuốc KHÔNG tự duyệt
+lại bệnh. Món ăn là phần bổ trợ: không làm bệnh về pending, benh_bi_ha = [].
 
 Mỗi thao tác duyệt / từ chối / sửa chạy TRỌN trong du_lieu.khoa_thao_tac():
   1. kiểm tra (bản ghi tồn tại, điều kiện duyệt, trường được sửa) — chưa ghi gì

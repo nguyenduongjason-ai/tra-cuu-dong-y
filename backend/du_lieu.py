@@ -281,32 +281,29 @@ def loi_khi_duyet(loai: str, record: Dict[str, Any]) -> List[str]:
     return loi
 
 
-def _ma_benh_lien_ket(loai: str, id_: str, ban_ghi: Optional[Dict[str, Any]]) -> List[str]:
-    """Mã bệnh có thể chứa nội dung của thuốc / món ăn này (theo liên kết của ban_ghi)."""
+def _ma_benh_lien_ket(loai: str, id_: str) -> List[str]:
+    """Mã bệnh có thuốc này trong bai_thuoc_id (chỉ thuốc mới làm bệnh về chờ duyệt)."""
     if loai == "thuoc":
         return [b["id"] for b in _doc_tho("benh")[1] if id_ in (b.get("bai_thuoc_id") or [])]
-    if loai == "mon_an" and isinstance(ban_ghi, dict):
-        return list(ban_ghi.get("nen_an_cho_benh_id") or []) + list(ban_ghi.get("nen_kieng_cho_benh_id") or [])
     return []
 
 
 def benh_se_bi_ha(loai: str, id_: str, truoc: Dict[str, Any], trang_thai_moi: str,
                   thay_doi: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
-    """Bệnh ĐÃ DUYỆT sẽ bị đưa về pending nếu thao tác này làm thuốc / món ăn mất verified.
+    """Bệnh ĐÃ DUYỆT sẽ bị đưa về pending nếu thao tác này làm THUỐC mất verified.
 
-    Chỉ khi bản ghi đang verified và trạng thái mới không phải verified (sửa -> pending,
-    hoặc từ chối). Món ăn: tính cả liên kết cũ (truoc) lẫn liên kết mới (thay_doi).
+    Chỉ khi thuốc đang verified và trạng thái mới không phải verified (sửa -> pending,
+    hoặc từ chối). Món ăn là phần bổ trợ, không phải điều kiện duyệt bệnh, nên luôn
+    trả [] (Task 20E): đoạn văn bệnh vốn chỉ đưa vào món ăn đã verified.
     Bệnh pending / rejected không bị đụng tới. Không ghi gì; gọi trong khoa_thao_tac().
+    thay_doi được giữ trong chữ ký để admin gọi như cũ.
     Trả [{id, trang_thai_cu, trang_thai_moi, phien_ban_cu, phien_ban_moi}].
     """
-    if loai not in ("thuoc", "mon_an") or trang_thai(truoc) != "verified" or trang_thai_moi == "verified":
+    if loai != "thuoc" or trang_thai(truoc) != "verified" or trang_thai_moi == "verified":
         return []
-    ma = _ma_benh_lien_ket(loai, id_, truoc)
-    if loai == "mon_an" and thay_doi:
-        ma += _ma_benh_lien_ket(loai, id_, {**truoc, **thay_doi})
     benh = {b["id"]: b for b in _doc_tho("benh")[1]}
     kq = []
-    for m in dict.fromkeys(ma):
+    for m in dict.fromkeys(_ma_benh_lien_ket(loai, id_)):
         b = benh.get(m)
         if b is not None and trang_thai(b) == "verified":
             pb = phien_ban(b)
@@ -328,8 +325,7 @@ def _ha_benh(loai: str, id_: str, ds_ha: List[Dict[str, Any]]) -> None:
             continue
         b["verification_status"] = "pending"
         b["phien_ban"] = x["phien_ban_moi"]
-        ten_loai = {"thuoc": "Thuốc", "mon_an": "Món ăn"}.get(loai, loai)
-        b["ly_do_ve_cho_duyet"] = f"{ten_loai} {id_} đã bị sửa hoặc từ chối, cần duyệt lại bệnh này"
+        b["ly_do_ve_cho_duyet"] = f"Thuốc {id_} đã bị sửa hoặc từ chối, cần duyệt lại bệnh này"
         b["thoi_diem_ve_cho_duyet"] = luc
     _ghi_nguyen_tu("benh", goc)
 
@@ -342,8 +338,8 @@ def cap_nhat_trang_thai(loai: str, id_: str, trang_thai_moi: str, nguoi_duyet_id
 
     Duyệt (verified) phải qua loi_khi_duyet(). Ghi kèm người duyệt, thời điểm, ghi chú.
     Phiên bản phải khớp (nếu có gửi), thành công thì phiên bản tăng 1.
-    Từ chối thuốc / món ăn đang verified thì bệnh đã duyệt liên quan về pending
-    (ghi JSON bệnh TRƯỚC). Duyệt thuốc / món ăn KHÔNG tự duyệt lại bệnh.
+    Từ chối thuốc đang verified thì bệnh đã duyệt liên quan về pending (ghi JSON
+    bệnh TRƯỚC); món ăn không làm bệnh về pending. Duyệt thuốc KHÔNG tự duyệt lại bệnh.
     """
     if trang_thai_moi not in TRANG_THAI_HOP_LE:
         raise LoiDuLieu(f"Trạng thái không hợp lệ: {trang_thai_moi}")
@@ -416,8 +412,8 @@ def sua_noi_dung(loai: str, id_: str, thay_doi: Dict[str, Any], nguoi_sua_id: Op
     - Sửa nội dung thì bản ghi quay về pending: nội dung mới phải được duyệt lại,
       kể cả khi bản cũ đã verified hoặc rejected (mở lại để sửa).
     - Phiên bản phải khớp (nếu có gửi), thành công thì phiên bản tăng 1.
-    - Thuốc / món ăn đang verified bị sửa thì bệnh đã duyệt liên quan (món ăn: cả
-      liên kết cũ và mới) về pending, phiên bản bệnh tăng 1.
+    - Thuốc đang verified bị sửa thì bệnh đã duyệt có thuốc đó về pending, phiên bản
+      bệnh tăng 1. Sửa món ăn không đổi bệnh (Task 20E).
     """
     sach = kiem_tra_thay_doi(loai, thay_doi)
     with khoa_thao_tac():
