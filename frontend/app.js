@@ -271,4 +271,175 @@ let audioChunks = [];
 let audioTracks = [];
 let dangGuiGhiAm = false;
 
-async function taiHoSo() {}
+// ===== Task 18: đăng nhập, đăng ký, hồ sơ =====
+// Người chưa đăng nhập vẫn hỏi đáp bình thường; chỉ phần hồ sơ cần đăng nhập.
+
+const PIN_HOP_LE = /^[0-9]{6}$/;
+
+function $(id) { return document.getElementById(id); }
+
+function hienThongBao(noiDung, laLoi = false) {
+    const el = $('authMessage');
+    if (!el) return;
+    el.textContent = noiDung || '';
+    el.style.color = laLoi ? '#c62828' : '#2e7d32';
+}
+
+function hienPhan(phan) {
+    // phan: 'login' | 'register' | 'profile'
+    $('loginSection').style.display = phan === 'login' ? '' : 'none';
+    $('registerSection').style.display = phan === 'register' ? '' : 'none';
+    $('profileSection').style.display = phan === 'profile' ? '' : 'none';
+}
+
+// Lấy câu lỗi từ phản hồi backend ({detail: "..."} hoặc danh sách lỗi của FastAPI)
+async function docLoi(response, macDinh) {
+    try {
+        const data = await response.json();
+        if (typeof data.detail === 'string') return data.detail;
+        if (Array.isArray(data.detail) && data.detail[0] && data.detail[0].msg) return data.detail[0].msg;
+    } catch (e) { /* bỏ qua */ }
+    return macDinh;
+}
+
+function luuToken(token) {
+    localStorage.setItem('token', token);
+}
+
+function layToken() {
+    return localStorage.getItem('token');
+}
+
+async function dangNhap() {
+    const phone = $('loginPhone').value.trim();
+    const pin = $('loginPin').value.trim();
+    if (!phone) return hienThongBao('Vui lòng nhập số điện thoại.', true);
+    if (!PIN_HOP_LE.test(pin)) return hienThongBao('PIN phải đúng 6 chữ số.', true);
+
+    try {
+        const response = await fetch(`${API_BASE}/api/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phone, pin })
+        });
+        if (!response.ok) {
+            // 401 ở đây là sai số điện thoại/PIN: chỉ báo lỗi, không đăng xuất
+            return hienThongBao(await docLoi(response, 'Đăng nhập không thành công.'), true);
+        }
+        const data = await response.json();
+        luuToken(data.token);
+        $('loginPin').value = '';
+        hienThongBao('Đăng nhập thành công.');
+        await taiHoSo();
+    } catch (error) {
+        hienThongBao('Không thể kết nối đến máy chủ. Vui lòng thử lại sau.', true);
+    }
+}
+
+async function dangKy() {
+    const ten = $('registerName').value.trim();
+    const phone = $('registerPhone').value.trim();
+    const pin = $('registerPin').value.trim();
+    if (!ten) return hienThongBao('Vui lòng nhập tên.', true);
+    if (!phone) return hienThongBao('Vui lòng nhập số điện thoại.', true);
+    if (!PIN_HOP_LE.test(pin)) return hienThongBao('PIN phải đúng 6 chữ số.', true);
+
+    try {
+        const response = await fetch(`${API_BASE}/api/auth/register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phone, pin, ten })
+        });
+        if (!response.ok) {
+            return hienThongBao(await docLoi(response, 'Đăng ký không thành công.'), true);
+        }
+        const data = await response.json();
+        luuToken(data.token);
+        $('registerPin').value = '';
+        hienThongBao('Đăng ký thành công.');
+        await taiHoSo();
+    } catch (error) {
+        hienThongBao('Không thể kết nối đến máy chủ. Vui lòng thử lại sau.', true);
+    }
+}
+
+async function taiHoSo() {
+    const token = layToken();
+    if (!token) return dangXuat();
+
+    try {
+        const response = await fetch(`${API_BASE}/api/me`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (response.status === 401) {
+            dangXuat();
+            return hienThongBao('Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.', true);
+        }
+        if (!response.ok) {
+            return hienThongBao(await docLoi(response, 'Không tải được hồ sơ.'), true);
+        }
+        const hoSo = await response.json();
+        $('profileName').value = hoSo.ten || '';
+        $('profileAge').value = hoSo.tuoi ?? '';
+        $('profileGender').value = hoSo.gioi_tinh || '';
+        $('profilePhone').value = hoSo.phone || '';
+        $('profileAddress').value = hoSo.dia_chi || '';
+        hienPhan('profile');
+    } catch (error) {
+        // Mất mạng: giữ token, chỉ báo lỗi
+        hienThongBao('Không thể kết nối đến máy chủ để tải hồ sơ.', true);
+    }
+}
+
+async function luuHoSo() {
+    const token = layToken();
+    if (!token) return dangXuat();
+
+    const tuoiText = $('profileAge').value.trim();
+    const body = {
+        ten: $('profileName').value.trim() || null,
+        tuoi: tuoiText === '' ? null : Number(tuoiText),
+        gioi_tinh: $('profileGender').value || null,
+        dia_chi: $('profileAddress').value.trim() || null
+    };
+    if (body.tuoi !== null && (!Number.isInteger(body.tuoi) || body.tuoi < 0 || body.tuoi > 120)) {
+        return hienThongBao('Tuổi phải là số từ 0 đến 120.', true);
+    }
+
+    try {
+        const response = await fetch(`${API_BASE}/api/me`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+            body: JSON.stringify(body)
+        });
+        if (response.status === 401) {
+            dangXuat();
+            return hienThongBao('Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.', true);
+        }
+        if (!response.ok) {
+            return hienThongBao(await docLoi(response, 'Không lưu được hồ sơ.'), true);
+        }
+        hienThongBao('Đã lưu hồ sơ.');
+    } catch (error) {
+        hienThongBao('Không thể kết nối đến máy chủ. Vui lòng thử lại sau.', true);
+    }
+}
+
+function dangXuat() {
+    localStorage.removeItem('token');
+    ['profileName', 'profileAge', 'profileGender', 'profilePhone', 'profileAddress'].forEach(id => {
+        if ($(id)) $(id).value = '';
+    });
+    hienPhan('login');
+    hienThongBao('');
+}
+
+// Gắn sự kiện cho phần đăng nhập / hồ sơ
+document.addEventListener('DOMContentLoaded', function() {
+    $('loginBtn').addEventListener('click', dangNhap);
+    $('registerBtn').addEventListener('click', () => { hienThongBao(''); hienPhan('register'); });
+    $('backToLoginBtn').addEventListener('click', () => { hienThongBao(''); hienPhan('login'); });
+    $('confirmRegisterBtn').addEventListener('click', dangKy);
+    $('updateProfileBtn').addEventListener('click', luuHoSo);
+    $('logoutBtn').addEventListener('click', () => { dangXuat(); hienThongBao('Đã đăng xuất.'); });
+});
