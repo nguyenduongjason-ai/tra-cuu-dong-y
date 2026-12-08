@@ -73,6 +73,8 @@ Mỗi bản ghi có `phien_ban` (số nguyên, bản ghi cũ thiếu trường c
 
 Điều kiện để được duyệt (`verified`): có `ten`, `nguon_sach` không rỗng, `trang` là số nguyên > 0; bệnh thì mọi bài thuốc trong `bai_thuoc_id` phải đã `verified`. Chỉ tài khoản vai trò `bac_si` được duyệt / từ chối / sửa; `admin` chỉ xem. `bac_si` mở lại được cả bản đã duyệt hoặc đã từ chối để sửa; sửa nội dung thì bản ghi quay về `pending`.
 
+Thuốc hoặc món ăn đang `verified` bị sửa hoặc từ chối thì mọi bệnh đang `verified` có dùng nó (thuốc qua `bai_thuoc_id`; món ăn qua `nen_an_cho_benh_id` / `nen_kieng_cho_benh_id`, cả liên kết cũ lẫn mới) tự về `pending`, phiên bản bệnh tăng 1, bệnh có thêm `ly_do_ve_cho_duyet`. API trả danh sách `benh_bi_ha`, trang admin hiện rõ các bệnh này. Duyệt lại thuốc / món ăn không tự duyệt lại bệnh: thầy thuốc phải duyệt bệnh riêng.
+
 Dữ liệu mới luôn thêm ở trạng thái `pending`, chép đúng từ sách kèm tên sách và trang, rồi chạy lại ingest; thầy thuốc duyệt trên `frontend/admin.html`.
 
 ## Cách chạy
@@ -161,6 +163,7 @@ Test dùng thư mục dữ liệu, DB và vector tạm, không đụng `data/` t
 - Task 19 (19.0 / 19A / 19B / 19C / 19D): vai trò, nhật ký, kho JSON, API duyệt / sửa, khoá thao tác — xong
 - Task 20 / 20A: giao diện admin duyệt — xong
 - Task 20B / 20C: số phiên bản chặn form cũ ghi đè, xem theo trạng thái, mở lại bản đã duyệt / từ chối để sửa, chữ tối thiểu 18px — xong
+- Task 20D: log tiếng Việt UTF-8 trên Windows; thuốc / món ăn mất `verified` thì bệnh đã duyệt liên quan về chờ duyệt — xong
 - Task 21: nhập 50 bệnh / 50 thuốc từ sách — **bị chặn**, chờ sách nguồn, danh sách đã chốt và thầy thuốc duyệt
 - Task 22–24: hàng đợi + cache, quyên góp, triển khai — chưa làm
 

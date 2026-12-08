@@ -12,6 +12,11 @@ Không khớp phiên bản hiện tại -> 409, không ghi JSON / vector / audit
 Thành công thì phiên bản tăng 1. bac_si sửa được cả bản verified / rejected
 (mở lại để sửa); sửa xong bản ghi quay về pending.
 
+Task 20D: sửa / từ chối thuốc hoặc món ăn đang verified thì mọi bệnh đã duyệt liên
+quan về pending trong cùng khoá (JSON bệnh ghi trước, rồi mới dựng vector). Audit
+của thao tác chính ghi benh_bi_ha; API trả benh_bi_ha. Duyệt lại thuốc / món ăn
+KHÔNG tự duyệt lại bệnh.
+
 Mỗi thao tác duyệt / từ chối / sửa chạy TRỌN trong du_lieu.khoa_thao_tac():
   1. kiểm tra (bản ghi tồn tại, điều kiện duyệt, trường được sửa) — chưa ghi gì
   2. ghi audit_log "dang_xu_ly"; KHÔNG ghi được thì dừng, không đổi JSON / vector
@@ -145,6 +150,7 @@ def duyet(loai: str, id_: str, body: DuyetRequest, user: User = Depends(chi_bac_
                 loi = du_lieu.loi_khi_duyet(loai, hien_tai)
                 if loi:
                     raise du_lieu.LoiDuLieu("Không duyệt được: " + "; ".join(loi))
+            du_kien_ha = du_lieu.benh_se_bi_ha(loai, id_, hien_tai, body.trang_thai)
         except (du_lieu.KhongTimThay, du_lieu.LoiDuLieu) as e:
             raise _loi_http(e)
 
@@ -153,10 +159,11 @@ def duyet(loai: str, id_: str, body: DuyetRequest, user: User = Depends(chi_bac_
             "trang_thai_moi": body.trang_thai,
             "phien_ban_cu": body.phien_ban_du_kien,
             "phien_ban_moi": body.phien_ban_du_kien + 1,
+            "benh_bi_ha": du_kien_ha,
             "ghi_chu": body.ghi_chu or "",
         })
         try:
-            truoc, sau = du_lieu.cap_nhat_trang_thai(loai, id_, body.trang_thai,
+            truoc, sau, benh_bi_ha = du_lieu.cap_nhat_trang_thai(loai, id_, body.trang_thai,
                                                     nguoi_duyet_id=user.id, ghi_chu=body.ghi_chu,
                                                     phien_ban_du_kien=body.phien_ban_du_kien)
         except Exception as e:
@@ -165,10 +172,11 @@ def duyet(loai: str, id_: str, body: DuyetRequest, user: User = Depends(chi_bac_
                 raise _loi_http(e)
             raise
         kq_vector = _dong_bo_vector(loai, id_, truoc)
-        audit_ok = _dong_audit(db, log, {"ket_qua": "xong", "vector_dong_bo": kq_vector["vector_dong_bo"]})
+        audit_ok = _dong_audit(db, log, {"ket_qua": "xong", "vector_dong_bo": kq_vector["vector_dong_bo"],
+                                         "benh_bi_ha": benh_bi_ha})
 
     kq = {"loai": loai, "id": id_, "verification_status": sau["verification_status"],
-          "phien_ban": sau["phien_ban"], **kq_vector}
+          "phien_ban": sau["phien_ban"], "benh_bi_ha": benh_bi_ha, **kq_vector}
     if not audit_ok:
         kq["canh_bao_audit"] = "Đã lưu nhưng chưa cập nhật được kết quả vào nhật ký."
     return kq
@@ -183,6 +191,7 @@ def sua(loai: str, id_: str, body: SuaRequest, user: User = Depends(chi_bac_si),
             sach = du_lieu.kiem_tra_thay_doi(loai, body.thay_doi)
             hien_tai = du_lieu.lay_ban_ghi(loai, id_)
             du_lieu.kiem_tra_phien_ban(hien_tai, body.phien_ban_du_kien)
+            du_kien_ha = du_lieu.benh_se_bi_ha(loai, id_, hien_tai, "pending", sach)
         except (du_lieu.KhongTimThay, du_lieu.LoiDuLieu) as e:
             raise _loi_http(e)
 
@@ -192,10 +201,11 @@ def sua(loai: str, id_: str, body: SuaRequest, user: User = Depends(chi_bac_si),
             "phien_ban_cu": body.phien_ban_du_kien,
             "phien_ban_moi": body.phien_ban_du_kien + 1,
             "thay_doi": {k: {"cu": hien_tai.get(k), "moi": v} for k, v in sach.items()},
+            "benh_bi_ha": du_kien_ha,
             "ghi_chu": body.ghi_chu or "",
         })
         try:
-            truoc, sau = du_lieu.sua_noi_dung(loai, id_, body.thay_doi, nguoi_sua_id=user.id,
+            truoc, sau, benh_bi_ha = du_lieu.sua_noi_dung(loai, id_, body.thay_doi, nguoi_sua_id=user.id,
                                                phien_ban_du_kien=body.phien_ban_du_kien)
         except Exception as e:
             _dong_audit(db, log, {"ket_qua": "that_bai", "loi": str(e)})
@@ -203,10 +213,11 @@ def sua(loai: str, id_: str, body: SuaRequest, user: User = Depends(chi_bac_si),
                 raise _loi_http(e)
             raise
         kq_vector = _dong_bo_vector(loai, id_, truoc)
-        audit_ok = _dong_audit(db, log, {"ket_qua": "xong", "vector_dong_bo": kq_vector["vector_dong_bo"]})
+        audit_ok = _dong_audit(db, log, {"ket_qua": "xong", "vector_dong_bo": kq_vector["vector_dong_bo"],
+                                         "benh_bi_ha": benh_bi_ha})
 
     kq = {"loai": loai, "id": id_, "verification_status": sau["verification_status"],
-          "phien_ban": sau["phien_ban"], "ban_ghi": sau, **kq_vector}
+          "phien_ban": sau["phien_ban"], "benh_bi_ha": benh_bi_ha, "ban_ghi": sau, **kq_vector}
     if not audit_ok:
         kq["canh_bao_audit"] = "Đã lưu nhưng chưa cập nhật được kết quả vào nhật ký."
     return kq

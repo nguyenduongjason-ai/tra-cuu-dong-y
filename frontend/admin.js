@@ -37,7 +37,17 @@ Object.values(TRUONG_SUA).forEach(ds => ds.forEach(([k, nhan]) => { NHAN_TRUONG[
 Object.assign(NHAN_TRUONG, {
     nguoi_sua_id: "Người sửa (mã)", thoi_diem_sua: "Lúc sửa",
     nguoi_duyet_id: "Người duyệt (mã)", thoi_diem_duyet: "Lúc duyệt", ghi_chu_duyet: "Ghi chú duyệt",
+    ly_do_ve_cho_duyet: "Lý do về chờ duyệt", thoi_diem_ve_cho_duyet: "Lúc về chờ duyệt",
 });
+
+// Task 20D: thuốc / món ăn đang "Đã duyệt" bị sửa hoặc từ chối thì bệnh đã duyệt liên quan
+// cũng về "Chờ duyệt" (backend tự làm). Báo trước để thầy thuốc biết.
+const CANH_BAO_BENH_LIEN_QUAN = "Các bệnh đã duyệt có dùng mục này cũng sẽ về \"Chờ duyệt\" "
+    + "và phải được duyệt lại riêng (duyệt lại mục này không tự duyệt lại bệnh).";
+
+function anhHuongBenh(loai, trangThai) {
+    return (loai === "thuoc" || loai === "mon_an") && trangThai === "verified";
+}
 
 let vaiTro = null;
 let danhSach = [];
@@ -223,6 +233,16 @@ function taoThe(b) {
 }
 
 function baoKetQua(data, viec) {
+    const ha = Array.isArray(data.benh_bi_ha) ? data.benh_bi_ha : [];
+    const hopHa = $("benhBiHa");
+    if (ha.length) {
+        hopHa.textContent = `Các bệnh đã được đưa về "Chờ duyệt" (cần duyệt lại riêng): `
+            + ha.map(x => `${x.id} (phiên bản ${x.phien_ban_cu} → ${x.phien_ban_moi})`).join(", ");
+        hopHa.style.display = "block";
+    } else {
+        hopHa.textContent = "";
+        hopHa.style.display = "none";
+    }
     if (data.vector_dong_bo === false) {
         hienCanhBao(`${viec} đã lưu, NHƯNG bộ tìm kiếm chưa cập nhật được. ${data.canh_bao || ""} `
             + "Hãy báo người quản trị chạy lệnh: python -m backend.ingest");
@@ -250,7 +270,9 @@ async function doiTrangThai(b, trangThai, cacNut) {
         hienThongBao("Từ chối cần ghi lý do.", true);
         return;
     }
-    if (!window.confirm(`Xác nhận ${viec.toLowerCase()} ${TEN_LOAI[b.loai] || b.loai} ${b.id}?`)) return;
+    let xacNhan = `Xác nhận ${viec.toLowerCase()} ${TEN_LOAI[b.loai] || b.loai} ${b.id}?`;
+    if (trangThai === "rejected" && anhHuongBenh(b.loai, b.verification_status)) xacNhan += "\n" + CANH_BAO_BENH_LIEN_QUAN;
+    if (!window.confirm(xacNhan)) return;
 
     cacNut.forEach(n => { n.disabled = true; });
     try {
@@ -290,7 +312,8 @@ function moFormSua(b) {
     } else {
         canhBao.textContent = `Mục này đang ở trạng thái "${TEN_TRANG_THAI[tt] || tt}". `
             + "Sau khi lưu sửa, mục sẽ quay về \"Chờ duyệt\" và KHÔNG được dùng để trả lời "
-            + "cho đến khi thầy thuốc duyệt lại.";
+            + "cho đến khi thầy thuốc duyệt lại."
+            + (anhHuongBenh(b.loai, tt) ? " " + CANH_BAO_BENH_LIEN_QUAN : "");
         canhBao.style.display = "block";
     }
     const form = $("editForm");
@@ -363,7 +386,8 @@ async function luuSua() {
     const loiNhac = dangSua.trang_thai === "pending"
         ? `Lưu sửa ${dangSua.id}? Sau khi sửa, mục này phải được duyệt lại.`
         : `Lưu sửa ${dangSua.id}? Mục đang "${TEN_TRANG_THAI[dangSua.trang_thai] || dangSua.trang_thai}" `
-          + "sẽ quay về \"Chờ duyệt\" và không được dùng để trả lời cho đến khi duyệt lại.";
+          + "sẽ quay về \"Chờ duyệt\" và không được dùng để trả lời cho đến khi duyệt lại."
+          + (anhHuongBenh(dangSua.loai, dangSua.trang_thai) ? "\n" + CANH_BAO_BENH_LIEN_QUAN : "");
     if (!window.confirm(loiNhac)) return;
 
     const nut = $("saveEditBtn");

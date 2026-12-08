@@ -69,7 +69,7 @@ def test_trung_id_bi_bao_loi(kho):
 # ---------- Đổi trạng thái ----------
 
 def test_duyet_thuoc_ghi_file_giu_cau_truc(kho_duyet_duoc):
-    truoc, sau = du_lieu.cap_nhat_trang_thai("thuoc", "TD001", "verified", nguoi_duyet_id=7, ghi_chu="đúng sách")
+    truoc, sau, _ = du_lieu.cap_nhat_trang_thai("thuoc", "TD001", "verified", nguoi_duyet_id=7, ghi_chu="đúng sách")
     assert truoc["verification_status"] == "pending" and sau["verification_status"] == "verified"
     goc = doc(kho_duyet_duoc, "thao_duoc.json")
     assert list(goc) == ["herb_database"]
@@ -119,7 +119,7 @@ def test_sua_kiem_tra_kieu(kho):
 
 def test_sua_ban_da_duyet_quay_ve_pending(kho_duyet_duoc):
     du_lieu.cap_nhat_trang_thai("thuoc", "TD001", "verified")
-    truoc, sau = du_lieu.sua_noi_dung("thuoc", "TD001", {"lieu_luong": "5g mỗi ngày"}, nguoi_sua_id=3)
+    truoc, sau, _ = du_lieu.sua_noi_dung("thuoc", "TD001", {"lieu_luong": "5g mỗi ngày"}, nguoi_sua_id=3)
     assert truoc["verification_status"] == "verified"
     assert sau["verification_status"] == "pending"
     assert sau["lieu_luong"] == "5g mỗi ngày" and sau["nguoi_sua_id"] == 3
@@ -183,7 +183,7 @@ def test_dong_bo_thuoc_cap_nhat_benh_lien_quan(kho_duyet_duoc):
     assert "3-10g" in vector_store.lay_chunk("disease_BL001")["text"]
 
     # Sửa thuốc -> quay về pending -> liều lượng rút khỏi đoạn văn bệnh
-    truoc, _ = du_lieu.sua_noi_dung("thuoc", "TD001", {"lieu_luong": "99g"})
+    truoc, _, _ = du_lieu.sua_noi_dung("thuoc", "TD001", {"lieu_luong": "99g"})
     ingest.dong_bo("thuoc", "TD001", ban_truoc=truoc)
     chunk_benh = vector_store.lay_chunk("disease_BL001")["text"]
     assert "3-10g" not in chunk_benh and "99g" not in chunk_benh
@@ -195,7 +195,7 @@ def test_dong_bo_mon_an_ca_benh_cu_va_moi(kho_duyet_duoc):
     ingest.ingest_all()
     assert "Lê" in vector_store.lay_chunk("disease_BL001")["text"]
 
-    truoc, _ = du_lieu.sua_noi_dung("mon_an", "TA003", {"nen_an_cho_benh_id": ["BL002"]})
+    truoc, _, _ = du_lieu.sua_noi_dung("mon_an", "TA003", {"nen_an_cho_benh_id": ["BL002"]})
     da_ghi = ingest.dong_bo("mon_an", "TA003", ban_truoc=truoc)
     assert set(da_ghi) == {"food_TA003", "disease_BL001", "disease_BL002"}
     assert "Lê" not in vector_store.lay_chunk("disease_BL001")["text"]

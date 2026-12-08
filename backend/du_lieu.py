@@ -281,13 +281,69 @@ def loi_khi_duyet(loai: str, record: Dict[str, Any]) -> List[str]:
     return loi
 
 
+def _ma_benh_lien_ket(loai: str, id_: str, ban_ghi: Optional[Dict[str, Any]]) -> List[str]:
+    """Mã bệnh có thể chứa nội dung của thuốc / món ăn này (theo liên kết của ban_ghi)."""
+    if loai == "thuoc":
+        return [b["id"] for b in _doc_tho("benh")[1] if id_ in (b.get("bai_thuoc_id") or [])]
+    if loai == "mon_an" and isinstance(ban_ghi, dict):
+        return list(ban_ghi.get("nen_an_cho_benh_id") or []) + list(ban_ghi.get("nen_kieng_cho_benh_id") or [])
+    return []
+
+
+def benh_se_bi_ha(loai: str, id_: str, truoc: Dict[str, Any], trang_thai_moi: str,
+                  thay_doi: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
+    """Bệnh ĐÃ DUYỆT sẽ bị đưa về pending nếu thao tác này làm thuốc / món ăn mất verified.
+
+    Chỉ khi bản ghi đang verified và trạng thái mới không phải verified (sửa -> pending,
+    hoặc từ chối). Món ăn: tính cả liên kết cũ (truoc) lẫn liên kết mới (thay_doi).
+    Bệnh pending / rejected không bị đụng tới. Không ghi gì; gọi trong khoa_thao_tac().
+    Trả [{id, trang_thai_cu, trang_thai_moi, phien_ban_cu, phien_ban_moi}].
+    """
+    if loai not in ("thuoc", "mon_an") or trang_thai(truoc) != "verified" or trang_thai_moi == "verified":
+        return []
+    ma = _ma_benh_lien_ket(loai, id_, truoc)
+    if loai == "mon_an" and thay_doi:
+        ma += _ma_benh_lien_ket(loai, id_, {**truoc, **thay_doi})
+    benh = {b["id"]: b for b in _doc_tho("benh")[1]}
+    kq = []
+    for m in dict.fromkeys(ma):
+        b = benh.get(m)
+        if b is not None and trang_thai(b) == "verified":
+            pb = phien_ban(b)
+            kq.append({"id": m, "trang_thai_cu": "verified", "trang_thai_moi": "pending",
+                       "phien_ban_cu": pb, "phien_ban_moi": pb + 1})
+    return kq
+
+
+def _ha_benh(loai: str, id_: str, ds_ha: List[Dict[str, Any]]) -> None:
+    """Ghi JSON bệnh: đưa các bệnh trong ds_ha về pending, tăng phiên bản."""
+    if not ds_ha:
+        return
+    goc, ds = _doc_tho("benh")
+    can_ha = {x["id"]: x for x in ds_ha}
+    luc = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    for b in ds:
+        x = can_ha.get(b.get("id"))
+        if x is None:
+            continue
+        b["verification_status"] = "pending"
+        b["phien_ban"] = x["phien_ban_moi"]
+        ten_loai = {"thuoc": "Thuốc", "mon_an": "Món ăn"}.get(loai, loai)
+        b["ly_do_ve_cho_duyet"] = f"{ten_loai} {id_} đã bị sửa hoặc từ chối, cần duyệt lại bệnh này"
+        b["thoi_diem_ve_cho_duyet"] = luc
+    _ghi_nguyen_tu("benh", goc)
+
+
 def cap_nhat_trang_thai(loai: str, id_: str, trang_thai_moi: str, nguoi_duyet_id: Optional[int] = None,
                         ghi_chu: Optional[str] = None,
-                        phien_ban_du_kien: Optional[int] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
-    """Đổi verification_status. Trả (bản trước, bản sau).
+                        phien_ban_du_kien: Optional[int] = None
+                        ) -> Tuple[Dict[str, Any], Dict[str, Any], List[Dict[str, Any]]]:
+    """Đổi verification_status. Trả (bản trước, bản sau, bệnh bị hạ).
 
     Duyệt (verified) phải qua loi_khi_duyet(). Ghi kèm người duyệt, thời điểm, ghi chú.
     Phiên bản phải khớp (nếu có gửi), thành công thì phiên bản tăng 1.
+    Từ chối thuốc / món ăn đang verified thì bệnh đã duyệt liên quan về pending
+    (ghi JSON bệnh TRƯỚC). Duyệt thuốc / món ăn KHÔNG tự duyệt lại bệnh.
     """
     if trang_thai_moi not in TRANG_THAI_HOP_LE:
         raise LoiDuLieu(f"Trạng thái không hợp lệ: {trang_thai_moi}")
@@ -304,13 +360,18 @@ def cap_nhat_trang_thai(loai: str, id_: str, trang_thai_moi: str, nguoi_duyet_id
             if loi:
                 raise LoiDuLieu("Không duyệt được: " + "; ".join(loi))
         truoc = copy.deepcopy(r)
+        ds_ha = benh_se_bi_ha(loai, id_, truoc, trang_thai_moi)
         r["verification_status"] = trang_thai_moi
         r["nguoi_duyet_id"] = nguoi_duyet_id
         r["thoi_diem_duyet"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         r["ghi_chu_duyet"] = ghi_chu or ""
         r["phien_ban"] = phien_ban(truoc) + 1
+        if trang_thai_moi == "verified":  # đã duyệt lại: bỏ ghi chú "về chờ duyệt" cũ
+            r.pop("ly_do_ve_cho_duyet", None)
+            r.pop("thoi_diem_ve_cho_duyet", None)
+        _ha_benh(loai, id_, ds_ha)  # bệnh về pending trước: lỗi giữa chừng thì chỉ thừa an toàn
         _ghi_nguyen_tu(loai, goc)
-        return truoc, copy.deepcopy(r)
+        return truoc, copy.deepcopy(r), ds_ha
 
 
 def _kiem_tra_gia_tri(truong: str, kieu: type, gia_tri: Any) -> Any:
@@ -347,13 +408,16 @@ def kiem_tra_thay_doi(loai: str, thay_doi: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def sua_noi_dung(loai: str, id_: str, thay_doi: Dict[str, Any], nguoi_sua_id: Optional[int] = None,
-                 phien_ban_du_kien: Optional[int] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
-    """Sửa các trường nội dung được phép. Trả (bản trước, bản sau).
+                 phien_ban_du_kien: Optional[int] = None
+                 ) -> Tuple[Dict[str, Any], Dict[str, Any], List[Dict[str, Any]]]:
+    """Sửa các trường nội dung được phép. Trả (bản trước, bản sau, bệnh bị hạ).
 
     - Trường lạ, id, verification_status... -> LoiDuLieu (không lặng lẽ bỏ qua).
     - Sửa nội dung thì bản ghi quay về pending: nội dung mới phải được duyệt lại,
       kể cả khi bản cũ đã verified hoặc rejected (mở lại để sửa).
     - Phiên bản phải khớp (nếu có gửi), thành công thì phiên bản tăng 1.
+    - Thuốc / món ăn đang verified bị sửa thì bệnh đã duyệt liên quan (món ăn: cả
+      liên kết cũ và mới) về pending, phiên bản bệnh tăng 1.
     """
     sach = kiem_tra_thay_doi(loai, thay_doi)
     with khoa_thao_tac():
@@ -363,13 +427,15 @@ def sua_noi_dung(loai: str, id_: str, thay_doi: Dict[str, Any], nguoi_sua_id: Op
             raise KhongTimThay(f"Không có {loai} id={id_}")
         kiem_tra_phien_ban(r, phien_ban_du_kien)
         truoc = copy.deepcopy(r)
+        ds_ha = benh_se_bi_ha(loai, id_, truoc, "pending", sach)
         r.update(sach)
         r["verification_status"] = "pending"
         r["nguoi_sua_id"] = nguoi_sua_id
         r["thoi_diem_sua"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         r["phien_ban"] = phien_ban(truoc) + 1
+        _ha_benh(loai, id_, ds_ha)
         _ghi_nguyen_tu(loai, goc)
-        return truoc, copy.deepcopy(r)
+        return truoc, copy.deepcopy(r), ds_ha
 
 
 def benh_lien_quan(loai: str, id_: str) -> List[str]:
