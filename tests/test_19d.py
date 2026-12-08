@@ -10,6 +10,7 @@ import time
 import pytest
 from fastapi.testclient import TestClient
 
+from tests.tro_giup import pb
 from backend import admin, cap_quyen as cq, du_lieu, ingest, vector_store
 from backend.app import app
 from backend.database import SessionLocal, get_db
@@ -107,10 +108,10 @@ def test_du_lieu_mau_khong_duyet_duoc(kho):
 
 def test_benh_chi_duyet_khi_thuoc_lien_ket_da_duyet(client, kho_thu):
     h = bac_si(client)
-    r = client.post("/api/admin/duyet/benh/BL_THU", json={"trang_thai": "verified"}, headers=h)
+    r = client.post("/api/admin/duyet/benh/BL_THU", json={"phien_ban_du_kien": pb("benh", "BL_THU"), "trang_thai": "verified"}, headers=h)
     assert r.status_code == 400 and "TD001" in r.json()["detail"] and "chưa được duyệt" in r.json()["detail"]
-    assert client.post("/api/admin/duyet/thuoc/TD001", json={"trang_thai": "verified"}, headers=h).status_code == 200
-    assert client.post("/api/admin/duyet/benh/BL_THU", json={"trang_thai": "verified"}, headers=h).status_code == 200
+    assert client.post("/api/admin/duyet/thuoc/TD001", json={"phien_ban_du_kien": pb("thuoc", "TD001"), "trang_thai": "verified"}, headers=h).status_code == 200
+    assert client.post("/api/admin/duyet/benh/BL_THU", json={"phien_ban_du_kien": pb("benh", "BL_THU"), "trang_thai": "verified"}, headers=h).status_code == 200
 
 
 # ---------- Audit trước khi đổi ----------
@@ -133,8 +134,8 @@ def test_audit_loi_thi_khong_doi_json_va_vector(client, kho_thu):
 
     app.dependency_overrides[get_db] = db_hong
     try:
-        r1 = client.post("/api/admin/duyet/thuoc/TD001", json={"trang_thai": "verified"}, headers=h)
-        r2 = client.put("/api/admin/sua/thuoc/TD001", json={"thay_doi": {"lieu_luong": "1g"}}, headers=h)
+        r1 = client.post("/api/admin/duyet/thuoc/TD001", json={"phien_ban_du_kien": pb("thuoc", "TD001"), "trang_thai": "verified"}, headers=h)
+        r2 = client.put("/api/admin/sua/thuoc/TD001", json={"phien_ban_du_kien": pb("thuoc", "TD001"), "thay_doi": {"lieu_luong": "1g"}}, headers=h)
     finally:
         app.dependency_overrides.pop(get_db, None)
     assert r1.status_code == 503 and r2.status_code == 503
@@ -154,7 +155,7 @@ def test_audit_ghi_dang_xu_ly_truoc_roi_cap_nhat(client, kho_thu, monkeypatch):
         db.close()
         return goc(*a, **k)
     monkeypatch.setattr(du_lieu, "sua_noi_dung", sua_va_nhin_audit)
-    r = client.put("/api/admin/sua/thuoc/TD002", json={"thay_doi": {"luu_y": "mới"}, "ghi_chu": "x"}, headers=h)
+    r = client.put("/api/admin/sua/thuoc/TD002", json={"phien_ban_du_kien": pb("thuoc", "TD002"), "thay_doi": {"luu_y": "mới"}, "ghi_chu": "x"}, headers=h)
     assert r.status_code == 200
     assert thay_trong_luc_sua["ket_qua"] == "dang_xu_ly"
     db = SessionLocal()
@@ -184,12 +185,12 @@ def test_duyet_va_sua_dong_thoi_vector_khop_json(client, kho_thu, monkeypatch):
 
     def duyet():
         kq["duyet"] = TestClient(app).post("/api/admin/duyet/thuoc/TD001",
-                                           json={"trang_thai": "verified"}, headers=h).status_code
+                                           json={"phien_ban_du_kien": pb("thuoc", "TD001"), "trang_thai": "verified"}, headers=h).status_code
 
     def sua():
         time.sleep(0.2)
         kq["sua"] = TestClient(app).put("/api/admin/sua/thuoc/TD001",
-                                        json={"thay_doi": {"lieu_luong": "7g"}}, headers=h).status_code
+                                        json={"phien_ban_du_kien": pb("thuoc", "TD001"), "thay_doi": {"lieu_luong": "7g"}}, headers=h).status_code
 
     ts = [threading.Thread(target=duyet), threading.Thread(target=sua)]
     for t in ts:

@@ -9,7 +9,8 @@
         "ghi_chu": "Giải cảm, thanh nhiệt",
         "nguon_sach": "",
         "trang": 0,
-        "verification_status": "pending"
+        "verification_status": "pending",
+        "phien_ban": 1
       },
       {
         "id": "TA002",
@@ -19,7 +20,8 @@
         "ghi_chu": "Giải cảm, tăng cường sức đề kháng",
         "nguon_sach": "",
         "trang": 0,
-        "verification_status": "pending"
+        "verification_status": "pending",
+        "phien_ban": 1
       },
       {
         "id": "TA003",
@@ -29,7 +31,8 @@
         "ghi_chu": "Thanh nhiệt, an thần",
         "nguon_sach": "",
         "trang": 0,
-        "verification_status": "pending"
+        "verification_status": "pending",
+        "phien_ban": 1
       },
       {
         "id": "TA004",
@@ -39,7 +42,8 @@
         "ghi_chu": "Bổ huyết, an thần",
         "nguon_sach": "",
         "trang": 0,
-        "verification_status": "pending"
+        "verification_status": "pending",
+        "phien_ban": 1
       },
       {
         "id": "TA005",
@@ -49,7 +53,8 @@
         "ghi_chu": "Giải độc, kháng viêm",
         "nguon_sach": "",
         "trang": 0,
-        "verification_status": "pending"
+        "verification_status": "pending",
+        "phien_ban": 1
       }
     ]
   }

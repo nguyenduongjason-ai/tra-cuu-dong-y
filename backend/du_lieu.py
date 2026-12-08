@@ -31,6 +31,7 @@ LOAI = {
 }
 
 TRANG_THAI_HOP_LE = ("pending", "verified", "rejected")
+LOC_TRANG_THAI = TRANG_THAI_HOP_LE + ("tat_ca",)
 
 # Trường được sửa qua hàm sửa nội dung, kèm kiểu. KHÔNG có id, verification_status
 # và các trường duyệt: những trường đó chỉ đổi qua cap_nhat_trang_thai().
@@ -122,6 +123,10 @@ class LoiDuLieu(ValueError):
     """Dữ liệu gửi lên không hợp lệ hoặc vi phạm ràng buộc."""
 
 
+class XungDotPhienBan(LoiDuLieu):
+    """Bản ghi đã bị người khác đổi sau khi form được mở (phiên bản không khớp)."""
+
+
 def thu_muc_du_lieu() -> str:
     return os.environ.get("DONG_Y_DATA_DIR", "data")
 
@@ -195,16 +200,48 @@ def trang_thai(record: Optional[Dict[str, Any]]) -> str:
     return tt if tt in TRANG_THAI_HOP_LE else "pending"
 
 
-def ds_cho_duyet() -> List[Dict[str, Any]]:
-    """Mọi bản ghi đang chờ duyệt (pending hoặc thiếu trạng thái), đủ nội dung."""
+def phien_ban(record: Dict[str, Any]) -> int:
+    """Số phiên bản của bản ghi. Thiếu trường = 1 (bản ghi cũ). Sai kiểu -> LoiDuLieu."""
+    pb = (record or {}).get("phien_ban", 1)
+    if isinstance(pb, bool) or not isinstance(pb, int) or pb < 1:
+        raise LoiDuLieu(f"Bản ghi {(record or {}).get('id')} có phien_ban không hợp lệ: {pb!r}")
+    return pb
+
+
+def kiem_tra_phien_ban(record: Dict[str, Any], phien_ban_du_kien: Optional[int]) -> None:
+    """Chặn form cũ ghi đè. Gọi TRONG khoa_thao_tac(), trước khi ghi bất cứ gì.
+
+    phien_ban_du_kien=None: bỏ qua kiểm tra (chỉ dành cho lệnh nội bộ / test;
+    API admin luôn bắt buộc gửi phiên bản).
+    """
+    hien_tai = phien_ban(record)
+    if phien_ban_du_kien is None:
+        return
+    if isinstance(phien_ban_du_kien, bool) or not isinstance(phien_ban_du_kien, int)             or phien_ban_du_kien != hien_tai:
+        raise XungDotPhienBan(
+            f"Bản ghi {record.get('id')} đã bị thay đổi (phiên bản hiện tại {hien_tai}, "
+            f"form đang mở phiên bản {phien_ban_du_kien}). Tải lại rồi làm lại.")
+
+
+def ds_ban_ghi(loc: str = "pending") -> List[Dict[str, Any]]:
+    """Bản ghi mọi loại theo trạng thái (pending / verified / rejected / tat_ca), đủ nội dung."""
+    if loc not in LOC_TRANG_THAI:
+        raise LoiDuLieu(f"Bộ lọc trạng thái không hợp lệ: {loc}")
     with khoa_thao_tac():
         kq = []
         for loai in LOAI:
             for r in _doc_tho(loai)[1]:
-                if trang_thai(r) == "pending":
+                tt = trang_thai(r)
+                if loc == "tat_ca" or tt == loc:
                     kq.append({"loai": loai, "id": r["id"], "ten": r.get("ten", ""),
-                               "verification_status": "pending", "noi_dung": copy.deepcopy(r)})
+                               "verification_status": tt, "phien_ban": phien_ban(r),
+                               "noi_dung": copy.deepcopy(r)})
         return kq
+
+
+def ds_cho_duyet() -> List[Dict[str, Any]]:
+    """Mọi bản ghi đang chờ duyệt (pending hoặc thiếu trạng thái), đủ nội dung."""
+    return ds_ban_ghi("pending")
 
 
 def _chuoi_co_noi_dung(x: Any) -> bool:
@@ -245,10 +282,12 @@ def loi_khi_duyet(loai: str, record: Dict[str, Any]) -> List[str]:
 
 
 def cap_nhat_trang_thai(loai: str, id_: str, trang_thai_moi: str, nguoi_duyet_id: Optional[int] = None,
-                        ghi_chu: Optional[str] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+                        ghi_chu: Optional[str] = None,
+                        phien_ban_du_kien: Optional[int] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """Đổi verification_status. Trả (bản trước, bản sau).
 
     Duyệt (verified) phải qua loi_khi_duyet(). Ghi kèm người duyệt, thời điểm, ghi chú.
+    Phiên bản phải khớp (nếu có gửi), thành công thì phiên bản tăng 1.
     """
     if trang_thai_moi not in TRANG_THAI_HOP_LE:
         raise LoiDuLieu(f"Trạng thái không hợp lệ: {trang_thai_moi}")
@@ -259,6 +298,7 @@ def cap_nhat_trang_thai(loai: str, id_: str, trang_thai_moi: str, nguoi_duyet_id
         r = next((x for x in ds if x.get("id") == id_), None)
         if r is None:
             raise KhongTimThay(f"Không có {loai} id={id_}")
+        kiem_tra_phien_ban(r, phien_ban_du_kien)
         if trang_thai_moi == "verified":
             loi = loi_khi_duyet(loai, r)
             if loi:
@@ -268,6 +308,7 @@ def cap_nhat_trang_thai(loai: str, id_: str, trang_thai_moi: str, nguoi_duyet_id
         r["nguoi_duyet_id"] = nguoi_duyet_id
         r["thoi_diem_duyet"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         r["ghi_chu_duyet"] = ghi_chu or ""
+        r["phien_ban"] = phien_ban(truoc) + 1
         _ghi_nguyen_tu(loai, goc)
         return truoc, copy.deepcopy(r)
 
@@ -305,13 +346,14 @@ def kiem_tra_thay_doi(loai: str, thay_doi: Dict[str, Any]) -> Dict[str, Any]:
     return sach
 
 
-def sua_noi_dung(loai: str, id_: str, thay_doi: Dict[str, Any],
-                 nguoi_sua_id: Optional[int] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+def sua_noi_dung(loai: str, id_: str, thay_doi: Dict[str, Any], nguoi_sua_id: Optional[int] = None,
+                 phien_ban_du_kien: Optional[int] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """Sửa các trường nội dung được phép. Trả (bản trước, bản sau).
 
     - Trường lạ, id, verification_status... -> LoiDuLieu (không lặng lẽ bỏ qua).
     - Sửa nội dung thì bản ghi quay về pending: nội dung mới phải được duyệt lại,
-      kể cả khi bản cũ đã verified.
+      kể cả khi bản cũ đã verified hoặc rejected (mở lại để sửa).
+    - Phiên bản phải khớp (nếu có gửi), thành công thì phiên bản tăng 1.
     """
     sach = kiem_tra_thay_doi(loai, thay_doi)
     with khoa_thao_tac():
@@ -319,11 +361,13 @@ def sua_noi_dung(loai: str, id_: str, thay_doi: Dict[str, Any],
         r = next((x for x in ds if x.get("id") == id_), None)
         if r is None:
             raise KhongTimThay(f"Không có {loai} id={id_}")
+        kiem_tra_phien_ban(r, phien_ban_du_kien)
         truoc = copy.deepcopy(r)
         r.update(sach)
         r["verification_status"] = "pending"
         r["nguoi_sua_id"] = nguoi_sua_id
         r["thoi_diem_sua"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        r["phien_ban"] = phien_ban(truoc) + 1
         _ghi_nguyen_tu(loai, goc)
         return truoc, copy.deepcopy(r)
 

@@ -9,6 +9,7 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
+from tests.tro_giup import pb
 from backend import cap_quyen as cq
 from backend import du_lieu, ingest, vector_store
 from backend.app import app
@@ -106,7 +107,7 @@ def test_duyet_va_sua_401_403(client, kho_co_vector):
 def test_admin_khong_duyet_khong_tu_choi(client, kho_co_vector):
     h, _ = tai_khoan(client, "admin")
     for tt in ("verified", "rejected"):
-        r = client.post("/api/admin/duyet/thuoc/TD001", json={"trang_thai": tt}, headers=h)
+        r = client.post("/api/admin/duyet/thuoc/TD001", json={"phien_ban_du_kien": pb("thuoc", "TD001"), "trang_thai": tt}, headers=h)
         assert r.status_code == 403
     assert du_lieu.lay_ban_ghi("thuoc", "TD001")["verification_status"] == "pending"
     assert audit("TD001") == []
@@ -114,7 +115,7 @@ def test_admin_khong_duyet_khong_tu_choi(client, kho_co_vector):
 
 def test_bac_si_duyet_ghi_json_vector_audit(client, kho_co_vector):
     h, uid = tai_khoan(client, "bac_si")
-    r = client.post("/api/admin/duyet/thuoc/TD001", json={"trang_thai": "verified", "ghi_chu": "khớp sách"},
+    r = client.post("/api/admin/duyet/thuoc/TD001", json={"phien_ban_du_kien": pb("thuoc", "TD001"), "trang_thai": "verified", "ghi_chu": "khớp sách"},
                     headers=h)
     assert r.status_code == 200, r.text
     assert r.json()["verification_status"] == "verified" and r.json()["vector_dong_bo"] is True
@@ -133,14 +134,14 @@ def test_bac_si_duyet_ghi_json_vector_audit(client, kho_co_vector):
 
 def test_admin_khong_sua_duoc(client, kho_co_vector):
     h, _ = tai_khoan(client, "admin")
-    r = client.put("/api/admin/sua/thuoc/TD001", json={"thay_doi": {"lieu_luong": "1g"}}, headers=h)
+    r = client.put("/api/admin/sua/thuoc/TD001", json={"phien_ban_du_kien": pb("thuoc", "TD001"), "thay_doi": {"lieu_luong": "1g"}}, headers=h)
     assert r.status_code == 403
     assert du_lieu.lay_ban_ghi("thuoc", "TD001")["lieu_luong"] == "3-10g mỗi ngày"
 
 
 def test_tu_choi(client, kho_co_vector):
     h, uid = tai_khoan(client, "bac_si")
-    r = client.post("/api/admin/duyet/mon_an/TA003", json={"trang_thai": "rejected", "ghi_chu": "sai sách"},
+    r = client.post("/api/admin/duyet/mon_an/TA003", json={"phien_ban_du_kien": pb("mon_an", "TA003"), "trang_thai": "rejected", "ghi_chu": "sai sách"},
                     headers=h)
     assert r.status_code == 200
     assert vector_store.lay_chunk("food_TA003")["metadata"]["verification_status"] == "rejected"
@@ -150,13 +151,13 @@ def test_tu_choi(client, kho_co_vector):
 def test_trang_thai_khong_hop_le_422(client, kho_co_vector):
     h, _ = tai_khoan(client, "bac_si")
     for tt in ("pending", "da_duyet", ""):
-        r = client.post("/api/admin/duyet/thuoc/TD001", json={"trang_thai": tt}, headers=h)
+        r = client.post("/api/admin/duyet/thuoc/TD001", json={"phien_ban_du_kien": pb("thuoc", "TD001"), "trang_thai": tt}, headers=h)
         assert r.status_code == 422
 
 
 def test_khong_duyet_benh_thieu_bai_thuoc(client, kho_co_vector):
     h, _ = tai_khoan(client, "bac_si")
-    r = client.post("/api/admin/duyet/benh/BL001", json={"trang_thai": "verified"}, headers=h)
+    r = client.post("/api/admin/duyet/benh/BL001", json={"phien_ban_du_kien": pb("benh", "BL001"), "trang_thai": "verified"}, headers=h)
     assert r.status_code == 400
     assert "BT001" in r.json()["detail"]
     assert du_lieu.lay_ban_ghi("benh", "BL001")["verification_status"] == "pending"
@@ -165,21 +166,21 @@ def test_khong_duyet_benh_thieu_bai_thuoc(client, kho_co_vector):
 
 def test_khong_tim_thay_404(client, kho_co_vector):
     h, _ = tai_khoan(client, "bac_si")
-    assert client.post("/api/admin/duyet/thuoc/TD999", json={"trang_thai": "verified"}, headers=h).status_code == 404
-    assert client.post("/api/admin/duyet/loai_la/X", json={"trang_thai": "verified"}, headers=h).status_code == 404
-    assert client.put("/api/admin/sua/benh/KHONG", json={"thay_doi": {"ten": "x"}}, headers=h).status_code == 404
+    assert client.post("/api/admin/duyet/thuoc/TD999", json={"phien_ban_du_kien": pb("thuoc", "TD999"), "trang_thai": "verified"}, headers=h).status_code == 404
+    assert client.post("/api/admin/duyet/loai_la/X", json={"phien_ban_du_kien": pb("loai_la", "X"), "trang_thai": "verified"}, headers=h).status_code == 404
+    assert client.put("/api/admin/sua/benh/KHONG", json={"phien_ban_du_kien": pb("benh", "KHONG"), "thay_doi": {"ten": "x"}}, headers=h).status_code == 404
 
 
 # ---------- Bác sĩ sửa ----------
 
 def test_bac_si_sua_ban_da_duyet_quay_ve_pending(client, kho_co_vector):
     h_bs, uid = tai_khoan(client, "bac_si")
-    client.post("/api/admin/duyet/thuoc/TD001", json={"trang_thai": "verified"}, headers=h_bs)
-    client.post("/api/admin/duyet/benh/BL_THU", json={"trang_thai": "verified"}, headers=h_bs)
+    client.post("/api/admin/duyet/thuoc/TD001", json={"phien_ban_du_kien": pb("thuoc", "TD001"), "trang_thai": "verified"}, headers=h_bs)
+    client.post("/api/admin/duyet/benh/BL_THU", json={"phien_ban_du_kien": pb("benh", "BL_THU"), "trang_thai": "verified"}, headers=h_bs)
     assert [r["id"] for r in vector_store.search("Bệnh thử", k=5)] != []
 
     r = client.put("/api/admin/sua/thuoc/TD001",
-                   json={"thay_doi": {"lieu_luong": "5-8g mỗi ngày"}, "ghi_chu": "đối chiếu lại trang 40"},
+                   json={"phien_ban_du_kien": pb("thuoc", "TD001"), "thay_doi": {"lieu_luong": "5-8g mỗi ngày"}, "ghi_chu": "đối chiếu lại trang 40"},
                    headers=h_bs)
     assert r.status_code == 200, r.text
     assert r.json()["verification_status"] == "pending"
@@ -204,7 +205,7 @@ def test_sua_truong_cam_400(client, kho_co_vector):
     h, _ = tai_khoan(client, "bac_si")
     truoc = (kho_co_vector / "thao_duoc.json").read_bytes()
     for cam in ({"id": "TD999"}, {"verification_status": "verified"}, {"truong_la": 1}, {"trang": "abc"}):
-        r = client.put("/api/admin/sua/thuoc/TD001", json={"thay_doi": cam}, headers=h)
+        r = client.put("/api/admin/sua/thuoc/TD001", json={"phien_ban_du_kien": pb("thuoc", "TD001"), "thay_doi": cam}, headers=h)
         assert r.status_code == 400, cam
     assert (kho_co_vector / "thao_duoc.json").read_bytes() == truoc
     assert audit("TD001") == []
@@ -212,12 +213,12 @@ def test_sua_truong_cam_400(client, kho_co_vector):
 
 def test_vector_loi_thi_go_chunk_va_bao(client, kho_co_vector, monkeypatch):
     h, _ = tai_khoan(client, "bac_si")
-    client.post("/api/admin/duyet/thuoc/TD001", json={"trang_thai": "verified"}, headers=h)
+    client.post("/api/admin/duyet/thuoc/TD001", json={"phien_ban_du_kien": pb("thuoc", "TD001"), "trang_thai": "verified"}, headers=h)
 
     def hong(*a, **k):
         raise RuntimeError("chroma lỗi")
     monkeypatch.setattr(ingest, "dong_bo", hong)
-    r = client.put("/api/admin/sua/thuoc/TD001", json={"thay_doi": {"lieu_luong": "1g"}}, headers=h)
+    r = client.put("/api/admin/sua/thuoc/TD001", json={"phien_ban_du_kien": pb("thuoc", "TD001"), "thay_doi": {"lieu_luong": "1g"}}, headers=h)
     assert r.status_code == 200
     assert r.json()["vector_dong_bo"] is False and r.json()["canh_bao"]
     assert du_lieu.lay_ban_ghi("thuoc", "TD001")["lieu_luong"] == "1g"

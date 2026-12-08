@@ -13,6 +13,7 @@
         "nguon_sach": "Bách Thảo Cương Mục",
         "trang": 0,
         "verification_status": "pending",
+        "phien_ban": 1,
         "hinh": "TD001.jpg"
       },
       {
@@ -27,6 +28,7 @@
         "nguon_sach": "Hoàng Đế Nội Kinh",
         "trang": 0,
         "verification_status": "pending",
+        "phien_ban": 1,
         "hinh": "TD002.jpg"
       }
     ]
