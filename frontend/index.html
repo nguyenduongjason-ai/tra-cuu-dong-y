@@ -23,8 +23,21 @@
             <h2>Đăng nhập</h2>
             <div class="form-group">
                 <input type="tel" id="loginPhone" placeholder="Số điện thoại" required>
-                <input type="password" id="loginPin" placeholder="PIN 6 số" required>
+                <input type="password" id="loginPin" placeholder="PIN 6 số" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required>
                 <button id="loginBtn" class="send-btn">Đăng nhập</button>
+                <button id="registerBtn" class="send-btn">Đăng ký</button>
+            </div>
+        </div>
+        
+        <!-- Đăng ký -->
+        <div id="registerSection" class="register-section" style="display: none;">
+            <h2>Đăng ký</h2>
+            <div class="form-group">
+                <input type="text" id="registerName" placeholder="Tên" required>
+                <input type="tel" id="registerPhone" placeholder="Số điện thoại" required>
+                <input type="password" id="registerPin" placeholder="PIN 6 số" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required>
+                <button id="confirmRegisterBtn" class="send-btn">Xác nhận đăng ký</button>
+                <button id="backToLoginBtn" class="send-btn">Quay lại đăng nhập</button>
             </div>
         </div>
 
@@ -40,11 +53,15 @@
                     <option value="nu">Nữ</option>
                     <option value="khac">Khác</option>
                 </select>
+                <input type="text" id="profilePhone" placeholder="Số điện thoại" readonly>
                 <input type="text" id="profileAddress" placeholder="Địa chỉ (ví dụ: số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành)">
                 <button id="updateProfileBtn" class="send-btn">Cập nhật hồ sơ</button>
                 <button id="logoutBtn" class="send-btn" style="background-color: #f44336;">Đăng xuất</button>
             </div>
         </div>
+        
+        <!-- Thông báo xác thực -->
+        <div id="authMessage" class="auth-message"></div>
 
         <!-- Ô hỏi -->
         <div class="question-area">
