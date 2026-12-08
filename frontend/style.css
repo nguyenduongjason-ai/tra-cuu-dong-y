@@ -200,3 +200,47 @@ h1 {
     font-size: 18px;
     margin: 8px 0;
 }
+
+/* Task 20: trang admin */
+.back-link { font-size: 18px; color: #1565c0; }
+.role-info, .pending-count { font-size: 18px; font-weight: bold; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.filter-btn {
+    font-size: 18px; min-height: 48px; padding: 8px 16px;
+    border: 2px solid #4caf50; background: #fff; border-radius: 8px; cursor: pointer;
+}
+.filter-btn.active { background: #4caf50; color: #fff; }
+.pending-list { display: flex; flex-direction: column; gap: 16px; }
+.admin-card {
+    background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 16px;
+    font-size: 18px; overflow-wrap: anywhere;
+}
+.admin-card h3 { margin: 0 0 8px; font-size: 20px; }
+.card-meta { color: #555; font-size: 18px; margin-bottom: 8px; }
+.card-field { margin: 6px 0; }
+.card-field .nhan { font-weight: bold; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.card-actions button {
+    font-size: 18px; min-height: 48px; padding: 8px 16px;
+    border: none; border-radius: 8px; color: #fff; cursor: pointer;
+}
+.btn-approve { background: #2e7d32; }
+.btn-reject { background: #c62828; }
+.btn-edit { background: #1565c0; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.warning-box {
+    background: #fff8e1; border: 2px solid #f9a825; padding: 12px;
+    border-radius: 8px; font-size: 18px; margin: 12px 0; overflow-wrap: anywhere;
+}
+.edit-section {
+    background: #fff; border: 2px solid #1565c0; border-radius: 10px;
+    padding: 16px; margin-top: 16px;
+}
+.edit-section label { display: block; font-size: 18px; margin-top: 10px; font-weight: bold; }
+.edit-section textarea {
+    width: 100%; box-sizing: border-box; font-size: 18px; min-height: 96px; padding: 8px;
+}
+@media (max-width: 400px) {
+    .container { padding: 8px; }
+    .admin-card { padding: 12px; }
+}

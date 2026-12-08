@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duyệt dữ liệu - Tra cứu Đông y</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Duyệt dữ liệu Đông y</h1>
+        <p><a href="index.html" class="back-link">← Về trang tra cứu</a></p>
+        <div id="adminMessage" class="auth-message"></div>
+        <p id="loginLink" style="display: none;"><a href="index.html" class="back-link">Đăng nhập ở trang tra cứu</a></p>
+        <div id="adminPanel" style="display: none;">
+            <p id="roleInfo" class="role-info"></p>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-loai="">Tất cả</button>
+                <button class="filter-btn" data-loai="benh">Bệnh</button>
+                <button class="filter-btn" data-loai="thuoc">Thuốc</button>
+                <button class="filter-btn" data-loai="mon_an">Món ăn</button>
+            </div>
+            <div class="button-group">
+                <button id="reloadBtn" class="send-btn">Tải lại</button>
+            </div>
+            <p id="pendingCount" class="pending-count"></p>
+            <div id="pendingList" class="pending-list"></div>
+        </div>
+        <div id="editSection" class="edit-section" style="display: none;">
+            <h2 id="editTitle"></h2>
+            <div id="editForm" class="form-group"></div>
+            <label for="editNote">Ghi chú sửa (bắt buộc ghi lý do)</label>
+            <textarea id="editNote" rows="3"></textarea>
+            <div class="button-group">
+                <button id="saveEditBtn" class="send-btn">Lưu sửa</button>
+                <button id="cancelEditBtn" class="send-btn btn-reject">Huỷ</button>
+            </div>
+        </div>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>

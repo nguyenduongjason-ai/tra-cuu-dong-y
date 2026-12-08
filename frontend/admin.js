@@ -1,0 +1,354 @@
+// Task 20: trang duyệt dữ liệu cho thầy thuốc (bac_si) và quản trị (admin, chỉ xem).
+// AN TOÀN: mọi dữ liệu lấy từ API đều hiển thị bằng textContent, không dùng innerHTML.
+
+const API_BASE = "http://localhost:8000";
+
+const TEN_LOAI = { benh: "Bệnh", thuoc: "Thuốc", mon_an: "Món ăn" };
+
+// Trường được sửa theo từng loại (khớp TRUONG_DUOC_SUA ở backend/du_lieu.py).
+// kieu: "chuoi" (ô 1 dòng), "doan" (ô nhiều dòng), "ds" (mỗi mục một dòng), "so" (số trang)
+const TRUONG_SUA = {
+    benh: [
+        ["ten", "Tên bệnh", "chuoi"], ["ten_khoa_hoc", "Tên khoa học", "chuoi"],
+        ["trieu_chung", "Triệu chứng", "ds"], ["mo_ta", "Mô tả", "doan"],
+        ["bai_thuoc_id", "Mã bài thuốc (TD...)", "ds"], ["nen_an", "Nên ăn", "ds"],
+        ["nen_kieng", "Nên kiêng", "ds"], ["nguon_sach", "Nguồn sách", "chuoi"], ["trang", "Trang", "so"],
+    ],
+    thuoc: [
+        ["ten", "Tên thuốc", "chuoi"], ["ten_khoa_hoc", "Tên khoa học", "chuoi"],
+        ["ten_han_viet", "Tên Hán Việt", "chuoi"], ["tac_dung", "Tác dụng", "doan"],
+        ["cach_dung", "Cách dùng", "doan"], ["lieu_luong", "Liều lượng", "chuoi"],
+        ["luu_y", "Lưu ý", "doan"], ["nguon_sach", "Nguồn sách", "chuoi"], ["trang", "Trang", "so"],
+    ],
+    mon_an: [
+        ["ten", "Tên món", "chuoi"], ["nen_an_cho_benh_id", "Nên ăn cho bệnh (mã BL...)", "ds"],
+        ["nen_kieng_cho_benh_id", "Nên kiêng cho bệnh (mã BL...)", "ds"], ["ghi_chu", "Ghi chú", "doan"],
+        ["nguon_sach", "Nguồn sách", "chuoi"], ["trang", "Trang", "so"],
+    ],
+};
+
+// Trường không hiện trong phần nội dung thẻ (đã hiện ở đầu thẻ hoặc là thông tin kỹ thuật)
+const TRUONG_AN = new Set(["id", "ten", "nguon_sach", "trang", "verification_status", "hinh"]);
+const NHAN_TRUONG = {};
+Object.values(TRUONG_SUA).forEach(ds => ds.forEach(([k, nhan]) => { NHAN_TRUONG[k] = nhan; }));
+Object.assign(NHAN_TRUONG, {
+    nguoi_sua_id: "Người sửa (mã)", thoi_diem_sua: "Lúc sửa",
+    nguoi_duyet_id: "Người duyệt (mã)", thoi_diem_duyet: "Lúc duyệt", ghi_chu_duyet: "Ghi chú duyệt",
+});
+
+let vaiTro = null;
+let danhSach = [];
+let loaiDangLoc = "";
+let dangSua = null; // { loai, id, ban_ghi }
+
+const $ = id => document.getElementById(id);
+
+function taoPhanTu(tag, lop, chu) {
+    const el = document.createElement(tag);
+    if (lop) el.className = lop;
+    if (chu !== undefined && chu !== null) el.textContent = String(chu);
+    return el;
+}
+
+function hienThongBao(chu, laLoi = false) {
+    const el = $("adminMessage");
+    el.textContent = chu || "";
+    el.style.color = laLoi ? "#c62828" : "#2e7d32";
+}
+
+function hienCanhBao(chu) {
+    let hop = $("canhBaoVector");
+    if (!hop) {
+        hop = taoPhanTu("div", "warning-box");
+        hop.id = "canhBaoVector";
+        $("adminMessage").after(hop);
+    }
+    hop.textContent = chu;
+    hop.style.display = chu ? "block" : "none";
+}
+
+function layToken() {
+    return localStorage.getItem("token");
+}
+
+function yeuCauDangNhap(chu) {
+    localStorage.removeItem("token");
+    $("adminPanel").style.display = "none";
+    $("editSection").style.display = "none";
+    $("loginLink").style.display = "block";
+    hienThongBao(chu, true);
+}
+
+// Đọc thông báo lỗi "detail" của FastAPI (chuỗi, hoặc mảng lỗi 422)
+async function docLoi(res) {
+    try {
+        const data = await res.json();
+        if (typeof data.detail === "string") return data.detail;
+        if (Array.isArray(data.detail)) return data.detail.map(d => d.msg || JSON.stringify(d)).join("; ");
+    } catch (e) { /* không phải JSON */ }
+    return `Lỗi máy chủ (mã ${res.status})`;
+}
+
+async function goiApi(duongDan, tuyChon = {}) {
+    const res = await fetch(`${API_BASE}${duongDan}`, {
+        ...tuyChon,
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${layToken()}`,
+            ...(tuyChon.headers || {}),
+        },
+    });
+    if (res.status === 401) {
+        yeuCauDangNhap("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.");
+        throw new Error("401");
+    }
+    return res;
+}
+
+async function khoiDong() {
+    if (!layToken()) {
+        $("loginLink").style.display = "block";
+        hienThongBao("Bạn chưa đăng nhập. Vui lòng đăng nhập ở trang tra cứu.", true);
+        return;
+    }
+    let me;
+    try {
+        const res = await goiApi("/api/me");
+        if (!res.ok) {
+            hienThongBao(await docLoi(res), true);
+            return;
+        }
+        me = await res.json();
+    } catch (e) {
+        if (e.message !== "401") hienThongBao("Không kết nối được máy chủ.", true);
+        return;
+    }
+
+    vaiTro = me.role;
+    if (vaiTro !== "bac_si" && vaiTro !== "admin") {
+        hienThongBao("Tài khoản của bạn không có quyền xem trang duyệt dữ liệu.", true);
+        return;
+    }
+    $("roleInfo").textContent = vaiTro === "bac_si"
+        ? `Thầy thuốc: ${me.ten || ""} (được duyệt, từ chối, sửa)`
+        : `Quản trị: ${me.ten || ""} (chỉ xem, không duyệt / sửa)`;
+    $("adminPanel").style.display = "block";
+    await taiChoDuyet();
+}
+
+async function taiChoDuyet() {
+    try {
+        const res = await goiApi("/api/admin/cho-duyet");
+        if (!res.ok) {
+            hienThongBao(await docLoi(res), true);
+            return;
+        }
+        const data = await res.json();
+        danhSach = Array.isArray(data.ban_ghi) ? data.ban_ghi : [];
+        veDanhSach();
+    } catch (e) {
+        if (e.message !== "401") hienThongBao("Không kết nối được máy chủ.", true);
+    }
+}
+
+function giaTriHienThi(v) {
+    if (Array.isArray(v)) return v.length ? v.join(", ") : "(trống)";
+    if (v === null || v === undefined || v === "") return "(trống)";
+    return String(v);
+}
+
+function veDanhSach() {
+    const hop = $("pendingList");
+    hop.replaceChildren();
+    const loc = danhSach.filter(b => !loaiDangLoc || b.loai === loaiDangLoc);
+    $("pendingCount").textContent = `Đang chờ duyệt: ${loc.length} mục`;
+    if (!loc.length) {
+        hop.appendChild(taoPhanTu("p", "", "Không có mục nào đang chờ duyệt."));
+        return;
+    }
+    loc.forEach(b => hop.appendChild(taoThe(b)));
+}
+
+function taoThe(b) {
+    const nd = b.noi_dung || {};
+    const the = taoPhanTu("div", "admin-card");
+    the.appendChild(taoPhanTu("h3", "", nd.ten || b.ten || "(chưa có tên)"));
+    the.appendChild(taoPhanTu("div", "card-meta",
+        `${TEN_LOAI[b.loai] || b.loai} · Mã: ${b.id} · Nguồn: ${giaTriHienThi(nd.nguon_sach)} · Trang: ${giaTriHienThi(nd.trang)}`));
+
+    Object.keys(nd).filter(k => !TRUONG_AN.has(k)).forEach(k => {
+        const dong = taoPhanTu("div", "card-field");
+        dong.appendChild(taoPhanTu("span", "nhan", `${NHAN_TRUONG[k] || k}: `));
+        dong.appendChild(taoPhanTu("span", "", giaTriHienThi(nd[k])));
+        the.appendChild(dong);
+    });
+
+    if (vaiTro === "bac_si") {
+        const nhom = taoPhanTu("div", "card-actions");
+        const nutDuyet = taoPhanTu("button", "btn-approve", "Duyệt");
+        const nutTuChoi = taoPhanTu("button", "btn-reject", "Từ chối");
+        const nutSua = taoPhanTu("button", "btn-edit", "Sửa");
+        const cacNut = [nutDuyet, nutTuChoi, nutSua];
+        nutDuyet.addEventListener("click", () => doiTrangThai(b, "verified", cacNut));
+        nutTuChoi.addEventListener("click", () => doiTrangThai(b, "rejected", cacNut));
+        nutSua.addEventListener("click", () => moFormSua(b));
+        cacNut.forEach(n => nhom.appendChild(n));
+        the.appendChild(nhom);
+    }
+    return the;
+}
+
+function baoKetQua(data, viec) {
+    if (data.vector_dong_bo === false) {
+        hienCanhBao(`${viec} đã lưu, NHƯNG bộ tìm kiếm chưa cập nhật được. ${data.canh_bao || ""} `
+            + "Hãy báo người quản trị chạy lệnh: python -m backend.ingest");
+    } else {
+        hienCanhBao("");
+    }
+    if (data.canh_bao_audit) hienThongBao(`${viec} xong. ${data.canh_bao_audit}`, true);
+    else hienThongBao(`${viec} xong.`);
+}
+
+async function doiTrangThai(b, trangThai, cacNut) {
+    const viec = trangThai === "verified" ? "Duyệt" : "Từ chối";
+    const ghiChu = window.prompt(`${viec} "${b.ten || b.id}" (${b.id}).\nGhi chú (ví dụ: đã đối chiếu sách trang ...):`, "");
+    if (ghiChu === null) return;
+    if (trangThai === "rejected" && !ghiChu.trim()) {
+        hienThongBao("Từ chối cần ghi lý do.", true);
+        return;
+    }
+    if (!window.confirm(`Xác nhận ${viec.toLowerCase()} ${TEN_LOAI[b.loai] || b.loai} ${b.id}?`)) return;
+
+    cacNut.forEach(n => { n.disabled = true; });
+    try {
+        const res = await goiApi(`/api/admin/duyet/${encodeURIComponent(b.loai)}/${encodeURIComponent(b.id)}`, {
+            method: "POST",
+            body: JSON.stringify({ trang_thai: trangThai, ghi_chu: ghiChu.trim() }),
+        });
+        if (!res.ok) {
+            hienThongBao(await docLoi(res), true);  // detail đã nói rõ lý do
+            cacNut.forEach(n => { n.disabled = false; });
+            return;
+        }
+        baoKetQua(await res.json(), viec);
+        await taiChoDuyet();
+    } catch (e) {
+        if (e.message !== "401") {
+            hienThongBao("Không kết nối được máy chủ.", true);
+            cacNut.forEach(n => { n.disabled = false; });
+        }
+    }
+}
+
+function moFormSua(b) {
+    const nd = b.noi_dung || {};
+    dangSua = { loai: b.loai, id: b.id, ban_ghi: nd };
+    $("editTitle").textContent = `Sửa ${TEN_LOAI[b.loai] || b.loai} ${b.id}`;
+    const form = $("editForm");
+    form.replaceChildren();
+    (TRUONG_SUA[b.loai] || []).forEach(([k, nhan, kieu]) => {
+        const id = `sua_${k}`;
+        const label = taoPhanTu("label", "", kieu === "ds" ? `${nhan} (mỗi mục một dòng)` : nhan);
+        label.htmlFor = id;
+        let o;
+        if (kieu === "ds" || kieu === "doan") {
+            o = document.createElement("textarea");
+            o.rows = 3;
+            o.value = kieu === "ds" ? (Array.isArray(nd[k]) ? nd[k].join("\n") : "") : (nd[k] ?? "");
+        } else {
+            o = document.createElement("input");
+            o.type = kieu === "so" ? "number" : "text";
+            if (kieu === "so") { o.min = "0"; o.step = "1"; o.inputMode = "numeric"; }
+            o.value = nd[k] ?? (kieu === "so" ? 0 : "");
+        }
+        o.id = id;
+        o.dataset.truong = k;
+        o.dataset.kieu = kieu;
+        form.appendChild(label);
+        form.appendChild(o);
+    });
+    $("editNote").value = "";
+    $("editSection").style.display = "block";
+    $("editSection").scrollIntoView({ behavior: "smooth" });
+}
+
+function dongFormSua() {
+    dangSua = null;
+    $("editSection").style.display = "none";
+    $("editForm").replaceChildren();
+}
+
+function giongNhau(a, b) {
+    return JSON.stringify(a) === JSON.stringify(b);
+}
+
+async function luuSua() {
+    if (!dangSua) return;
+    const ghiChu = $("editNote").value.trim();
+    if (!ghiChu) {
+        hienThongBao("Vui lòng ghi lý do sửa.", true);
+        return;
+    }
+    const thayDoi = {};
+    for (const o of $("editForm").querySelectorAll("[data-truong]")) {
+        const k = o.dataset.truong;
+        let v;
+        if (o.dataset.kieu === "ds") {
+            v = o.value.split("\n").map(x => x.trim()).filter(Boolean);
+        } else if (o.dataset.kieu === "so") {
+            if (!/^\d+$/.test(o.value.trim())) {
+                hienThongBao("Trang phải là số nguyên không âm.", true);
+                return;
+            }
+            v = parseInt(o.value, 10);
+        } else {
+            v = o.value.trim();
+        }
+        const cu = dangSua.ban_ghi[k] ?? (o.dataset.kieu === "ds" ? [] : (o.dataset.kieu === "so" ? 0 : ""));
+        if (!giongNhau(v, cu)) thayDoi[k] = v;
+    }
+    if (!Object.keys(thayDoi).length) {
+        hienThongBao("Chưa có thay đổi nào.", true);
+        return;
+    }
+    if (!window.confirm(`Lưu sửa ${dangSua.id}? Sau khi sửa, mục này phải được duyệt lại.`)) return;
+
+    const nut = $("saveEditBtn");
+    nut.disabled = true;
+    try {
+        const res = await goiApi(`/api/admin/sua/${encodeURIComponent(dangSua.loai)}/${encodeURIComponent(dangSua.id)}`, {
+            method: "PUT",
+            body: JSON.stringify({ thay_doi: thayDoi, ghi_chu: ghiChu }),
+        });
+        if (!res.ok) {
+            hienThongBao(`Sửa không được: ${await docLoi(res)}`, true);
+            return;
+        }
+        baoKetQua(await res.json(), "Sửa");
+        dongFormSua();
+        await taiChoDuyet();
+    } catch (e) {
+        if (e.message !== "401") hienThongBao("Không kết nối được máy chủ.", true);
+    } finally {
+        nut.disabled = false;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".filter-btn").forEach(nut => {
+        nut.addEventListener("click", () => {
+            document.querySelectorAll(".filter-btn").forEach(n => n.classList.remove("active"));
+            nut.classList.add("active");
+            loaiDangLoc = nut.dataset.loai || "";
+            veDanhSach();
+        });
+    });
+    $("reloadBtn").addEventListener("click", async () => {
+        const nut = $("reloadBtn");
+        nut.disabled = true;
+        try { await taiChoDuyet(); } finally { nut.disabled = false; }
+    });
+    $("saveEditBtn").addEventListener("click", luuSua);
+    $("cancelEditBtn").addEventListener("click", dongFormSua);
+    khoiDong();
+});
