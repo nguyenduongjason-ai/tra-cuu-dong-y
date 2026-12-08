@@ -1,6 +1,10 @@
 // Biến toàn cục
 let currentMode = 'nguoi_dan'; // Mặc định là người dân
 let docThanhTieng = false; // Mặc định không đọc thành tiếng
+const API_BASE = "http://localhost:8000";
+const CAC_CHE_DO = ['nguoi_dan', 'nguoi_lon_tuoi', 'hoc_lam_dong_y'];
+const CAU_CAP_CUU = "Đây có thể là dấu hiệu nguy hiểm. Hãy đi bệnh viện ngay hoặc gọi 115.";
+const CAU_HOI_THEM = "Bạn có thể nói rõ hơn về triệu chứng / tên bệnh / tên thuốc không?";
 
 // DOM Elements
 const questionInput = document.getElementById('questionInput');
@@ -8,6 +12,20 @@ const sendBtn = document.getElementById('sendBtn');
 const micBtn = document.getElementById('micBtn');
 const answerContainer = document.getElementById('answerContainer');
 const modeButtons = document.querySelectorAll('.mode-btn');
+
+// Hàm escape HTML
+function escapeHtml(s) {
+    return String(s ?? '').replace(/[&<>"']/g, function(match) {
+        switch (match) {
+            case '&': return '&amp;';
+            case '<': return '&lt;';
+            case '>': return '&gt;';
+            case '"': return '&quot;';
+            case "'": return '&#39;';
+            default: return match;
+        }
+    });
+}
 
 // Khởi tạo
 document.addEventListener('DOMContentLoaded', function() {
@@ -36,19 +54,24 @@ function setupModeButtons() {
             // Thêm lớp active cho nút được click
             this.classList.add('active');
             
-            // Lưu chế độ vào biến toàn cục
+            // Lưu chế độ vào biến toàn cục và localStorage
             currentMode = this.dataset.mode;
+            localStorage.setItem('cheDo', currentMode);
         });
     });
     
-    // Đặt chế độ mặc định là người dân
-    document.querySelector('[data-mode="nguoi_dan"]').classList.add('active');
+    // Khôi phục chế độ đã lưu (key "cheDo"), không hợp lệ thì dùng người dân
+    const savedMode = localStorage.getItem('cheDo');
+    if (savedMode && CAC_CHE_DO.includes(savedMode)) {
+        currentMode = savedMode;
+    }
+    modeButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.mode === currentMode));
 }
 
 // Gửi câu hỏi đến backend
 async function guiCauHoi(cauHoi, cheDo) {
     try {
-        const response = await fetch("http://localhost:8000/api/ask", {
+        const response = await fetch(`${API_BASE}/api/ask`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -67,7 +90,7 @@ async function guiCauHoi(cauHoi, cheDo) {
         hienThiTraLoi(data);
         
         // Lưu chế độ vào localStorage
-        localStorage.setItem('currentMode', cheDo);
+        localStorage.setItem('cheDo', cheDo);
         
     } catch (error) {
         console.error('Lỗi khi gửi câu hỏi:', error);
@@ -76,28 +99,34 @@ async function guiCauHoi(cauHoi, cheDo) {
 }
 
 // Hiển thị câu trả lời
+// canh_bao_cap_cuu và can_hoi_them là boolean (true/false), không phải chuỗi hay mảng.
 function hienThiTraLoi(data) {
-    let html = `<p><strong>Câu trả lời:</strong></p>
-                <p>${data.cau_tra_loi}</p>`;
+    let traLoi = String(data.cau_tra_loi || '');
+    let html = '';
 
-    // Hiển thị nguồn nếu có
-    if (data.nguon && data.nguon.length > 0) {
-        html += `<div class="source"><strong>Nguồn:</strong> ${data.nguon.join(', ')}</div>`;
+    // Cảnh báo cấp cứu luôn ở đầu, màu đỏ. Bỏ câu trùng trong câu trả lời để không hiện 2 lần.
+    if (data.canh_bao_cap_cuu === true) {
+        html += `<div class="emergency"><p><strong>${escapeHtml(CAU_CAP_CUU)}</strong></p></div>`;
+        traLoi = traLoi.replace(CAU_CAP_CUU, '').trim();
     }
 
-    // Hiển thị cảnh báo cấp cứu nếu có
-    if (data.canh_bao_cap_cuu) {
-        html += `<div class="emergency">
-                    <p><strong>CẢNH BÁO CẤP CỨU:</strong> ${data.canh_bao_cap_cuu}</p>
-                </div>`;
+    // Câu hỏi lại: bỏ câu trùng trong câu trả lời, hiện riêng trong hộp follow-up
+    if (data.can_hoi_them === true) {
+        traLoi = traLoi.replace(CAU_HOI_THEM, '').trim();
     }
 
-    // Hiển thị câu hỏi thêm nếu có
-    if (data.can_hoi_them && data.can_hoi_them.length > 0) {
-        html += `<div class="follow-up">
-                    <p><strong>Câu hỏi gợi ý:</strong></p>
-                    ${data.can_hoi_them.map(q => `<p>${q}</p>`).join('')}
-                </div>`;
+    if (traLoi) {
+        html += `<p><strong>Câu trả lời:</strong></p><p>${escapeHtml(traLoi).replace(/\n/g, '<br>')}</p>`;
+    }
+
+    // Nguồn sách
+    if (Array.isArray(data.nguon) && data.nguon.length > 0) {
+        html += `<div class="source"><strong>Nguồn:</strong> ${data.nguon.map(escapeHtml).join('; ')}</div>`;
+    }
+
+    // Ca cấp cứu đã có câu hỏi thêm riêng, không hiện câu hỏi lại chung chung
+    if (data.can_hoi_them === true && data.canh_bao_cap_cuu !== true) {
+        html += `<div class="follow-up"><p>${escapeHtml(CAU_HOI_THEM)}</p></div>`;
     }
 
     answerContainer.innerHTML = html;
@@ -126,3 +155,10 @@ function handleSendQuestion() {
         questionInput.value = '';
     }
 }
+
+// Các hàm tạm thời
+function toggleRecording() { 
+    alert("Chức năng nói bằng giọng sẽ có ở bản sau."); 
+}
+
+async function taiHoSo() {}
