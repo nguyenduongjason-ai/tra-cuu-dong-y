@@ -1,8 +1,9 @@
 import json
 import os
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional, Tuple
+from backend import du_lieu
 from backend.embed import embed
-from backend.vector_store import add_chunk, collection
+from backend.vector_store import add_chunk, xoa_chunk, tat_ca_id
 
 
 def load_json(path: str) -> List[Dict[str, Any]]:
@@ -106,97 +107,90 @@ def chunk_benh(b: Dict[str, Any], thuoc_theo_id: Dict[str, Dict[str, Any]] = Non
     return '. '.join(p for p in phan if p)
 
 
+TIEN_TO_VECTOR = {"benh": "disease", "thuoc": "herb", "mon_an": "food"}
+
+
+def vector_id(loai: str, id_: str) -> str:
+    return f"{TIEN_TO_VECTOR[loai]}_{id_}"
+
+
+def _ngu_canh() -> Tuple[Dict[str, Dict[str, Any]], List[Dict[str, Any]]]:
+    """Thuốc theo id + danh sách món ăn, để ghép vào đoạn văn của bệnh."""
+    thuoc_theo_id = {t['id']: t for t in du_lieu.lay_danh_sach('thuoc')}
+    return thuoc_theo_id, du_lieu.lay_danh_sach('mon_an')
+
+
+def tao_chunk(loai: str, record: Dict[str, Any], thuoc_theo_id=None, mon_an=None) -> Tuple[str, str, Dict[str, Any]]:
+    """Trả (vector id, đoạn văn, metadata) của một bản ghi."""
+    if loai == 'benh':
+        text = chunk_benh(record, thuoc_theo_id, mon_an)
+    elif loai == 'thuoc':
+        text = ' '.join(str(record.get(k) or '') for k in
+                        ('ten', 'ten_khoa_hoc', 'ten_han_viet', 'tac_dung', 'cach_dung', 'lieu_luong', 'luu_y'))
+    else:
+        text = ' '.join(str(record.get(k) or '') for k in ('ten', 'ghi_chu'))
+
+    metadata = {
+        'type': {'benh': 'disease', 'thuoc': 'herb', 'mon_an': 'food'}[loai],
+        'verification_status': du_lieu.trang_thai(record),
+        'nguon_sach': record.get('nguon_sach') or '',
+        'id': record.get('id') or '',
+        'ten': record.get('ten') or '',
+        # ChromaDB chỉ nhận str/int/float/bool, không nhận None
+        'trang': int(record.get('trang') or 0),
+    }
+    return vector_id(loai, record['id']), text, metadata
+
+
+def _ghi_vector(loai: str, record: Dict[str, Any], thuoc_theo_id, mon_an) -> str:
+    vid, text, metadata = tao_chunk(loai, record, thuoc_theo_id, mon_an)
+    add_chunk(vid, text, metadata, embeddings=embed(text))  # upsert theo id
+    return vid
+
+
+def dong_bo(loai: str, id_: str, ban_truoc: Optional[Dict[str, Any]] = None) -> List[str]:
+    """Cập nhật vector sau khi một bản ghi đổi (duyệt / từ chối / sửa).
+
+    Thuốc hoặc món ăn đổi thì đoạn văn của các bệnh có chứa nó cũng phải dựng lại,
+    kể cả bệnh mà bản ghi CŨ trỏ tới (ban_truoc), để không còn nội dung cũ.
+    Trả danh sách vector id đã ghi.
+    """
+    thuoc_theo_id, mon_an = _ngu_canh()
+    record = du_lieu.lay_ban_ghi(loai, id_)
+    da_ghi = [_ghi_vector(loai, record, thuoc_theo_id, mon_an)]
+
+    benh_ids = list(du_lieu.benh_lien_quan(loai, id_))
+    if loai == 'mon_an' and ban_truoc:
+        benh_ids += list(ban_truoc.get('nen_an_cho_benh_id') or []) + list(ban_truoc.get('nen_kieng_cho_benh_id') or [])
+    benh_theo_id = {b['id']: b for b in du_lieu.lay_danh_sach('benh')}
+    for bid in dict.fromkeys(benh_ids):
+        if bid in benh_theo_id:
+            da_ghi.append(_ghi_vector('benh', benh_theo_id[bid], thuoc_theo_id, mon_an))
+    return da_ghi
+
+
 def ingest_all() -> int:
+    """Dựng lại toàn bộ vector từ JSON (JSON là nguồn gốc).
+
+    Chạy lại bao nhiêu lần cũng được: ghi đè theo id, xoá chunk không còn trong JSON.
+    Trả số chunk đã ghi.
     """
-    Ingest tất cả dữ liệu từ các file JSON vào vector store
+    thuoc_theo_id, mon_an = _ngu_canh()
+    con_lai = set()
+    for loai in ('benh', 'thuoc', 'mon_an'):
+        ds = du_lieu.lay_danh_sach(loai)
+        print(f"Đang xử lý {len(ds)} bản ghi loại {loai}")
+        for record in ds:
+            con_lai.add(_ghi_vector(loai, record, thuoc_theo_id, mon_an))
 
-    Returns:
-        int: Số lượng chunk đã được thêm
-    """
-    # Các file cần ingest
-    files = [
-        ('data/benh_ly.json', 'disease'),
-        ('data/thao_duoc.json', 'herb'),
-        ('data/thuc_an.json', 'food')
-    ]
-
-    total_chunks = 0
-
-    # Tra cứu thuốc theo id và danh sách món ăn, để ghép vào đoạn văn của bệnh
-    thuoc_theo_id = {}
-    if os.path.exists('data/thao_duoc.json'):
-        thuoc_theo_id = {t.get('id'): t for t in load_json('data/thao_duoc.json') if t.get('id')}
-    mon_an = load_json('data/thuc_an.json') if os.path.exists('data/thuc_an.json') else []
-
-    for file_path, type_name in files:
-        if not os.path.exists(file_path):
-            print(f"File không tồn tại: {file_path}")
-            continue
-
-        records = load_json(file_path)
-        print(f"Đang xử lý {len(records)} bản ghi từ {file_path}")
-
-        for i, record in enumerate(records):
-            # Tạo ID
-            if type_name == 'disease':
-                id_ = f"disease_{record.get('id', i)}"
-            elif type_name == 'herb':
-                id_ = f"herb_{record.get('id', i)}"
-            else:  # food
-                id_ = f"food_{i}"
-
-            # Tạo văn bản chunk
-            if type_name == 'disease':
-                text = chunk_benh(record, thuoc_theo_id, mon_an)
-            elif type_name == 'herb':
-                # Ghép các trường thông tin thảo dược
-                chunks = [
-                    record.get('ten', ''),
-                    record.get('ten_khoa_hoc', ''),
-                    record.get('ten_han_viet', ''),
-                    record.get('tac_dung', ''),
-                    record.get('cach_dung', ''),
-                    record.get('lieu_luong', ''),
-                    record.get('luu_y', '')
-                ]
-                text = ' '.join(chunks)
-            else:  # food
-                # Ghép các trường thông tin thực phẩm
-                chunks = [
-                    record.get('ten', ''),
-                    record.get('ghi_chu', '')
-                ]
-                text = ' '.join(chunks)
-
-            # Tạo metadata
-            metadata = {
-                'type': type_name,
-                'verification_status': record.get('verification_status') or 'pending',
-                'nguon_sach': record.get('nguon_sach') or '',
-                'id': record.get('id') or '',
-                'ten': record.get('ten') or '',
-                # ChromaDB chỉ nhận str/int/float/bool, không nhận None
-                'trang': int(record.get('trang') or 0),
-            }
-
-            # Thêm vào vector store
-            try:
-                # Xoá chunk cũ cùng id trước (nếu có) để chạy lại
-                # lần 2 không bị lỗi trùng id và không nhân đôi số chunk.
-                try:
-                    collection.delete(ids=[id_])
-                except Exception:
-                    pass
-                embedding = embed(text)
-                add_chunk(id_, text, metadata, embeddings=embedding)
-                total_chunks += 1
-            except Exception as e:
-                print(f"Lỗi khi thêm chunk {id_}: {e}")
-
-    return total_chunks
+    cu = [i for i in tat_ca_id() if i not in con_lai]
+    if cu:
+        print(f"Xoá {len(cu)} chunk không còn trong JSON: {cu}")
+        xoa_chunk(cu)
+    return len(con_lai)
 
 
 if __name__ == "__main__":
     print("Bắt đầu ingest dữ liệu...")
     count = ingest_all()
-    print(f"Đã hoàn thành, thêm {count} chunk vào vector store")
+    print(f"Đã hoàn thành, ghi {count} chunk vào vector store")

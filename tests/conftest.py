@@ -21,6 +21,7 @@ os.environ["FERNET_KEY"] = Fernet.generate_key().decode()
 # CSDL test nằm trong thư mục tạm, không chạm data/app.db thật
 import tempfile  # noqa: E402
 _THU_MUC_TEST = tempfile.mkdtemp(prefix="dong_y_test_")
+os.environ["DONG_Y_VECTOR_DIR"] = os.path.join(_THU_MUC_TEST, "vector_db")
 os.environ["DONG_Y_DATABASE_URL"] = "sqlite:///" + os.path.join(_THU_MUC_TEST, "test.db").replace("\\", "/")
 
 DIM = 16
