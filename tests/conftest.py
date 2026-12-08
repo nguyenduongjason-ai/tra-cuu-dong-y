@@ -47,6 +47,22 @@ import pytest  # noqa: E402
 DATA_THAT = os.path.join(ROOT, "data")
 
 
+def la_thuoc_mau(record) -> bool:
+    """Thuốc mẫu cố định của test (TD001, TD002...).
+
+    Vị chép từ sách Nam dược thần hiệu (id TDN..., TDNL...) không phải dữ liệu mẫu:
+    bỏ khỏi bản sao test để số đếm trong test không phụ thuộc kho dữ liệu thật.
+    """
+    return not str(record.get("id", "")).startswith("TDN")
+
+
+def _chi_giu_thuoc_mau(p) -> None:
+    import json as _json
+    goc = _json.load(open(p, encoding="utf-8"))
+    goc["herb_database"]["records"] = [t for t in goc["herb_database"]["records"] if la_thuoc_mau(t)]
+    _json.dump(goc, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+
 @pytest.fixture
 def kho(tmp_path, monkeypatch):
     """Chép 3 file JSON mẫu sang thư mục tạm, vector cũng ở thư mục tạm."""
@@ -55,6 +71,7 @@ def kho(tmp_path, monkeypatch):
     thu_muc.mkdir()
     for f in ("benh_ly.json", "thao_duoc.json", "thuc_an.json"):
         shutil.copy(os.path.join(DATA_THAT, f), thu_muc / f)
+    _chi_giu_thuoc_mau(thu_muc / "thao_duoc.json")
     monkeypatch.setenv("DONG_Y_DATA_DIR", str(thu_muc))
     monkeypatch.setenv("DONG_Y_VECTOR_DIR", str(tmp_path / "vec"))
     vector_store.dat_lai_ket_noi()
