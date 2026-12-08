@@ -1,7 +1,7 @@
 # PLAN.md — Tra cứu Đông y / Thuốc nam — AI hỏi đáp giọng nói + chữ
 
 > Repo: `nguyenduongjason-ai/tra-cuu-dong-y` — nhánh `master` (không phải `main`).
-> Hiện trạng: web tĩnh, `index.html` + `benh_ly.json` / `thao_duoc.json`, chỉ 2 bệnh (Mất ngủ, Cảm lạnh) và 2 vị thuốc (Bạc Hà, Đương Quy), tìm theo từ khóa, có disclaimer.
+> Hiện trạng (cập nhật sau Task 20): xong Task 1–20. Backend FastAPI + RAG + đăng nhập + admin duyệt chạy được; frontend PWA ở `frontend/index.html` (hỏi đáp) và `frontend/admin.html` (thầy thuốc duyệt). Dữ liệu vẫn chỉ là MẪU: 2 bệnh (Mất ngủ, Cảm lạnh), 2 vị thuốc (Bạc Hà, Đương Quy), 5 món ăn, tất cả `pending`, chưa có nguồn sách/trang thật nên chưa được duyệt.
 > Mục tiêu v1: web dùng như app trên điện thoại, hỏi bằng giọng nói + gõ chữ, AI trả lời từ kho sách đã kiểm tra, chạy local trên RTX 3060 12GB, máy mở liên tục.
 
 ## Quy tắc chung cho Cline (Qwen3-Coder 30B, ngữ cảnh 65.000 tokens)
@@ -19,6 +19,38 @@
 3. Backend nhúng câu hỏi bằng BGE-M3, tìm đoạn sách liên quan trong vector store, chỉ lấy đoạn có `verification_status = verified`.
 4. Qwen3:8b qua Ollama tổng hợp câu trả lời theo chế độ người dùng, kèm nguồn sách, tên khoa học, hình cây thuốc, món nên ăn/kiêng.
 5. Câu trả lời + lịch sử lưu vào SQLite trên máy chủ, người dùng đăng nhập tùy chọn để xem lại hồ sơ và lịch sử của mình.
+
+### Nơi lưu dữ liệu (đã chốt ở Task 19)
+
+- **JSON trong `data/` là nguồn gốc duy nhất** của bệnh / thuốc / món ăn (`benh_ly.json`, `thao_duoc.json`, `thuc_an.json`). Mọi thay đổi nội dung và trạng thái duyệt đều ghi vào JSON trước.
+- **Vector (ChromaDB `data/vector_db/`) chỉ là bản dựng lại từ JSON**, không sửa tay. Sau mỗi thao tác duyệt/sửa, backend dựng lại chunk liên quan; lỗi thì gỡ chunk đó và báo, chạy lại `python -m backend.ingest` để dựng toàn bộ.
+- **SQLite (`data/app.db`) chỉ giữ** người dùng, vai trò, nhật ký thao tác (`audit_log`), lịch sử hỏi đáp và cache — KHÔNG giữ nội dung y học.
+- Mọi thao tác ghi JSON + vector chạy trong một khoá chung (`du_lieu.khoa_thao_tac()`, có khoá file), kể cả khi chạy `python -m backend.ingest` ở tiến trình khác.
+
+### Quy tắc duyệt dữ liệu (đã làm ở Task 19C/19D)
+
+- Chỉ vai trò `bac_si` được duyệt, từ chối và sửa. Vai trò `admin` chỉ xem danh sách chờ duyệt. Người dân gọi API admin bị 403.
+- Vai trò không tự nâng được qua API; cấp quyền chỉ bằng lệnh `python -m backend.cap_quyen` trên máy chủ. Không hardcode tài khoản.
+- Muốn `verified` phải có `ten`, `nguon_sach` không rỗng và `trang` là số nguyên > 0.
+- Bệnh chỉ được duyệt khi mọi bài thuốc nó trỏ tới (`bai_thuoc_id`) đã tồn tại và đã `verified`.
+- Sửa nội dung thì bản ghi quay về `pending`, phải duyệt lại. Từ chối bắt buộc ghi lý do.
+- Mỗi thao tác ghi `audit_log` trước khi đổi dữ liệu; không ghi được nhật ký thì không đổi gì.
+
+## Tiến độ
+
+| Task | Nội dung | Trạng thái |
+|---|---|---|
+| 1–18 | Nền tảng, backend lõi, RAG, giọng nói, đăng nhập, hồ sơ, PWA | ✅ Xong |
+| 19.0 | Disclaimer do backend tự gắn, sửa lỗi nhỏ trước khi làm admin | ✅ Xong |
+| 19A | Vai trò người dùng (`role`) + bảng `audit_log` + lệnh cấp quyền | ✅ Xong |
+| 19B | Kho dữ liệu JSON (`backend/du_lieu.py`) + đồng bộ vector theo bản ghi | ✅ Xong |
+| 19C | API admin: danh sách chờ duyệt, duyệt / từ chối, sửa | ✅ Xong |
+| 19D | Khoá thao tác, siết điều kiện duyệt, chỉ `bac_si` duyệt | ✅ Xong |
+| 20 / 20A | Giao diện `frontend/admin.html`, chữ ≥ 18px, hiện trường `hinh` | ✅ Xong |
+| 21 | Nhập dữ liệu thật từ sách | ⛔ Bị chặn (xem Task 21) |
+| 22–24 | Hàng đợi + cache, quyên góp, triển khai | ⏳ Chưa làm |
+
+Kiểm thử: `python -m pytest tests` (dùng dữ liệu tạm, không đụng `data/` thật).
 
 ## Lộ trình thực thi
 
@@ -160,14 +192,16 @@
 
 ### Phase 5 — Admin duyệt sách
 
-#### Task 19 — API admin: danh sách chờ duyệt, duyệt, sửa
+#### Task 19 — API admin: danh sách chờ duyệt, duyệt, sửa ✅ (đã tách thành 19.0 / 19A / 19B / 19C / 19D)
+
+> Bản làm thật khác mô tả gốc dưới đây: chỉ `bac_si` được duyệt (admin chỉ xem), đường dẫn là `POST /api/admin/duyet/{loai}/{id}`, `PUT /api/admin/sua/{loai}/{id}`. Xem mục "Quy tắc duyệt dữ liệu" ở trên.
 
 - **Mục tiêu:** Thầy thuốc xem được sách/bệnh/thuốc chờ duyệt và duyệt hoặc sửa được.
 - **File cần tạo/sửa:** `backend/admin.py`, `backend/app.py`
 - **Chi tiết kỹ thuật:** Hàm `kiem_tra_quyen_admin(token: str) -> bool` kiểm tra `user.role` trong `["admin", "bac_si"]`; endpoint `GET /api/admin/cho-duyet` trả danh sách có `verification_status = "pending"`; `POST /api/admin/duyet/{id} {trang_thai: "verified"|"rejected", ghi_chu: str}`; `PUT /api/admin/sua/{loai}/{id}` chỉ cho role `bac_si` có quyền sửa, role chỉ duyệt thì trả 403; mọi thao tác ghi vào bảng `AuditLog {user_id, hanh_dong, doi_tuong_id, thoi_gian}`.
 - **Tiêu chí nghiệm thu (Test):** Tài khoản thường gọi `GET /api/admin/cho-duyet` trả 403; tài khoản admin gọi được và thấy BL001/BL002 đang chờ duyệt; duyệt BL001 rồi gọi lại `/api/ask` với câu về mất ngủ thì câu trả lời có nguồn.
 
-#### Task 20 — Giao diện admin duyệt sách
+#### Task 20 — Giao diện admin duyệt sách ✅ (kèm 20A: chữ nút 18px, hiện trường `hinh` dạng chữ)
 
 - **Mục tiêu:** Thầy thuốc duyệt sách được trên điện thoại mà không cần dùng terminal.
 - **File cần tạo/sửa:** `frontend/admin.html`, `frontend/admin.js`
@@ -182,13 +216,19 @@
 - **File cần tạo/sửa:** `data/benh_ly.json`, `data/thao_duoc.json`, `data/thuc_an.json`
 - **Chi tiết kỹ thuật:** Mỗi bản ghi mới phải đủ trường như Task 2, có `ten_khoa_hoc`, `hinh` trỏ tới `data/images/<id>.jpg`, `nguon_sach` + `trang`, `verification_status` ban đầu là `pending`; hình chỉ dùng ảnh có nguồn rõ ràng, không dùng ảnh không rõ nguồn; sau khi thêm, chạy lại `backend/ingest.py` để nạp vector.
 - **Tiêu chí nghiệm thu (Test):** `python -c "import json; print(len(json.load(open('data/benh_ly.json'))['disease_database']['records']))"` ra `50`; tương tự cho thuốc ra `50`; `ls data/images | wc -l` >= 50; hỏi thử 5 bệnh mới đều trả được nguồn.
+- **⛔ Đang bị chặn.** Chỉ bắt đầu khi có đủ 3 thứ: (1) sách nguồn do chủ dự án cung cấp (bản giấy chụp/scan hoặc file), (2) danh sách 50 bệnh / 50 thuốc đã được chủ dự án chốt, (3) một thầy thuốc thật nhận làm người duyệt (tài khoản `bac_si`).
+- **Cách làm khi được mở:** chia thành nhiều đợt nhỏ, mỗi đợt khoảng 5 bản ghi, mỗi đợt 1 commit. Nội dung chép từ sách người dùng đưa, ghi đúng `nguon_sach` + `trang`; KHÔNG tự bịa tên khoa học, liều lượng, bài thuốc, tên sách hay số trang. Bản ghi mới luôn `pending`; chỉ thầy thuốc duyệt trên `admin.html` mới thành `verified`. Thuốc phải được nhập và duyệt trước bệnh dùng nó. Việc chép lặp lại này hợp giao cho Cline, người kiểm tra đối chiếu lại với trang sách trước khi commit.
 
 #### Task 22 — Hàng đợi và cache cho trên 50 người cùng lúc
 
 - **Mục tiêu:** 50 người hỏi cùng lúc không làm sập server, người sau thấy thời gian chờ.
 - **File cần tạo/sửa:** `backend/queue_cache.py`, `backend/app.py`
 - **Chi tiết kỹ thuật:** Hàm `chuan_hoa_cau_hoi(s: str) -> str` (chữ thường, bỏ dấu, bỏ khoảng trắng thừa); `lay_cache(cau_hoi_chuan_hoa: str) -> str|None` tra bảng `AnswerCache`; nếu có cache thì trả ngay không gọi Ollama; nếu không, đưa vào hàng đợi `asyncio.Queue(maxsize=50)`, worker xử lý tuần tự 1–2 câu cùng lúc, trả về vị trí chờ `{vi_tri: int, thoi_gian_cho_uoc_tinh_giay: int}`; ghi cache sau khi trả lời xong.
-- **Tiêu chí nghiệm thu (Test):** Gửi cùng câu hỏi 2 lần, lần 2 trả nhanh hơn lần 1 rõ rệt (dưới 2 giây); gửi 5 câu khác nhau cùng lúc, tất cả đều trả được kết quả, không lỗi 500.
+- **Bắt buộc thêm (rút ra từ Task 19):**
+  - Khoá cache phải gồm cả `che_do` (cùng câu hỏi, chế độ khác nhau trả lời khác nhau), ví dụ `chuan_hoa_cau_hoi(cau_hoi) + "|" + che_do`.
+  - Câu có dấu hiệu cấp cứu (`kiem_tra_cap_cuu`) đi thẳng, KHÔNG vào hàng đợi và KHÔNG đọc/ghi cache.
+  - Khi dữ liệu đã duyệt thay đổi (duyệt / từ chối / sửa / chạy lại ingest) thì xoá cache, để không trả lời nội dung cũ hoặc nội dung đã bị gỡ.
+- **Tiêu chí nghiệm thu (Test):** Gửi cùng câu hỏi 2 lần, lần 2 trả nhanh hơn lần 1 rõ rệt (dưới 2 giây); gửi 5 câu khác nhau cùng lúc, tất cả đều trả được kết quả, không lỗi 500; cùng câu với 2 chế độ khác nhau không dùng chung cache; câu "đau ngực khó thở" luôn trả cảnh báo 115 ngay; duyệt 1 bản ghi xong thì cache cũ bị xoá.
 
 #### Task 23 — Quyên góp, disclaimer và trang giới thiệu
 
@@ -201,11 +241,17 @@
 
 - **Mục tiêu:** Chạy được toàn bộ hệ thống trên máy RTX 3060 và cho nhóm nhỏ người quen thử qua tên miền.
 - **File cần tạo/sửa:** `README.md`, `backend/app.py`
-- **Chi tiết kỹ thuật:** Chạy theo thứ tự: `ollama serve`, `ollama pull qwen3:8b`, `ollama pull bge-m3`, `python -m backend.ingest`, `uvicorn backend.app:app --port 8000`; mở công khai bằng Cloudflare Tunnel, cấu hình quan trọng:
+- **Chi tiết kỹ thuật:** Chạy theo thứ tự: `ollama serve`, `ollama pull qwen3:8b`, `python -m backend.ingest` (lần đầu tự tải model nhúng `BAAI/bge-m3` qua sentence-transformers, không cần `ollama pull bge-m3`), `uvicorn backend.app:app --port 8000`; mở công khai bằng Cloudflare Tunnel, cấu hình quan trọng:
   ```bash
   cloudflared tunnel --url http://localhost:8000
   ```
   Ghi rõ trong `README.md`: máy phải mở liên tục, mạng ổn định, nếu máy tắt thì web tắt theo; test nhóm nhỏ: 5–10 người quen, mỗi người hỏi ít nhất 5 câu (chữ + giọng nói, cả 3 chế độ), ghi lại câu nào sai / không có trong sách để bổ sung.
+- **Bắt buộc trước khi mở Tunnel:**
+  - Frontend và API phải chạy CÙNG một địa chỉ (cùng origin), ví dụ FastAPI phục vụ luôn thư mục `frontend/`, hoặc một reverse proxy gom cả hai. Hiện `API_BASE = http://localhost:8000` chỉ chạy trên máy chủ, điện thoại khác sẽ không gọi được.
+  - Mic (`MediaRecorder`) chỉ chạy trên HTTPS (hoặc localhost); Tunnel cung cấp HTTPS, không mở bằng http thường.
+  - Đặt `JWT_SECRET`, `FERNET_KEY` thật trong biến môi trường, không commit.
+  - Sao lưu định kỳ cả ba: `data/*.json` (nguồn gốc), `data/app.db` (người dùng, nhật ký), `data/vector_db/` (có thể dựng lại từ JSON nhưng lâu). Giữ khoá `FERNET_KEY` ở chỗ riêng: mất khoá là mất địa chỉ đã mã hoá.
+  - Quy trình khi đang chạy: thầy thuốc duyệt/sửa trên web sẽ đổi `data/*.json` trên máy chủ. Định kỳ (ví dụ cuối ngày) xem `git diff data/`, commit với nội dung "Du lieu: duyet ..." để có lịch sử; không sửa tay JSON trên máy chủ khi server đang chạy.
 - **Tiêu chí nghiệm thu (Test):** Chạy đủ 4 lệnh trên, mở web qua Tunnel trên điện thoại khác, hỏi `mất ngủ` bằng giọng nói và nhận được câu trả lời; nhóm thử gửi lại ít nhất 10 lỗi / câu hỏi chưa có để đưa vào danh sách bổ sung sách.
 
 ## Quyết định còn mở (không tự quyết, hỏi chủ dự án)
@@ -215,6 +261,8 @@
 - [ ] Ai là thầy thuốc duyệt đầu tiên, tài khoản admin của họ là gì?
 - [ ] Nhà cung cấp SMS OTP sau này dùng bên nào, hay giữ PIN 6 số lâu dài?
 - [ ] Gợi ý thầy thuốc / nhà thuốc gần địa chỉ: làm ở giai đoạn sau, chưa làm ở v1.
+- [ ] Hai thầy thuốc cùng sửa một bản ghi: hiện người lưu sau ghi đè người trước. Có cần thêm số phiên bản (`phien_ban`) và từ chối khi bản đang sửa đã cũ không? (Nên làm trước khi có từ 2 thầy thuốc trở lên.)
+- [ ] Bản ghi đã `verified` hiện không mở lại để sửa trên `admin.html` (chỉ hiện bản chờ duyệt). Có cần nút "mở lại để sửa" (đưa về `pending`, ghi nhật ký) không?
 
 ## Định nghĩa hoàn thành v1
 
