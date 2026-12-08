@@ -176,6 +176,13 @@ function taoThe(b) {
     the.appendChild(taoPhanTu("div", "card-meta",
         `${TEN_LOAI[b.loai] || b.loai} · Mã: ${b.id} · Nguồn: ${giaTriHienThi(nd.nguon_sach)} · Trang: ${giaTriHienThi(nd.trang)}`));
 
+    // Tên file hình chỉ hiện dạng chữ (không tải ảnh từ đường dẫn trong dữ liệu)
+    const dongHinh = taoPhanTu("div", "card-field");
+    dongHinh.appendChild(taoPhanTu("span", "nhan", "Hình: "));
+    const hinh = typeof nd.hinh === "string" ? nd.hinh.trim() : "";
+    dongHinh.appendChild(taoPhanTu("span", "", hinh || "(chưa có hình)"));
+    the.appendChild(dongHinh);
+
     Object.keys(nd).filter(k => !TRUONG_AN.has(k)).forEach(k => {
         const dong = taoPhanTu("div", "card-field");
         dong.appendChild(taoPhanTu("span", "nhan", `${NHAN_TRUONG[k] || k}: `));
