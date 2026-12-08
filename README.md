@@ -39,6 +39,7 @@ tra-cuu-dong-y/
 │   ├── benh_ly.json        # Bệnh (nguồn gốc dữ liệu)
 │   ├── thao_duoc.json      # Thảo dược
 │   ├── thuc_an.json        # Món ăn
+│   ├── bai_thuoc.json      # Bài thuốc (phương thuốc chép từ sách)
 │   ├── app.db              # SQLite (tự tạo khi chạy, đã gitignore)
 │   ├── vector_db/          # ChromaDB (tự tạo khi ingest, đã gitignore)
 │   └── images/             # Hình cây thuốc (Task 21)
@@ -66,12 +67,20 @@ Dữ liệu lồng một cấp, `records` nằm trong dict con. Mỗi bản ghi 
 - `data/thuc_an.json`: `{"food_database": {"records": [...]}}`
   Mỗi món: `{id, ten, nen_an_cho_benh_id[], nen_kieng_cho_benh_id[], ghi_chu,
   nguon_sach, trang, verification_status}`
+- `data/bai_thuoc.json`: `{"prescription_database": {"records": [...]}}`
+  Mỗi bài thuốc là một phương trong sách: `{id, ten, benh_id, muc_benh, chu_tri,
+  thanh_phan[], vi_thuoc_id[], cach_dung, luu_y, nguon_sach, trang, verification_status}`.
+  `thanh_phan` ghi vị kèm lượng như sách in; `vi_thuoc_id` là mã vị trong `thao_duoc.json`
+  (nếu tra được). Đoạn văn tìm kiếm của bài thuốc chỉ lấy chữ của chính nó.
+
+Lưu ý tên cũ: `bai_thuoc_id` trong bệnh thực chất là mã **vị thuốc** (`TD...`), không phải mã
+bài thuốc. Bài thuốc trỏ về bệnh bằng `benh_id`.
 
 `verification_status` là `pending` / `verified` / `rejected`. RAG chỉ trả lời từ bản ghi `verified`.
 
 Mỗi bản ghi có `phien_ban` (số nguyên, bản ghi cũ thiếu trường coi là 1). Mỗi lần duyệt / từ chối / sửa thành công, phiên bản tăng 1. Trang admin gửi kèm phiên bản lúc mở form; nếu bản ghi đã bị người khác đổi trước đó, API trả 409 và không ghi gì. Không sửa tay `phien_ban`.
 
-Điều kiện để được duyệt (`verified`): có `ten`, `nguon_sach` không rỗng, `trang` là số nguyên > 0; bệnh thì mọi bài thuốc trong `bai_thuoc_id` phải đã `verified`. Chỉ tài khoản vai trò `bac_si` được duyệt / từ chối / sửa; `admin` chỉ xem. `bac_si` mở lại được cả bản đã duyệt hoặc đã từ chối để sửa; sửa nội dung thì bản ghi quay về `pending`.
+Điều kiện để được duyệt (`verified`): có `ten`, `nguon_sach` không rỗng, `trang` là số nguyên > 0; bệnh thì mọi bài thuốc trong `bai_thuoc_id` phải đã `verified`; bài thuốc thì phải có `chu_tri`, `cach_dung`, ít nhất một vị trong `thanh_phan`, `benh_id` trỏ tới bệnh có thật, và mọi mã trong `vi_thuoc_id` phải có trong `thao_duoc.json` (vị chưa duyệt vẫn được, vì đoạn văn bài thuốc không ghép nội dung vị). Chỉ tài khoản vai trò `bac_si` được duyệt / từ chối / sửa; `admin` chỉ xem. `bac_si` mở lại được cả bản đã duyệt hoặc đã từ chối để sửa; sửa nội dung thì bản ghi quay về `pending`.
 
 Thuốc đang `verified` bị sửa hoặc từ chối thì mọi bệnh đang `verified` có dùng thuốc đó (qua `bai_thuoc_id`) tự về `pending`, phiên bản bệnh tăng 1, bệnh có thêm `ly_do_ve_cho_duyet`. API trả danh sách `benh_bi_ha`, trang admin hiện rõ các bệnh này. Duyệt lại thuốc không tự duyệt lại bệnh: thầy thuốc phải duyệt bệnh riêng.
 

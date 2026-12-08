@@ -1,6 +1,6 @@
 """Kho dữ liệu đông y: file JSON trong data/ là NGUỒN GỐC (source of truth).
 
-- Đọc / ghi benh_ly.json, thao_duoc.json, thuc_an.json, giữ nguyên cấu trúc
+- Đọc / ghi benh_ly.json, thao_duoc.json, thuc_an.json, bai_thuoc.json, giữ nguyên cấu trúc
   bọc ngoài ({"disease_database": {"records": [...]}}...).
 - Ghi nguyên tử: ghi ra file tạm cùng thư mục rồi os.replace, không bao giờ để
   file JSON dở dang khi mất điện / lỗi giữa chừng.
@@ -28,7 +28,21 @@ LOAI = {
     "benh": ("benh_ly.json", "disease_database"),
     "thuoc": ("thao_duoc.json", "herb_database"),
     "mon_an": ("thuc_an.json", "food_database"),
+    "bai_thuoc": ("bai_thuoc.json", "prescription_database"),
 }
+
+# Bài thuốc (phương thuốc chép từ sách, ví dụ Nam dược thần hiệu Quyển I-X).
+# Mỗi bài thuốc là MỘT phương trong sách, đứng riêng:
+#   benh_id      mã bệnh trong benh_ly.json mà sách xếp phương này vào (bắt buộc khi duyệt)
+#   muc_benh     tên mục bệnh như sách in (ví dụ "Trúng phong")
+#   chu_tri      câu chủ trị của sách ("Kinh trị trúng phong, cấm khẩu...")
+#   thanh_phan   các vị kèm lượng, mỗi vị một chuỗi ("Trắc bá diệp (bỏ cành) 1 nắm")
+#   vi_thuoc_id  mã vị trong thao_duoc.json tra được (có thể thiếu vị không có trong sách)
+#   cach_dung    nguyên văn cách bào chế và cách dùng
+#   luu_y        cảnh báo (vị độc, động vật được bảo vệ...)
+# Đoạn văn nhúng vector chỉ lấy chữ của chính bài thuốc, không ghép nội dung vị thuốc,
+# nên sửa / từ chối một vị thuốc không làm bài thuốc về chờ duyệt. Ngược lại với
+# benh.bai_thuoc_id (tên cũ, thực chất là mã VỊ THUỐC): đoạn văn bệnh có ghép nội dung thuốc.
 
 TRANG_THAI_HOP_LE = ("pending", "verified", "rejected")
 LOC_TRANG_THAI = TRANG_THAI_HOP_LE + ("tat_ca",)
@@ -49,6 +63,11 @@ TRUONG_DUOC_SUA = {
     "mon_an": {
         "ten": str, "nen_an_cho_benh_id": list, "nen_kieng_cho_benh_id": list,
         "ghi_chu": str, "nguon_sach": str, "trang": int,
+    },
+    "bai_thuoc": {
+        "ten": str, "benh_id": str, "muc_benh": str, "chu_tri": str,
+        "thanh_phan": list, "vi_thuoc_id": list, "cach_dung": str, "luu_y": str,
+        "nguon_sach": str, "trang": int,
     },
 }
 
@@ -278,6 +297,39 @@ def loi_khi_duyet(loai: str, record: Dict[str, Any]) -> List[str]:
                 loi.append(f"Bài thuốc chưa có dữ liệu: {', '.join(thieu)}")
             if chua_duyet:
                 loi.append(f"Thuốc liên kết chưa được duyệt: {', '.join(chua_duyet)}")
+    if loai == "bai_thuoc":
+        loi += _loi_bai_thuoc(record)
+    return loi
+
+
+def _loi_bai_thuoc(record: Dict[str, Any]) -> List[str]:
+    """Điều kiện riêng để duyệt bài thuốc (ngoài tên, nguồn, trang).
+
+    Phải có chủ trị, cách dùng, ít nhất một vị trong thanh_phan; benh_id trỏ tới
+    bệnh có thật; mọi mã trong vi_thuoc_id phải có thật trong thao_duoc.json.
+    Vị thuốc liên kết KHÔNG cần đã duyệt: đoạn văn bài thuốc không ghép nội dung vị.
+    """
+    loi = []
+    if not _chuoi_co_noi_dung(record.get("chu_tri")):
+        loi.append("Thiếu chủ trị")
+    if not _chuoi_co_noi_dung(record.get("cach_dung")):
+        loi.append("Thiếu cách dùng")
+    tp = record.get("thanh_phan")
+    if not isinstance(tp, list) or not tp or not all(_chuoi_co_noi_dung(x) for x in tp):
+        loi.append("thanh_phan phải là danh sách vị thuốc, không rỗng")
+    benh_id = record.get("benh_id")
+    if not _chuoi_co_noi_dung(benh_id):
+        loi.append("Thiếu mã bệnh (benh_id)")
+    elif benh_id not in {b["id"] for b in _doc_tho("benh")[1]}:
+        loi.append(f"Bệnh chưa có dữ liệu: {benh_id}")
+    vi = record.get("vi_thuoc_id") or []
+    if not isinstance(vi, list) or not all(isinstance(m, str) for m in vi):
+        loi.append("vi_thuoc_id phải là danh sách mã thuốc")
+    else:
+        co = {t["id"] for t in _doc_tho("thuoc")[1]}
+        thieu = [m for m in vi if m not in co]
+        if thieu:
+            loi.append(f"Vị thuốc chưa có dữ liệu: {', '.join(thieu)}")
     return loi
 
 
@@ -435,8 +487,11 @@ def sua_noi_dung(loai: str, id_: str, thay_doi: Dict[str, Any], nguoi_sua_id: Op
 
 
 def benh_lien_quan(loai: str, id_: str) -> List[str]:
-    """Id các bệnh có đoạn văn chứa nội dung của thuốc / món ăn này."""
-    if loai == "benh":
+    """Id các bệnh có đoạn văn chứa nội dung của thuốc / món ăn này.
+
+    Bài thuốc không nằm trong đoạn văn bệnh nào (có đoạn văn riêng) nên trả [].
+    """
+    if loai in ("benh", "bai_thuoc"):
         return []
     with khoa_thao_tac():
         if loai == "thuoc":

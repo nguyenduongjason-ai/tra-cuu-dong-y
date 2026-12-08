@@ -5,7 +5,7 @@
 
 const API_BASE = "http://localhost:8000";
 
-const TEN_LOAI = { benh: "Bệnh", thuoc: "Thuốc", mon_an: "Món ăn" };
+const TEN_LOAI = { benh: "Bệnh", thuoc: "Thuốc", mon_an: "Món ăn", bai_thuoc: "Bài thuốc" };
 const TEN_TRANG_THAI = { pending: "Chờ duyệt", verified: "Đã duyệt", rejected: "Đã từ chối", tat_ca: "Tất cả trạng thái" };
 
 // Trường được sửa theo từng loại (khớp TRUONG_DUOC_SUA ở backend/du_lieu.py).
@@ -26,6 +26,13 @@ const TRUONG_SUA = {
     mon_an: [
         ["ten", "Tên món", "chuoi"], ["nen_an_cho_benh_id", "Nên ăn cho bệnh (mã BL...)", "ds"],
         ["nen_kieng_cho_benh_id", "Nên kiêng cho bệnh (mã BL...)", "ds"], ["ghi_chu", "Ghi chú", "doan"],
+        ["nguon_sach", "Nguồn sách", "chuoi"], ["trang", "Trang", "so"],
+    ],
+    bai_thuoc: [
+        ["ten", "Tên bài thuốc", "chuoi"], ["benh_id", "Mã bệnh (BL...)", "chuoi"],
+        ["muc_benh", "Mục bệnh trong sách", "chuoi"], ["chu_tri", "Chủ trị", "doan"],
+        ["thanh_phan", "Thành phần (mỗi vị một dòng)", "ds"], ["vi_thuoc_id", "Mã vị thuốc (TD...)", "ds"],
+        ["cach_dung", "Cách làm và cách dùng", "doan"], ["luu_y", "Lưu ý", "doan"],
         ["nguon_sach", "Nguồn sách", "chuoi"], ["trang", "Trang", "so"],
     ],
 };

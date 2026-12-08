@@ -63,15 +63,25 @@ def _chi_giu_thuoc_mau(p) -> None:
     _json.dump(goc, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 
+def _chi_giu_bai_thuoc_mau(p) -> None:
+    """Bài thuốc chép từ sách (id BTN...) cũng bỏ khỏi bản sao test, như vị thuốc."""
+    import json as _json
+    goc = _json.load(open(p, encoding="utf-8"))
+    ds = goc["prescription_database"]["records"]
+    goc["prescription_database"]["records"] = [b for b in ds if not str(b.get("id", "")).startswith("BTN")]
+    _json.dump(goc, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+
 @pytest.fixture
 def kho(tmp_path, monkeypatch):
-    """Chép 3 file JSON mẫu sang thư mục tạm, vector cũng ở thư mục tạm."""
+    """Chép 4 file JSON mẫu sang thư mục tạm, vector cũng ở thư mục tạm."""
     from backend import vector_store
     thu_muc = tmp_path / "data"
     thu_muc.mkdir()
-    for f in ("benh_ly.json", "thao_duoc.json", "thuc_an.json"):
+    for f in ("benh_ly.json", "thao_duoc.json", "thuc_an.json", "bai_thuoc.json"):
         shutil.copy(os.path.join(DATA_THAT, f), thu_muc / f)
     _chi_giu_thuoc_mau(thu_muc / "thao_duoc.json")
+    _chi_giu_bai_thuoc_mau(thu_muc / "bai_thuoc.json")
     monkeypatch.setenv("DONG_Y_DATA_DIR", str(thu_muc))
     monkeypatch.setenv("DONG_Y_VECTOR_DIR", str(tmp_path / "vec"))
     vector_store.dat_lai_ket_noi()

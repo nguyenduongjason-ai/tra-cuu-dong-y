@@ -107,7 +107,25 @@ def chunk_benh(b: Dict[str, Any], thuoc_theo_id: Dict[str, Dict[str, Any]] = Non
     return '. '.join(p for p in phan if p)
 
 
-TIEN_TO_VECTOR = {"benh": "disease", "thuoc": "herb", "mon_an": "food"}
+TIEN_TO_VECTOR = {"benh": "disease", "thuoc": "herb", "mon_an": "food", "bai_thuoc": "prescription"}
+
+
+def chunk_bai_thuoc(bt: Dict[str, Any]) -> str:
+    """Đoạn văn của một bài thuốc, CHỈ từ chữ của chính bài thuốc (không ghép nội
+    dung vị thuốc hay bệnh), nên chỉ cần dựng lại khi chính bài thuốc đổi.
+    Không đưa mã nội bộ (benh_id, vi_thuoc_id) vào đoạn văn."""
+    def noi(x):
+        return ', '.join(str(i) for i in x) if isinstance(x, list) else str(x or '')
+
+    phan = [
+        f"Bài thuốc: {bt.get('ten', '')}",
+        f"Chữa bệnh: {bt.get('muc_benh', '')}" if bt.get('muc_benh') else '',
+        f"Chủ trị: {bt.get('chu_tri', '')}" if bt.get('chu_tri') else '',
+        f"Vị thuốc: {noi(bt.get('thanh_phan', []))}" if bt.get('thanh_phan') else '',
+        f"Cách làm và cách dùng: {bt.get('cach_dung', '')}" if bt.get('cach_dung') else '',
+        f"Lưu ý: {bt.get('luu_y', '')}" if bt.get('luu_y') else '',
+    ]
+    return '. '.join(p for p in phan if p)
 
 
 def vector_id(loai: str, id_: str) -> str:
@@ -124,6 +142,8 @@ def tao_chunk(loai: str, record: Dict[str, Any], thuoc_theo_id=None, mon_an=None
     """Trả (vector id, đoạn văn, metadata) của một bản ghi."""
     if loai == 'benh':
         text = chunk_benh(record, thuoc_theo_id, mon_an)
+    elif loai == 'bai_thuoc':
+        text = chunk_bai_thuoc(record)
     elif loai == 'thuoc':
         text = ' '.join(str(record.get(k) or '') for k in
                         ('ten', 'ten_khoa_hoc', 'ten_han_viet', 'tac_dung', 'cach_dung', 'lieu_luong', 'luu_y'))
@@ -131,7 +151,7 @@ def tao_chunk(loai: str, record: Dict[str, Any], thuoc_theo_id=None, mon_an=None
         text = ' '.join(str(record.get(k) or '') for k in ('ten', 'ghi_chu'))
 
     metadata = {
-        'type': {'benh': 'disease', 'thuoc': 'herb', 'mon_an': 'food'}[loai],
+        'type': TIEN_TO_VECTOR[loai],
         'verification_status': du_lieu.trang_thai(record),
         'nguon_sach': record.get('nguon_sach') or '',
         'id': record.get('id') or '',
@@ -191,7 +211,7 @@ def ingest_all() -> int:
 def _ingest_all() -> int:
     thuoc_theo_id, mon_an = _ngu_canh()
     con_lai = set()
-    for loai in ('benh', 'thuoc', 'mon_an'):
+    for loai in ('benh', 'thuoc', 'mon_an', 'bai_thuoc'):
         ds = du_lieu.lay_danh_sach(loai)
         print(f"Đang xử lý {len(ds)} bản ghi loại {loai}")
         for record in ds:
