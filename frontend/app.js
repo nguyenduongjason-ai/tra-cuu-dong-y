@@ -10,6 +10,7 @@ const CAU_HOI_THEM = "Bạn có thể nói rõ hơn về triệu chứng / tên 
 const questionInput = document.getElementById('questionInput');
 const sendBtn = document.getElementById('sendBtn');
 const micBtn = document.getElementById('micBtn');
+const docBtn = document.getElementById('docBtn');
 const answerContainer = document.getElementById('answerContainer');
 const modeButtons = document.querySelectorAll('.mode-btn');
 
@@ -37,7 +38,7 @@ function toggleDocThanhTieng() {
     
     // Nếu tắt đọc thành tiếng, hủy tất cả phát âm hiện tại
     if (!docThanhTieng) {
-        speechSynthesis.cancel();
+        if ('speechSynthesis' in window) speechSynthesis.cancel();
     }
 }
 
@@ -191,18 +192,25 @@ async function toggleRecording() {
         return;
     }
 
+    // Đang gửi bản ghi trước lên máy chủ thì bỏ qua cú bấm (tránh bấm liên tục)
+    if (dangGuiGhiAm) return;
+
     // Kiểm tra trạng thái hiện tại của nút mic
     const isRecording = micBtn.classList.contains('recording');
-    
+
     if (isRecording) {
-        // Dừng ghi âm
+        dangGuiGhiAm = true;
+        // Dừng ghi âm. Dữ liệu cuối chỉ có SAU sự kiện "stop",
+        // nên phải chờ sự kiện này rồi mới gom chunk (nếu không file sẽ rỗng).
+        const daDung = new Promise(resolve => { recorder.onstop = resolve; });
         recorder.stop();
-        // Dừng tất cả các track audio
+        await daDung;
+        // Dừng tất cả các track audio (tắt đèn micro)
         audioTracks.forEach(track => track.stop());
-        
+
         // Gom chunk thành Blob
         const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
-        
+
         // Tạo FormData và gửi đến backend
         const formData = new FormData();
         formData.append('file', audioBlob, 'ghi-am.webm');
@@ -232,6 +240,7 @@ async function toggleRecording() {
         } finally {
             // Dù có lỗi hay không, cũng phải gỡ class recording và đặt lại trạng thái
             micBtn.classList.remove('recording');
+            dangGuiGhiAm = false;
         }
     } else {
         // Bắt đầu ghi âm
@@ -241,13 +250,9 @@ async function toggleRecording() {
             audioChunks = [];
             
             recorder.ondataavailable = event => {
-                audioChunks.push(event.data);
+                if (event.data && event.data.size > 0) audioChunks.push(event.data);
             };
-            
-            recorder.onstop = () => {
-                // Đã xử lý ở phần trên
-            };
-            
+
             recorder.start();
             micBtn.classList.add('recording');
             
@@ -264,5 +269,6 @@ async function toggleRecording() {
 let recorder;
 let audioChunks = [];
 let audioTracks = [];
+let dangGuiGhiAm = false;
 
 async function taiHoSo() {}
