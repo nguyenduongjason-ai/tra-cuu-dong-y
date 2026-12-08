@@ -27,16 +27,40 @@ function escapeHtml(s) {
     });
 }
 
+// Hàm toggle trạng thái đọc thành tiếng
+function toggleDocThanhTieng() {
+    docThanhTieng = !docThanhTieng;
+    localStorage.setItem('docThanhTieng', docThanhTieng ? '1' : '0');
+    
+    // Cập nhật text cho nút
+    docBtn.textContent = docThanhTieng ? '🔊 Đọc: Bật' : '🔇 Đọc: Tắt';
+    
+    // Nếu tắt đọc thành tiếng, hủy tất cả phát âm hiện tại
+    if (!docThanhTieng) {
+        speechSynthesis.cancel();
+    }
+}
+
 // Khởi tạo
 document.addEventListener('DOMContentLoaded', function() {
     // Thiết lập chế độ mặc định
     setupModeButtons();
+    
+    // Khôi phục cài đặt đọc thành tiếng từ localStorage
+    const savedDocThanhTieng = localStorage.getItem('docThanhTieng');
+    docThanhTieng = savedDocThanhTieng === '1';
+    
+    // Cập nhật text cho nút đọc thành tiếng
+    docBtn.textContent = docThanhTieng ? '🔊 Đọc: Bật' : '🔇 Đọc: Tắt';
     
     // Gán sự kiện cho nút gửi
     sendBtn.addEventListener('click', handleSendQuestion);
     
     // Gán sự kiện cho mic
     micBtn.addEventListener('click', toggleRecording);
+    
+    // Gán sự kiện cho nút đọc thành tiếng
+    docBtn.addEventListener('click', toggleDocThanhTieng);
     
     // Tải lại hồ sơ nếu đã đăng nhập
     if (localStorage.getItem('token')) {
@@ -139,7 +163,10 @@ function hienThiTraLoi(data) {
 
 // Đọc thành tiếng câu trả lời
 function docThanhTiengCauTraLoi(text) {
+    if (!docThanhTieng) return;
+    
     if ('speechSynthesis' in window) {
+        speechSynthesis.cancel(); // Hủy phát âm hiện tại
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = 'vi-VN';
         speechSynthesis.speak(utterance);
@@ -156,9 +183,86 @@ function handleSendQuestion() {
     }
 }
 
-// Các hàm tạm thời
-function toggleRecording() { 
-    alert("Chức năng nói bằng giọng sẽ có ở bản sau."); 
+// Hàm ghi âm và chuyển đổi thành văn bản
+async function toggleRecording() {
+    // Nếu trình duyệt không hỗ trợ ghi âm thì thông báo lỗi
+    if (!navigator.mediaDevices || !window.MediaRecorder) {
+        alert("Trình duyệt này không hỗ trợ ghi âm.");
+        return;
+    }
+
+    // Kiểm tra trạng thái hiện tại của nút mic
+    const isRecording = micBtn.classList.contains('recording');
+    
+    if (isRecording) {
+        // Dừng ghi âm
+        recorder.stop();
+        // Dừng tất cả các track audio
+        audioTracks.forEach(track => track.stop());
+        
+        // Gom chunk thành Blob
+        const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+        
+        // Tạo FormData và gửi đến backend
+        const formData = new FormData();
+        formData.append('file', audioBlob, 'ghi-am.webm');
+        
+        try {
+            const response = await fetch(`${API_BASE}/api/stt`, {
+                method: 'POST',
+                body: formData
+            });
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
+            const data = await response.json();
+            
+            // Kiểm tra nếu có text trả về
+            if (data.text && data.text.trim() !== '') {
+                questionInput.value = data.text;
+                guiCauHoi(data.text, currentMode);
+            } else {
+                alert("Không nhận được giọng nói, vui lòng thử lại.");
+            }
+        } catch (error) {
+            console.error('Lỗi khi gửi file ghi âm:', error);
+            alert("Không nhận được giọng nói, vui lòng thử lại.");
+        } finally {
+            // Dù có lỗi hay không, cũng phải gỡ class recording và đặt lại trạng thái
+            micBtn.classList.remove('recording');
+        }
+    } else {
+        // Bắt đầu ghi âm
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            recorder = new MediaRecorder(stream);
+            audioChunks = [];
+            
+            recorder.ondataavailable = event => {
+                audioChunks.push(event.data);
+            };
+            
+            recorder.onstop = () => {
+                // Đã xử lý ở phần trên
+            };
+            
+            recorder.start();
+            micBtn.classList.add('recording');
+            
+            // Lưu lại các track để có thể dừng khi cần
+            audioTracks = stream.getAudioTracks();
+        } catch (error) {
+            console.error('Lỗi khi truy cập microphone:', error);
+            alert("Bạn chưa cho phép dùng micro.");
+        }
+    }
 }
+
+// Biến toàn cục cho ghi âm
+let recorder;
+let audioChunks = [];
+let audioTracks = [];
 
 async function taiHoSo() {}
