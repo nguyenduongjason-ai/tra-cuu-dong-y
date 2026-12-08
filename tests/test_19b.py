@@ -6,7 +6,6 @@ import glob
 import hashlib
 import json
 import os
-import shutil
 import threading
 
 import pytest
@@ -24,19 +23,6 @@ def _bam_data_that():
 
 
 BAM_TRUOC = _bam_data_that()
-
-
-@pytest.fixture
-def kho(tmp_path, monkeypatch):
-    thu_muc = tmp_path / "data"
-    thu_muc.mkdir()
-    for f in ("benh_ly.json", "thao_duoc.json", "thuc_an.json"):
-        shutil.copy(os.path.join(DATA_THAT, f), thu_muc / f)
-    monkeypatch.setenv("DONG_Y_DATA_DIR", str(thu_muc))
-    monkeypatch.setenv("DONG_Y_VECTOR_DIR", str(tmp_path / "vec"))
-    vector_store.dat_lai_ket_noi()
-    yield thu_muc
-    vector_store.dat_lai_ket_noi()
 
 
 def doc(thu_muc, ten):

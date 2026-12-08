@@ -37,3 +37,26 @@ if "backend.embed" not in sys.modules:
     fake = types.ModuleType("backend.embed")
     fake.embed = _embed_gia
     sys.modules["backend.embed"] = fake
+
+
+# ---------- Dữ liệu đông y bản sao trong thư mục tạm (Task 19B/19C) ----------
+import shutil  # noqa: E402
+
+import pytest  # noqa: E402
+
+DATA_THAT = os.path.join(ROOT, "data")
+
+
+@pytest.fixture
+def kho(tmp_path, monkeypatch):
+    """Chép 3 file JSON mẫu sang thư mục tạm, vector cũng ở thư mục tạm."""
+    from backend import vector_store
+    thu_muc = tmp_path / "data"
+    thu_muc.mkdir()
+    for f in ("benh_ly.json", "thao_duoc.json", "thuc_an.json"):
+        shutil.copy(os.path.join(DATA_THAT, f), thu_muc / f)
+    monkeypatch.setenv("DONG_Y_DATA_DIR", str(thu_muc))
+    monkeypatch.setenv("DONG_Y_VECTOR_DIR", str(tmp_path / "vec"))
+    vector_store.dat_lai_ket_noi()
+    yield thu_muc
+    vector_store.dat_lai_ket_noi()

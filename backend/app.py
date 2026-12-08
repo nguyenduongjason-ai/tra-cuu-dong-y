@@ -17,6 +17,7 @@ from backend.auth import (
     kiem_tra_dia_chi,
 )
 from backend.database import ma_hoa_dia_chi
+from backend.admin import router as admin_router
 import os
 import uuid
 from starlette.concurrency import run_in_threadpool
@@ -26,6 +27,7 @@ DUOI_AM_THANH = {".webm", ".wav", ".mp3", ".ogg", ".m4a"}
 STT_MAX_BYTES = 10 * 1024 * 1024  # 10MB
 
 app = FastAPI(title="tra-cuu-dong-y")
+app.include_router(admin_router)  # Task 19C: /api/admin/...
 
 # CORS middleware
 app.add_middleware(
