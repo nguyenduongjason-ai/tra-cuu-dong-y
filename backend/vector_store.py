@@ -33,36 +33,38 @@ def add_chunk(id: str, text: str, metadata: Dict[str, Any], embeddings: List[flo
         embeddings=[embeddings] if embeddings else None
     )
 
-def search(query: str, k: int = 5) -> List[Dict[str, Any]]:
+def search(query: str, k: int = 5, chi_verified: bool = True) -> List[Dict[str, Any]]:
     """
-    Tìm kiếm trong vector store
-    
-    Args:
-        query (str): Câu hỏi tìm kiếm
-        k (int): Số kết quả trả về, mặc định 5
-        
-    Returns:
-        list[dict]: Danh sách kết quả tìm kiếm
+    Tìm kiếm trong vector store.
+
+    Khi chi_verified=True, lọc verification_status = "verified" NGAY lúc tìm,
+    để các đoạn chưa duyệt không chiếm chỗ trong top-k.
+    Mỗi kết quả có thêm 'distance' (càng nhỏ càng giống câu hỏi).
     """
-    # Tìm kiếm sử dụng embedding thay vì text
-    results = collection.query(
-        query_embeddings=[embed(query)],
-        n_results=k,
-        include=['metadatas', 'documents']
-    )
-    
-    # Xử lý kết quả
+    if collection.count() == 0:
+        return []
+
+    query_args = {
+        "query_embeddings": [embed(query)],
+        "n_results": k,
+        "include": ['metadatas', 'documents', 'distances'],
+    }
+    if chi_verified:
+        query_args["where"] = {"verification_status": "verified"}
+
+    results = collection.query(**query_args)
+
     if results['ids'] and len(results['ids'][0]) > 0:
         return [
             {
                 'id': results['ids'][0][i],
                 'text': results['documents'][0][i],
-                'metadata': results['metadatas'][0][i]
+                'metadata': results['metadatas'][0][i],
+                'distance': results['distances'][0][i],
             }
             for i in range(len(results['ids'][0]))
         ]
-    else:
-        return []
+    return []
 
 # Import embed function
 from backend.embed import embed

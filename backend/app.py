@@ -18,6 +18,12 @@ from backend.auth import (
 )
 from backend.database import ma_hoa_dia_chi
 import os
+import uuid
+from starlette.concurrency import run_in_threadpool
+
+# Giới hạn file ghi âm
+DUOI_AM_THANH = {".webm", ".wav", ".mp3", ".ogg", ".m4a"}
+STT_MAX_BYTES = 10 * 1024 * 1024  # 10MB
 
 app = FastAPI(title="tra-cuu-dong-y")
 
@@ -40,9 +46,12 @@ async def health_check():
     return {"status": "ok"}
 
 @app.post("/api/ask", response_model=AskResponse)
-async def ask_endpoint(request: AskRequest):
+def ask_endpoint(request: AskRequest):
     """
-    Endpoint để hỏi câu hỏi
+    Endpoint để hỏi câu hỏi.
+
+    Khai báo "def" (không async) để FastAPI chạy trong threadpool:
+    trong lúc Ollama đang trả lời, người khác vẫn dùng được server.
     """
     return ask_rag(request.cau_hoi, request.che_do)
 
@@ -57,28 +66,34 @@ async def speech_to_text_endpoint(file: UploadFile):
     Returns:
         dict: Văn bản đã chuyển đổi
     """
-    # Tạo đường dẫn tạm thời
-    upload_path = os.path.join("uploads", file.filename)
+    # Không dùng tên file người dùng gửi (tránh ghi đè file khác bằng "../")
+    duoi = os.path.splitext(file.filename or "")[1].lower() or ".webm"
+    if duoi not in DUOI_AM_THANH:
+        raise HTTPException(status_code=400, detail="Định dạng âm thanh không hỗ trợ")
 
-    # Lưu file tạm
+    content = await file.read()
+    if not content:
+        raise HTTPException(status_code=400, detail="File âm thanh rỗng")
+    if len(content) > STT_MAX_BYTES:
+        raise HTTPException(status_code=413, detail="File âm thanh quá lớn (tối đa 10MB)")
+
+    os.makedirs("uploads", exist_ok=True)
+    upload_path = os.path.join("uploads", f"{uuid.uuid4().hex}{duoi}")
     with open(upload_path, "wb") as buffer:
-        content = await file.read()
         buffer.write(content)
 
     try:
-        # Chuyển đổi thành văn bản
-        text = speech_to_text(upload_path)
-
+        # Whisper chạy lâu: đưa sang threadpool để không chặn người khác
+        text = await run_in_threadpool(speech_to_text, upload_path)
         return {"text": text}
     finally:
-        # Xóa file tạm
         if os.path.exists(upload_path):
             os.remove(upload_path)
 
 # --- Task 13: đăng nhập tùy chọn bằng số điện thoại + PIN ---
 
 @app.post("/api/auth/register")
-async def register_endpoint(request: RegisterRequest, db: Session = Depends(get_db)):
+def register_endpoint(request: RegisterRequest, db: Session = Depends(get_db)):
     """Đăng ký bằng số điện thoại + PIN 6 số. Trả token + user_id."""
     if not request.phone or not request.phone.strip():
         raise HTTPException(status_code=400, detail="Số điện thoại không được để trống")
@@ -102,7 +117,7 @@ async def register_endpoint(request: RegisterRequest, db: Session = Depends(get_
     return {"token": tao_token(user.id), "user_id": user.id}
 
 @app.post("/api/auth/login")
-async def login_endpoint(request: LoginRequest, db: Session = Depends(get_db)):
+def login_endpoint(request: LoginRequest, db: Session = Depends(get_db)):
     """Đăng nhập bằng số điện thoại + PIN. Sai PIN trả 401."""
     kiem_tra_pin(request.pin)
     user = db.query(User).filter(User.phone == request.phone.strip()).first()
@@ -113,12 +128,12 @@ async def login_endpoint(request: LoginRequest, db: Session = Depends(get_db)):
 # --- Task 14: hồ sơ người dùng ---
 
 @app.get("/api/me")
-async def get_me_endpoint(user: User = Depends(get_current_user)):
+def get_me_endpoint(user: User = Depends(get_current_user)):
     """Trả hồ sơ của chính chủ (địa chỉ đã giải mã)."""
     return ho_so_dict(user)
 
 @app.put("/api/me")
-async def update_me_endpoint(
+def update_me_endpoint(
     request: ProfileUpdate,
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),

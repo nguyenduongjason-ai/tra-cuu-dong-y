@@ -42,35 +42,55 @@ def load_json(path: str) -> List[Dict[str, Any]]:
     return []
 
 
-def chunk_benh(b: Dict[str, Any]) -> str:
+def chunk_benh(b: Dict[str, Any], thuoc_theo_id: Dict[str, Dict[str, Any]] = None,
+               mon_an: List[Dict[str, Any]] = None) -> str:
     """
-    Ghép các trường thông tin bệnh thành một chuỗi văn bản
+    Ghép thông tin một bệnh thành đoạn văn để nhúng vector.
 
-    Args:
-        b (dict): Bản ghi bệnh
-
-    Returns:
-        str: Văn bản đã ghép
+    - bai_thuoc_id: nếu id có trong thao_duoc.json thì thay bằng nội dung thuốc
+      (tên, tác dụng, cách dùng, liều lượng); không có thì BỎ QUA (không đưa mã
+      nội bộ như BT001 cho model, tránh model đọc mã ra cho người dùng).
+    - Món ăn: lấy từ thuc_an.json các món nên ăn / nên kiêng cho bệnh này.
     """
-    # Ghép các trường thông tin bệnh
-    chunks = [
-        b.get('ten', ''),
-        b.get('trieu_chung', []),
-        b.get('mo_ta', ''),
-        b.get('bai_thuoc_id', []),
-        b.get('nen_an', []),
-        b.get('nen_kieng', [])
+    thuoc_theo_id = thuoc_theo_id or {}
+    mon_an = mon_an or []
+
+    def noi(x):
+        return ', '.join(str(i) for i in x) if isinstance(x, list) else str(x or '')
+
+    phan = [
+        f"Bệnh: {b.get('ten', '')}",
+        f"Triệu chứng: {noi(b.get('trieu_chung', []))}",
+        f"Mô tả: {b.get('mo_ta', '')}",
     ]
 
-    # Chuyển các phần tử list thành chuỗi
-    text_parts = []
-    for part in chunks:
-        if isinstance(part, list):
-            text_parts.append(', '.join(part))
+    bai_thuoc = []
+    for ma in b.get('bai_thuoc_id', []) or []:
+        t = thuoc_theo_id.get(ma)
+        if t:
+            bai_thuoc.append(
+                f"{t.get('ten', ma)}: {t.get('tac_dung', '')}; cách dùng {t.get('cach_dung', '')}; "
+                f"liều lượng {t.get('lieu_luong', '')}; lưu ý {t.get('luu_y', '')}"
+            )
         else:
-            text_parts.append(str(part))
+            print(f"  Cảnh báo: bệnh {b.get('id')} trỏ tới bài thuốc {ma} chưa có dữ liệu")
+    if bai_thuoc:
+        phan.append(f"Bài thuốc: {' | '.join(bai_thuoc)}")
 
-    return ' '.join(text_parts)
+    benh_id = b.get('id')
+    nen_an = list(b.get('nen_an', []) or [])
+    nen_kieng = list(b.get('nen_kieng', []) or [])
+    for m in mon_an:
+        if benh_id and benh_id in (m.get('nen_an_cho_benh_id') or []):
+            nen_an.append(m.get('ten', ''))
+        if benh_id and benh_id in (m.get('nen_kieng_cho_benh_id') or []):
+            nen_kieng.append(m.get('ten', ''))
+    if nen_an:
+        phan.append(f"Nên ăn: {noi(nen_an)}")
+    if nen_kieng:
+        phan.append(f"Nên kiêng: {noi(nen_kieng)}")
+
+    return '. '.join(p for p in phan if p)
 
 
 def ingest_all() -> int:
@@ -88,6 +108,12 @@ def ingest_all() -> int:
     ]
 
     total_chunks = 0
+
+    # Tra cứu thuốc theo id và danh sách món ăn, để ghép vào đoạn văn của bệnh
+    thuoc_theo_id = {}
+    if os.path.exists('data/thao_duoc.json'):
+        thuoc_theo_id = {t.get('id'): t for t in load_json('data/thao_duoc.json') if t.get('id')}
+    mon_an = load_json('data/thuc_an.json') if os.path.exists('data/thuc_an.json') else []
 
     for file_path, type_name in files:
         if not os.path.exists(file_path):
@@ -108,7 +134,7 @@ def ingest_all() -> int:
 
             # Tạo văn bản chunk
             if type_name == 'disease':
-                text = chunk_benh(record)
+                text = chunk_benh(record, thuoc_theo_id, mon_an)
             elif type_name == 'herb':
                 # Ghép các trường thông tin thảo dược
                 chunks = [
@@ -133,8 +159,11 @@ def ingest_all() -> int:
             metadata = {
                 'type': type_name,
                 'verification_status': record.get('verification_status', 'unknown'),
-                'nguon_sach': record.get('nguon_sach', ''),
-                'id': record.get('id', '')
+                'nguon_sach': record.get('nguon_sach') or '',
+                'id': record.get('id') or '',
+                'ten': record.get('ten') or '',
+                # ChromaDB chỉ nhận str/int/float/bool, không nhận None
+                'trang': int(record.get('trang') or 0),
             }
 
             # Thêm vào vector store

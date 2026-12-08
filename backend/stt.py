@@ -2,6 +2,17 @@ import os
 from faster_whisper import WhisperModel
 from fastapi import UploadFile
 
+_model = None
+
+
+def _lay_model() -> WhisperModel:
+    """Nạp Whisper một lần (lần gọi đầu), các lần sau dùng lại."""
+    global _model
+    if _model is None:
+        _model = WhisperModel("small", device="cpu", compute_type="int8")
+    return _model
+
+
 def speech_to_text(file_path: str, language="vi") -> str:
     """
     Chuyển đổi file âm thanh thành văn bản sử dụng Whisper
@@ -13,8 +24,7 @@ def speech_to_text(file_path: str, language="vi") -> str:
     Returns:
         str: Văn bản đã chuyển đổi
     """
-    # Tải model Whisper (sử dụng model small mặc định)
-    model = WhisperModel("small", device="cpu", compute_type="int8")
+    model = _lay_model()
     
     # Chuyển đổi
     segments, info = model.transcribe(file_path, language=language)

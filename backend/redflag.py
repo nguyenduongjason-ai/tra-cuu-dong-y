@@ -1,6 +1,12 @@
 import unicodedata
 
-RED_FLAGS = ["đau ngực", "khó thở", "chảy máu nhiều", "ngất", "liệt", "đau bụng dữ dội"]
+# Danh sách tạm, CHỜ THẦY THUỐC DUYỆT và bổ sung.
+RED_FLAGS = [
+    "đau ngực", "khó thở", "chảy máu nhiều", "ngất", "liệt", "đau bụng dữ dội",
+    "co giật", "nôn ra máu", "ho ra máu", "đi ngoài ra máu", "méo miệng",
+    "yếu nửa người", "nói khó", "lơ mơ", "bất tỉnh", "đau đầu dữ dội",
+    "ngộ độc", "uống nhầm thuốc",
+]
 
 def bo_dau(s: str) -> str:
     """

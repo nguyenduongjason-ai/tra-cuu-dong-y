@@ -9,3 +9,4 @@ faster-whisper
 chromadb
 sentence-transformers
 PyJWT
+requests

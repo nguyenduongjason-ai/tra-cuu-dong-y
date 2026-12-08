@@ -24,3 +24,6 @@ uploads/
 # Python
 *.pyc
 __pycache__/
+
+# Python virtualenv
+.venv/

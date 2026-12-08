@@ -4,88 +4,89 @@ from backend.ollama_client import chat_ollama
 from backend.prompts import PROMPT_THEO_CHE_DO
 from backend.redflag import kiem_tra_cap_cuu
 
+CAU_CAP_CUU = "Đây có thể là dấu hiệu nguy hiểm. Hãy đi bệnh viện ngay hoặc gọi 115."
+CAU_CHUA_TIM_THAY = (
+    "Tôi chưa tìm thấy trong sách. "
+    "Bạn có thể nói rõ hơn về triệu chứng / tên bệnh / tên thuốc không?"
+)
+
+# Khoảng cách tối đa (L2 bình phương của BGE-M3, đã chuẩn hoá: 0 = giống hệt, 2 = không liên quan).
+# Đoạn sách xa hơn ngưỡng này coi như KHÔNG liên quan -> hỏi lại, không trả lời.
+# Đo 08/12/2026 với 9 chunk: câu liên quan 0.64-0.78 (mất ngủ, ho nghẹt mũi, bạc hà);
+# câu không liên quan 1.21-1.29 (bệnh xyz, sửa xe máy, giá vàng); đoạn "hơi dính" 1.03-1.12.
+# Chỉnh lại khi dữ liệu lớn lên.
+NGUONG_KHOANG_CACH = 0.9
+
+
+def chuoi_nguon(metadata: dict) -> str:
+    """Tạo chuỗi nguồn dạng "Tên sách: X, trang Y" (bỏ trang nếu không có)."""
+    nguon = f"Tên sách: {metadata.get('nguon_sach') or 'Không rõ'}"
+    trang = metadata.get('trang') or 0
+    if trang:
+        nguon += f", trang {trang}"
+    return nguon
+
+
 def ask_rag(cau_hoi: str, che_do: str) -> AskResponse:
-    """
-    Hàm trả lời câu hỏi sử dụng RAG
-    
-    Args:
-        cau_hoi (str): Câu hỏi
-        che_do (str): Chế độ
-        
-    Returns:
-        AskResponse: Kết quả trả lời
-    """
-    # Kiểm tra cảnh báo cấp cứu trước
+    """Trả lời câu hỏi bằng RAG: chỉ dùng đoạn sách đã duyệt và đủ liên quan."""
+    # Kiểm tra cảnh báo cấp cứu trước, không trả lời bài thuốc
     if kiem_tra_cap_cuu(cau_hoi):
         return AskResponse(
-            cau_tra_loi="Đây có thể là dấu hiệu nguy hiểm. Hãy đi bệnh viện ngay hoặc gọi 115. Bạn có thêm triệu chứng nào kèm theo không, và bắt đầu từ bao lâu rồi?",
+            cau_tra_loi=f"{CAU_CAP_CUU} Bạn có thêm triệu chứng nào kèm theo không, và bắt đầu từ bao lâu rồi?",
             nguon=[],
             can_hoi_them=True,
-            canh_bao_cap_cuu=True
+            canh_bao_cap_cuu=True,
         )
-    
-    # Xác định prompt theo chế độ
+
     prompt_template = PROMPT_THEO_CHE_DO.get(che_do, PROMPT_THEO_CHE_DO["nguoi_dan"])
-    
-    # Bước 1: Tìm kiếm trong vector store
-    results = search(cau_hoi, k=5)
-    
-    # Lọc các kết quả có verification_status == "verified"
-    verified_results = [r for r in results if r['metadata'].get('verification_status') == 'verified']
-    
-    if not verified_results:
-        # Nếu không có đoạn nào verified
+
+    # Tìm đoạn sách đã duyệt (lọc verified ngay trong search), rồi bỏ đoạn quá xa
+    results = search(cau_hoi, k=5, chi_verified=True)
+    lien_quan = [r for r in results if r.get('distance', 99) <= NGUONG_KHOANG_CACH]
+
+    if not lien_quan:
         return AskResponse(
-            cau_tra_loi="Tôi chưa tìm thấy trong sách. Bạn có thể nói rõ hơn về triệu chứng / tên bệnh / tên thuốc không?",
+            cau_tra_loi=CAU_CHUA_TIM_THAY,
             nguon=[],
             can_hoi_them=True,
-            canh_bao_cap_cuu=False
+            canh_bao_cap_cuu=False,
         )
-    
-    # Tạo prompt RAG từ các đoạn sách tìm được
+
     context_parts = []
     sources = []
-    
-    for result in verified_results:
-        text = result['text']
-        metadata = result['metadata']
-        
-        # Thêm thông tin nguồn
-        source_info = f"Tên sách: {metadata.get('nguon_sach', 'Không rõ')}"
-        if metadata.get('id'):
-            source_info += f", ID: {metadata.get('id')}"
-        sources.append(source_info)
-        
-        context_parts.append(text)
-    
-    # Tạo prompt
+    for r in lien_quan:
+        nguon = chuoi_nguon(r['metadata'])
+        if nguon not in sources:
+            sources.append(nguon)
+        # Đặt nguồn ngay trên đoạn sách để model chép đúng, không tự bịa trang
+        context_parts.append(f"Nguồn: {nguon}\n{r['text']}")
+
     context = "\n\n".join(context_parts)
-    prompt = f"""
-Câu hỏi: {cau_hoi}
+    prompt = f"""Câu hỏi: {cau_hoi}
 
 Đoạn sách liên quan:
 {context}
 
-Chỉ trả lời từ đoạn sách dưới đây, kèm tên sách và trang, không thêm kiến thức ngoài sách
+Chỉ trả lời từ đoạn sách ở trên, kèm tên sách và trang đúng như dòng "Nguồn", không thêm kiến thức ngoài sách. Nếu đoạn sách không trả lời được câu hỏi thì nói rõ là chưa tìm thấy trong sách.
+TUYỆT ĐỐI không tự thêm tên khoa học, liều lượng, bài thuốc hay bất kỳ chi tiết nào không có nguyên văn trong đoạn sách. Mã như BT001 là mã nội bộ, không đưa cho người đọc.
 
 {prompt_template}
 """
-    
-    # Gọi Ollama để trả lời
+
     try:
         response_text = chat_ollama(prompt)
-        
-        return AskResponse(
-            cau_tra_loi=response_text,
-            nguon=sources,
-            can_hoi_them=False,
-            canh_bao_cap_cuu=False
-        )
     except Exception as e:
-        # Nếu có lỗi khi gọi Ollama, trả về thông báo lỗi
+        print(f"[ask_rag] Lỗi gọi Ollama: {e}")
         return AskResponse(
-            cau_tra_loi=f"Lỗi xử lý câu hỏi: {str(e)}",
+            cau_tra_loi="Máy chủ đang bận, vui lòng thử lại sau.",
             nguon=[],
-            can_hoi_them=True,
-            canh_bao_cap_cuu=False
+            can_hoi_them=False,
+            canh_bao_cap_cuu=False,
         )
+
+    return AskResponse(
+        cau_tra_loi=response_text,
+        nguon=sources,
+        can_hoi_them=False,
+        canh_bao_cap_cuu=False,
+    )

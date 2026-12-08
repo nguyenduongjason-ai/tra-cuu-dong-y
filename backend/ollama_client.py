@@ -1,5 +1,9 @@
+import re
 import requests
 import json
+
+# Thời gian chờ tối đa một câu trả lời (giây), tránh treo vô hạn
+OLLAMA_TIMEOUT = 120
 
 def chat_ollama(prompt: str, model: str = "qwen3:8b") -> str:
     """
@@ -28,6 +32,8 @@ def chat_ollama(prompt: str, model: str = "qwen3:8b") -> str:
             }
         ],
         "stream": False,
+        # Tắt chế độ "suy nghĩ" của qwen3 để trả lời nhanh hơn nhiều
+        "think": False,
         "options": {
             "temperature": 0.2,
             "num_ctx": 8192
@@ -35,12 +41,15 @@ def chat_ollama(prompt: str, model: str = "qwen3:8b") -> str:
     }
     
     try:
-        response = requests.post(url, json=payload)
+        response = requests.post(url, json=payload, timeout=OLLAMA_TIMEOUT)
         response.raise_for_status()
         
         # Parse response JSON
         result = response.json()
-        return result.get("message", {}).get("content", "")
+        content = result.get("message", {}).get("content", "")
+        # Phòng khi bản Ollama cũ vẫn trả kèm đoạn suy nghĩ
+        content = re.sub(r"<think>.*?</think>", "", content, flags=re.DOTALL)
+        return content.strip()
         
     except requests.exceptions.RequestException as e:
         raise Exception(f"Lỗi khi gọi Ollama API: {str(e)}")
