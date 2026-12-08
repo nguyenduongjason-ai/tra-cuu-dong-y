@@ -31,6 +31,12 @@ __all__ = [
     "ProfileUpdate",
 ]
 
+# Vai trò hợp lệ. Thứ tự không mang nghĩa cấp bậc: quyền cụ thể do từng API quy định.
+VAI_TRO_NGUOI_DAN = "nguoi_dan"
+VAI_TRO_BAC_SI = "bac_si"
+VAI_TRO_ADMIN = "admin"
+VAI_TRO_HOP_LE = (VAI_TRO_NGUOI_DAN, VAI_TRO_ADMIN, VAI_TRO_BAC_SI)
+
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRE_DAYS = 7
 
@@ -81,6 +87,25 @@ def get_current_user(
     return user
 
 
+def yeu_cau_vai_tro(*vai_tro: str):
+    """Tạo dependency chỉ cho các vai trò nêu tên.
+
+    Chưa đăng nhập -> 401 (từ get_current_user); sai vai trò -> 403.
+    Vai trò đọc lại từ DB mỗi request (không tin vai trò trong token),
+    nên hạ quyền có hiệu lực ngay.
+    """
+    for v in vai_tro:
+        if v not in VAI_TRO_HOP_LE:
+            raise ValueError(f"Vai trò không hợp lệ: {v}")
+
+    def kiem_tra(user: User = Depends(get_current_user)) -> User:
+        if (user.role or VAI_TRO_NGUOI_DAN) not in vai_tro:
+            raise HTTPException(status_code=403, detail="Bạn không có quyền thực hiện thao tác này")
+        return user
+
+    return kiem_tra
+
+
 def lay_dia_chi(user: User) -> str:
     """Giải mã địa chỉ của user, chưa có thì trả chuỗi rỗng."""
     if not user.dia_chi_ma_hoa:
@@ -95,6 +120,7 @@ def ho_so_dict(user: User) -> dict:
         "gioi_tinh": user.gioi_tinh,
         "phone": user.phone,
         "dia_chi": lay_dia_chi(user),
+        "role": user.role or VAI_TRO_NGUOI_DAN,
     }
 
 

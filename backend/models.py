@@ -13,7 +13,23 @@ class User(Base):
     gioi_tinh = Column(String)
     dia_chi_ma_hoa = Column(Text)
     che_do = Column(String)
+    # Vai trò: nguoi_dan (mặc định) | bac_si | admin. Chỉ nâng quyền bằng
+    # lệnh local backend.cap_quyen trên máy chủ, không có API tự nâng quyền.
+    role = Column(String, nullable=False, default="nguoi_dan", server_default="nguoi_dan")
     created_at = Column(DateTime, default=datetime.utcnow)
+
+
+class AuditLog(Base):
+    """Nhật ký thao tác nhạy cảm: cấp quyền, duyệt, từ chối, sửa dữ liệu."""
+    __tablename__ = "audit_log"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=True)  # None = lệnh local
+    hanh_dong = Column(String, nullable=False)       # cap_quyen | duyet | tu_choi | sua
+    doi_tuong_loai = Column(String, nullable=False)  # user | benh | thuoc | mon_an
+    doi_tuong_id = Column(String, nullable=False)
+    chi_tiet = Column(Text)                          # JSON string
+    created_at = Column(DateTime, default=datetime.utcnow, index=True)
 
 class Disease(Base):
     __tablename__ = "diseases"

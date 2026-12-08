@@ -1,21 +1,52 @@
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 import os
 from cryptography.fernet import Fernet
 from passlib.context import CryptContext
 
-# Tạo engine và session
-DATABASE_URL = "sqlite:///./data/app.db"
+# Tạo engine và session.
+# Đường dẫn cấu hình được bằng biến môi trường (test dùng file tạm, không chạm data/ thật).
+DATABASE_URL = os.environ.get("DONG_Y_DATABASE_URL", "sqlite:///./data/app.db")
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 # Base class cho các model
 Base = declarative_base()
 
+# Cột thêm sau khi bảng đã có dữ liệu thật: (bảng, cột, kiểu SQL kèm mặc định).
+# create_all() không sửa bảng cũ nên phải ALTER TABLE.
+COT_BO_SUNG = [
+    ("users", "role", "VARCHAR NOT NULL DEFAULT 'nguoi_dan'"),
+]
+
+
+def nang_cap_schema(bind=None) -> list:
+    """Thêm cột còn thiếu vào bảng cũ. Chạy nhiều lần vẫn an toàn (idempotent).
+
+    Trả danh sách "bảng.cột" vừa thêm.
+    """
+    bind = bind or engine
+    da_them = []
+    with bind.begin() as conn:
+        for bang, cot, kieu in COT_BO_SUNG:
+            cot_hien_co = {r[1] for r in conn.execute(text(f"PRAGMA table_info({bang})"))}
+            if not cot_hien_co:
+                continue  # bảng chưa có, create_all sẽ tạo đủ cột
+            if cot not in cot_hien_co:
+                conn.execute(text(f"ALTER TABLE {bang} ADD COLUMN {cot} {kieu}"))
+                da_them.append(f"{bang}.{cot}")
+    return da_them
+
+
 # Hàm khởi tạo database
-def init_db():
-    Base.metadata.create_all(bind=engine)
+def init_db(bind=None):
+    import backend.models  # noqa: F401  (đăng ký bảng vào Base trước create_all)
+    bind = bind or engine
+    Base.metadata.create_all(bind=bind)
+    da_them = nang_cap_schema(bind)
+    if da_them:
+        print(f"[init_db] Đã thêm cột: {', '.join(da_them)}")
 
 # Dependency
 def get_db():
