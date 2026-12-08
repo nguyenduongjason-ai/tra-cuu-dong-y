@@ -107,6 +107,17 @@ Lưu ý:
 - Embedding **BGE-M3** (`BAAI/bge-m3`) chạy bằng sentence-transformers, tự tải lần đầu khi ingest, không tải qua Ollama.
 - Chạy lại ingest không nhân đôi chunk: chunk được ghi đè theo id, chunk không còn trong JSON thì bị gỡ.
 
+#### Log tiếng Việt trên Windows
+
+Khi đầu ra bị chuyển sang file (ghi log, chạy như dịch vụ), Windows mặc định dùng bảng mã cp1252 và lệnh `print` tiếng Việt có thể làm sập chương trình (`UnicodeEncodeError`). `backend.app`, `backend.ingest` và `backend.cap_quyen` đã tự đặt đầu ra sang UTF-8 (`backend/ma_hoa_dau_ra.py`), nhưng khi chạy dịch vụ / ghi log vẫn nên đặt thêm biến môi trường cho chắc:
+
+```powershell
+$env:PYTHONIOENCODING = "utf-8"
+uvicorn backend.app:app --port 8000 *> log-may-chu.txt
+```
+
+Mở file log bằng trình soạn thảo đọc được UTF-8.
+
 ### 2. Frontend
 
 Mở bằng HTTP server (không mở file trực tiếp bằng `file://`):

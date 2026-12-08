@@ -91,4 +91,6 @@ def main(argv=None, nhap=input) -> int:
 
 
 if __name__ == "__main__":
+    from backend.ma_hoa_dau_ra import cau_hinh_utf8
+    cau_hinh_utf8()
     sys.exit(main())

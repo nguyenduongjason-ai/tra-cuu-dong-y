@@ -1,4 +1,9 @@
-from fastapi import FastAPI, Depends, UploadFile, HTTPException, Request
+# Task 20D: đặt đầu ra sang UTF-8 TRƯỚC mọi thứ khác, để log tiếng Việt (vd. lúc
+# duyệt / sửa dựng lại vector) không làm sập máy chủ khi log được ghi ra file trên Windows.
+from backend.ma_hoa_dau_ra import cau_hinh_utf8
+cau_hinh_utf8()
+
+from fastapi import FastAPI, Depends, UploadFile, HTTPException, Request  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from backend.database import init_db, engine, get_db, hash_pin, verify_pin

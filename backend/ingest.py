@@ -205,6 +205,8 @@ def _ingest_all() -> int:
 
 
 if __name__ == "__main__":
+    from backend.ma_hoa_dau_ra import cau_hinh_utf8
+    cau_hinh_utf8()
     print("Bắt đầu ingest dữ liệu...")
     count = ingest_all()
     print(f"Đã hoàn thành, ghi {count} chunk vào vector store")
