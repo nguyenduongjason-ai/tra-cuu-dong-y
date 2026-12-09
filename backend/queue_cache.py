@@ -1,4 +1,4 @@
-"""Task 22A: cache câu trả lời (bảng answer_cache trong SQLite).
+"""Task 22A: cache câu trả lời (bảng answer_cache trong SQLite). Task 22B: hàng đợi (cuối file).
 
 Quy tắc:
 - Khoá cache = câu hỏi đã chuẩn hoá + chế độ (cùng câu, chế độ khác -> khoá khác).
@@ -132,3 +132,149 @@ def xoa_cache() -> None:
             print(f"[cache] Không xoá được cache, tạm tắt cache: {e}")
         finally:
             db.close()
+
+
+# ======================= Task 22B: hàng đợi gọi model =======================
+#
+# Model chạy trên 1 GPU, mỗi lúc chỉ trả lời được 1–2 câu. Câu chưa có trong cache
+# được xếp hàng; người hỏi nhận mã yêu cầu + vị trí chờ, rồi hỏi lại kết quả bằng
+# GET /api/ask/{ma}. Luồng xử lý là thread (không phụ thuộc vòng lặp asyncio).
+# - Tối đa SUC_CHUA câu ĐANG CHỜ; đầy thì báo bận (503), không nhận thêm.
+# - Cùng câu + cùng chế độ đang chờ / đang xử lý thì dùng chung một yêu cầu.
+# - Trước khi gọi model, xem lại cache (yêu cầu khác có thể vừa trả lời xong).
+# - Kết quả giữ GIU_KET_QUA rồi bỏ. Chỉ chạy 1 tiến trình máy chủ (uvicorn 1 worker).
+
+import math  # noqa: E402
+import os  # noqa: E402
+import secrets  # noqa: E402
+import time  # noqa: E402
+from collections import deque  # noqa: E402
+from typing import Any, Dict  # noqa: E402
+
+SUC_CHUA = 50
+GIU_KET_QUA = 600  # giây
+THOI_GIAN_TB_MAC_DINH = 20.0  # giây / câu, trước khi đo được thật
+CAU_LOI = "Có lỗi khi trả lời câu này, vui lòng hỏi lại sau ít phút."
+
+
+class HangDoiDay(Exception):
+    """Đang có quá nhiều câu chờ."""
+
+
+def so_luong_xu_ly_tu_env() -> int:
+    try:
+        n = int(os.environ.get("DONG_Y_SO_LUONG_XU_LY", "1"))
+    except ValueError:
+        n = 1
+    return min(max(n, 1), 2)
+
+
+class HangDoi:
+    def __init__(self, so_luong_xu_ly: int = 1, suc_chua: int = SUC_CHUA):
+        self.so_luong_xu_ly = so_luong_xu_ly
+        self.suc_chua = suc_chua
+        self._cv = threading.Condition()
+        self._cho: deque = deque()            # mã đang chờ, theo thứ tự
+        self._yc: Dict[str, Dict[str, Any]] = {}
+        self._theo_khoa: Dict[str, str] = {}  # khoá cache -> mã (chưa xong)
+        self._thoi_gian_tb = THOI_GIAN_TB_MAC_DINH
+        self._luong: list = []
+        self._dung = False
+
+    # ---------- phía người hỏi ----------
+
+    def gui(self, cau_hoi: str, che_do: str) -> Dict[str, Any]:
+        khoa = tao_khoa(cau_hoi, che_do)
+        with self._cv:
+            if self._dung:
+                raise HangDoiDay()
+            self._don_ket_qua_cu()
+            ma = self._theo_khoa.get(khoa)
+            if ma is None:
+                if len(self._cho) >= self.suc_chua:
+                    raise HangDoiDay()
+                ma = secrets.token_urlsafe(16)
+                self._yc[ma] = {"cau_hoi": cau_hoi, "che_do": che_do, "khoa": khoa,
+                                "trang_thai": "dang_cho", "ket_qua": None, "luc_xong": None}
+                self._theo_khoa[khoa] = ma
+                self._cho.append(ma)
+                self._dam_bao_luong()
+                self._cv.notify()
+            return self._mo_ta(ma)
+
+    def xem(self, ma: str) -> Optional[Dict[str, Any]]:
+        with self._cv:
+            self._don_ket_qua_cu()
+            return self._mo_ta(ma) if ma in self._yc else None
+
+    def _mo_ta(self, ma: str) -> Dict[str, Any]:
+        yc = self._yc[ma]
+        kq: Dict[str, Any] = {"ma_yeu_cau": ma, "trang_thai": yc["trang_thai"]}
+        if yc["trang_thai"] == "dang_cho":
+            vi_tri = self._cho.index(ma) + 1
+            dang_chay = sum(1 for x in self._yc.values() if x["trang_thai"] == "dang_xu_ly")
+            kq["vi_tri"] = vi_tri
+            kq["thoi_gian_cho_uoc_tinh_giay"] = math.ceil(
+                math.ceil((vi_tri + dang_chay) / self.so_luong_xu_ly) * self._thoi_gian_tb)
+        elif yc["trang_thai"] == "dang_xu_ly":
+            kq["vi_tri"] = 0
+            kq["thoi_gian_cho_uoc_tinh_giay"] = math.ceil(self._thoi_gian_tb)
+        else:
+            kq["ket_qua"] = yc["ket_qua"]
+        return kq
+
+    def dung(self) -> None:
+        """Bỏ các câu đang chờ và cho luồng xử lý thoát (câu đang chạy dở vẫn chạy xong)."""
+        with self._cv:
+            self._dung = True
+            self._cho.clear()
+            self._cv.notify_all()
+
+    def _don_ket_qua_cu(self) -> None:
+        bay_gio = time.monotonic()
+        for ma in [m for m, x in self._yc.items() if x["luc_xong"] and bay_gio - x["luc_xong"] > GIU_KET_QUA]:
+            del self._yc[ma]
+
+    # ---------- phía xử lý ----------
+
+    def _dam_bao_luong(self) -> None:
+        self._luong = [t for t in self._luong if t.is_alive()]
+        while len(self._luong) < self.so_luong_xu_ly:
+            t = threading.Thread(target=self._chay, name="hang-doi-model", daemon=True)
+            t.start()
+            self._luong.append(t)
+
+    def _chay(self) -> None:
+        while True:
+            with self._cv:
+                while not self._cho and not self._dung:
+                    self._cv.wait()
+                if self._dung:
+                    return
+                ma = self._cho.popleft()
+                yc = self._yc[ma]
+                yc["trang_thai"] = "dang_xu_ly"
+            bat_dau = time.monotonic()
+            trang_thai, ket_qua = self._tra_loi(yc["cau_hoi"], yc["che_do"])
+            with self._cv:
+                yc["trang_thai"], yc["ket_qua"], yc["luc_xong"] = trang_thai, ket_qua, time.monotonic()
+                self._theo_khoa.pop(yc["khoa"], None)
+                self._thoi_gian_tb = 0.7 * self._thoi_gian_tb + 0.3 * (time.monotonic() - bat_dau)
+
+    @staticmethod
+    def _tra_loi(cau_hoi: str, che_do: str):
+        from backend import rag  # gọi qua module để dễ thay bằng hàm giả khi test
+        try:
+            da_luu = lay_cache(cau_hoi, che_do)
+            if da_luu is not None:
+                return "xong", da_luu.model_copy(update={"tu_cache": True})
+            g = the_he()
+            kq = rag.ask_rag(cau_hoi, che_do)
+            ghi_cache(cau_hoi, che_do, kq, g)
+            return "xong", kq
+        except Exception as e:  # không để một câu lỗi làm chết luồng xử lý
+            print(f"[hang_doi] Lỗi khi trả lời: {e!r}")
+            return "loi", AskResponse(cau_tra_loi=CAU_LOI, nguon=[], can_hoi_them=False, canh_bao_cap_cuu=False)
+
+
+hang_doi = HangDoi(so_luong_xu_ly_tu_env())

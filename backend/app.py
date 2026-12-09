@@ -29,6 +29,9 @@ import os
 import uuid
 from starlette.concurrency import run_in_threadpool
 
+DO_DAI_CAU_HOI_TOI_DA = 1000  # ký tự, chặn câu quá dài chiếm hàng đợi
+CAU_HANG_DOI_DAY = "Đang có quá nhiều người hỏi cùng lúc. Vui lòng thử lại sau ít phút."
+
 # Giới hạn file ghi âm
 DUOI_AM_THANH = {".webm", ".wav", ".mp3", ".ogg", ".m4a"}
 STT_MAX_BYTES = 10 * 1024 * 1024  # 10MB
@@ -55,24 +58,48 @@ async def startup_event():
 async def health_check():
     return {"status": "ok"}
 
+def _tu_hang_doi(mo_ta: dict) -> AskResponse:
+    """Đổi trạng thái trong hàng đợi thành AskResponse."""
+    kq = mo_ta.get("ket_qua")
+    if kq is not None:  # xong hoặc lỗi
+        return kq.model_copy(update={"trang_thai": mo_ta["trang_thai"], "ma_yeu_cau": mo_ta["ma_yeu_cau"]})
+    return AskResponse(cau_tra_loi="", nguon=[], can_hoi_them=False, canh_bao_cap_cuu=False,
+                       trang_thai=mo_ta["trang_thai"], ma_yeu_cau=mo_ta["ma_yeu_cau"],
+                       vi_tri=mo_ta["vi_tri"], thoi_gian_cho_uoc_tinh_giay=mo_ta["thoi_gian_cho_uoc_tinh_giay"])
+
+
 @app.post("/api/ask", response_model=AskResponse)
 def ask_endpoint(request: AskRequest):
-    """
-    Endpoint để hỏi câu hỏi.
+    """Hỏi một câu.
 
-    Khai báo "def" (không async) để FastAPI chạy trong threadpool:
-    trong lúc Ollama đang trả lời, người khác vẫn dùng được server.
+    - Câu cấp cứu: trả cảnh báo 115 ngay, không qua cache / hàng đợi (Task 22A/22B).
+    - Có trong cache: trả ngay (tu_cache = true).
+    - Còn lại: xếp hàng, trả trang_thai "dang_cho" + ma_yeu_cau + vị trí + thời gian chờ
+      ước tính; gọi GET /api/ask/{ma_yeu_cau} để lấy kết quả. Hàng đợi đầy: 503.
     """
-    # Task 22A: câu cấp cứu đi thẳng, không đọc / ghi cache
-    if kiem_tra_cap_cuu(request.cau_hoi):
-        return ask_rag(request.cau_hoi, request.che_do)
-    da_luu = queue_cache.lay_cache(request.cau_hoi, request.che_do)
+    cau_hoi = (request.cau_hoi or "").strip()
+    if not cau_hoi:
+        raise HTTPException(status_code=400, detail="Câu hỏi không được để trống")
+    if len(cau_hoi) > DO_DAI_CAU_HOI_TOI_DA:
+        raise HTTPException(status_code=400, detail=f"Câu hỏi quá dài (tối đa {DO_DAI_CAU_HOI_TOI_DA} ký tự)")
+    if kiem_tra_cap_cuu(cau_hoi):
+        return ask_rag(cau_hoi, request.che_do)
+    da_luu = queue_cache.lay_cache(cau_hoi, request.che_do)
     if da_luu is not None:
         return da_luu.model_copy(update={"tu_cache": True})
-    the_he = queue_cache.the_he()  # lấy TRƯỚC khi trả lời
-    kq = ask_rag(request.cau_hoi, request.che_do)
-    queue_cache.ghi_cache(request.cau_hoi, request.che_do, kq, the_he)
-    return kq
+    try:
+        return _tu_hang_doi(queue_cache.hang_doi.gui(cau_hoi, request.che_do))
+    except queue_cache.HangDoiDay:
+        raise HTTPException(status_code=503, detail=CAU_HANG_DOI_DAY)
+
+
+@app.get("/api/ask/{ma_yeu_cau}", response_model=AskResponse)
+def ask_ket_qua(ma_yeu_cau: str):
+    """Trạng thái / kết quả của một câu đang xếp hàng (Task 22B)."""
+    mo_ta = queue_cache.hang_doi.xem(ma_yeu_cau)
+    if mo_ta is None:
+        raise HTTPException(status_code=404, detail="Không tìm thấy câu hỏi này (có thể đã hết hạn), vui lòng hỏi lại.")
+    return _tu_hang_doi(mo_ta)
 
 @app.post("/api/stt")
 async def speech_to_text_endpoint(request: Request, file: UploadFile):

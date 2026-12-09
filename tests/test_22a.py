@@ -49,9 +49,18 @@ def model_gia(monkeypatch):
 
 
 def hoi(client, cau, che_do="nguoi_dan"):
+    """Hỏi rồi chờ kết quả (câu chưa có trong cache phải qua hàng đợi, Task 22B)."""
     r = client.post("/api/ask", json={"cau_hoi": cau, "che_do": che_do})
     assert r.status_code == 200, r.text
-    return r.json()
+    kq = r.json()
+    het_gio = time.monotonic() + 15
+    while kq["trang_thai"] in ("dang_cho", "dang_xu_ly"):
+        assert time.monotonic() < het_gio, "chờ quá lâu"
+        time.sleep(0.02)
+        r = client.get(f"/api/ask/{kq['ma_yeu_cau']}")
+        assert r.status_code == 200, r.text
+        kq = r.json()
+    return kq
 
 
 # ---------- Khoá cache ----------
