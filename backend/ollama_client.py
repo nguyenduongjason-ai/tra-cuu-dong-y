@@ -5,7 +5,7 @@ import json
 # Thời gian chờ tối đa một câu trả lời (giây), tránh treo vô hạn
 OLLAMA_TIMEOUT = 120
 
-def chat_ollama(prompt: str, model: str = "qwen3:8b") -> str:
+def chat_ollama(prompt: str, model: str = "qwen3:8b", *, num_predict: int | None = None, timeout: int = OLLAMA_TIMEOUT) -> str:
     """
     Gọi Ollama API để trả lời câu hỏi
     
@@ -39,9 +39,11 @@ def chat_ollama(prompt: str, model: str = "qwen3:8b") -> str:
             "num_ctx": 8192
         }
     }
+    if num_predict is not None:
+        payload["options"]["num_predict"] = num_predict
     
     try:
-        response = requests.post(url, json=payload, timeout=OLLAMA_TIMEOUT)
+        response = requests.post(url, json=payload, timeout=timeout)
         response.raise_for_status()
         
         # Parse response JSON

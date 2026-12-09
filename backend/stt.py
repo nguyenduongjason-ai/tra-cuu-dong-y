@@ -26,8 +26,13 @@ def speech_to_text(file_path: str, language="vi") -> str:
     """
     model = _lay_model()
     
-    # Chuyển đổi
-    segments, info = model.transcribe(file_path, language=language)
+    # Lọc đoạn không có lời nói và tránh mang lỗi chép của đoạn trước sang đoạn sau.
+    segments, _ = model.transcribe(
+        file_path,
+        language=language,
+        vad_filter=True,
+        condition_on_previous_text=False,
+    )
     
     # Kết hợp tất cả các đoạn
     text = " ".join([segment.text for segment in segments])

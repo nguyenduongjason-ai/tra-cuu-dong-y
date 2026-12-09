@@ -3,9 +3,11 @@
 from backend.ma_hoa_dau_ra import cau_hinh_utf8
 cau_hinh_utf8()
 
-from fastapi import FastAPI, Depends, UploadFile, HTTPException, Request  # noqa: E402
+from fastapi import FastAPI, Depends, UploadFile, HTTPException, Query, Request  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
+from typing import Literal
+from backend import du_lieu
 from backend.database import init_db, engine, get_db, hash_pin, verify_pin
 from backend.models import Base, User
 from backend.schemas import AskRequest, AskResponse
@@ -24,6 +26,7 @@ from backend.auth import (
 from backend.database import ma_hoa_dia_chi
 from backend.admin import router as admin_router
 import os
+import unicodedata
 import uuid
 from starlette.concurrency import run_in_threadpool
 
@@ -51,6 +54,115 @@ async def startup_event():
 @app.get("/health")
 async def health_check():
     return {"status": "ok"}
+
+
+def _chuan_hoa_tim_sach(text: str) -> str:
+    text = unicodedata.normalize("NFD", text.casefold().replace("đ", "d"))
+    return "".join(char for char in text if not unicodedata.combining(char))
+
+
+@app.get("/api/kho-sach")
+def tra_cuu_kho_sach(q: str = Query(min_length=1, max_length=160)):
+    """Tra cứu tên và thông tin thư mục. Nội dung bài thuốc chỉ dùng qua luồng đã duyệt."""
+    query = _chuan_hoa_tim_sach(q.strip())
+    ket_qua = []
+    if not query:
+        return ket_qua
+    tim_theo_trang = query.isdecimal()
+
+    for loai in ("thuoc", "bai_thuoc"):
+        for record in du_lieu.lay_danh_sach(loai):
+            ten = record.get("ten")
+            sach = record.get("nguon_sach")
+            trang = record.get("trang")
+            trang_thai = du_lieu.trang_thai(record)
+            if not ten or not sach or type(trang) is not int or trang <= 0 or trang_thai == "rejected":
+                continue
+            khop = query == str(trang) if tim_theo_trang else query in _chuan_hoa_tim_sach(f"{ten} {sach}")
+            if not khop:
+                continue
+            ket_qua.append({
+                "ten": ten,
+                "nguon_sach": sach,
+                "trang": trang,
+                "verification_status": trang_thai,
+            })
+            if len(ket_qua) == 30:
+                return ket_qua
+    return ket_qua
+
+
+@app.get("/api/danh-muc")
+def danh_muc_nam_duoc(
+    loai: Literal["bai_thuoc", "mon_an", "thuoc"],
+    q: str = Query("", max_length=160),
+    offset: int = Query(0, ge=0),
+    limit: int = Query(12, ge=1, le=3000),
+):
+    """Duyệt tên và nguồn công khai, kể cả mục đang chờ thẩm định."""
+    query = _chuan_hoa_tim_sach(q.strip())
+    ket_qua = []
+    for record in du_lieu.lay_danh_sach(loai):
+        ten = record.get("ten")
+        trang_thai = du_lieu.trang_thai(record)
+        if not ten or trang_thai == "rejected":
+            continue
+        ten_khoa_hoc = record.get("ten_khoa_hoc") or "" if loai == "thuoc" else ""
+        ten_khac = record.get("ten_han_viet") or "" if loai == "thuoc" else ""
+        if query not in _chuan_hoa_tim_sach(f"{ten} {ten_khoa_hoc} {ten_khac}"):
+            continue
+        trang = record.get("trang")
+        ket_qua.append({
+            "_id": record["id"],
+            "_vi_thuoc_id": record.get("vi_thuoc_id") or [],
+            "ten": ten,
+            "ten_khoa_hoc": ten_khoa_hoc,
+            "ten_khac": ten_khac,
+            "muc_sach": record.get("muc_benh") or "" if loai == "bai_thuoc" else "",
+            "nguon_sach": record.get("nguon_sach") or "",
+            "trang": trang if type(trang) is int and trang > 0 else None,
+            "verification_status": trang_thai,
+        })
+        if loai == "bai_thuoc" and trang_thai == "verified":
+            ket_qua[-1]["noi_dung_sach"] = {
+                "chu_tri": record.get("chu_tri") or "",
+                "thanh_phan": record.get("thanh_phan") or [],
+                "cach_dung": record.get("cach_dung") or "",
+                "luu_y": record.get("luu_y") or "",
+            }
+        if loai == "thuoc" and trang_thai == "verified":
+            ket_qua[-1]["noi_dung_sach"] = {
+                "tac_dung": record.get("tac_dung") or "",
+                "cach_dung": record.get("cach_dung") or "",
+                "lieu_luong": record.get("lieu_luong") or "",
+                "luu_y": record.get("luu_y") or "",
+            }
+    trang_ket_qua = ket_qua[offset:offset + limit]
+    if trang_ket_qua and loai == "bai_thuoc":
+        ten_vi = {
+            x["id"]: x["ten"] for x in du_lieu.lay_danh_sach("thuoc")
+            if x.get("ten") and du_lieu.trang_thai(x) != "rejected"
+        }
+        for muc in trang_ket_qua:
+            muc["vi_lien_ket"] = list(dict.fromkeys(
+                ten_vi[ma] for ma in muc["_vi_thuoc_id"] if ma in ten_vi
+            ))
+    if trang_ket_qua and loai == "thuoc":
+        theo_vi = {muc["_id"]: [] for muc in trang_ket_qua}
+        for bai in du_lieu.lay_danh_sach("bai_thuoc"):
+            if not bai.get("ten") or du_lieu.trang_thai(bai) == "rejected":
+                continue
+            for ma in set(bai.get("vi_thuoc_id") or []):
+                if ma in theo_vi:
+                    theo_vi[ma].append(bai["ten"])
+        for muc in trang_ket_qua:
+            bai_lien_ket = theo_vi[muc["_id"]]
+            muc["bai_lien_ket"] = bai_lien_ket[:8]
+            muc["tong_bai_lien_ket"] = len(bai_lien_ket)
+    for muc in trang_ket_qua:
+        del muc["_id"], muc["_vi_thuoc_id"]
+    return {"ket_qua": trang_ket_qua, "tong": len(ket_qua)}
+
 
 @app.post("/api/ask", response_model=AskResponse)
 def ask_endpoint(request: AskRequest):
