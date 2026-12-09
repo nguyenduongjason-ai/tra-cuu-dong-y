@@ -96,38 +96,102 @@ function setupModeButtons() {
 // Gửi câu hỏi đến backend
 let maCauHoiMoiNhat = 0; // chỉ hiện câu trả lời của câu hỏi gửi sau cùng
 
+// Task 22B/22C: câu chưa có trong cache được xếp hàng. Máy chủ trả trang_thai
+// "dang_cho" / "dang_xu_ly" kèm ma_yeu_cau, vị trí và thời gian chờ ước tính;
+// trang này hỏi lại GET /api/ask/{ma} mỗi 2 giây cho tới khi xong.
+const KHOANG_HOI_LAI_MS = 2000;
+const CHO_TOI_DA_MS = 10 * 60 * 1000; // quá 10 phút thì thôi, mời hỏi lại
+const LOI_MANG_TOI_DA = 3;            // mất mạng liên tiếp bao nhiêu lần thì báo lỗi
+
+function dangChoXuLy(data) {
+    return data && (data.trang_thai === 'dang_cho' || data.trang_thai === 'dang_xu_ly');
+}
+
+function chuThoiGianCho(giay) {
+    const n = Number(giay) || 0;
+    if (n <= 0) return '';
+    if (n < 60) return `khoảng ${n} giây`;
+    return `khoảng ${Math.ceil(n / 60)} phút`;
+}
+
+function hienThiDangCho(data) {
+    const thoiGian = chuThoiGianCho(data.thoi_gian_cho_uoc_tinh_giay);
+    let html;
+    if (data.trang_thai === 'dang_xu_ly' || data.vi_tri === 0) {
+        html = '<p><strong>Đang tìm câu trả lời trong sách...</strong></p>';
+    } else {
+        html = '<p><strong>Đang có nhiều người hỏi. Câu của bạn đang xếp hàng.</strong></p>'
+            + `<p>Bạn đang ở vị trí số ${escapeHtml(String(data.vi_tri))} trong hàng chờ.</p>`;
+    }
+    if (thoiGian) html += `<p>Thời gian chờ: ${escapeHtml(thoiGian)}.</p>`;
+    html += '<p>Bạn cứ để nguyên trang này, câu trả lời sẽ tự hiện ra.</p>';
+    answerContainer.innerHTML = `<div class="waiting">${html}</div>`;
+}
+
+function hienLoi(noiDung) {
+    answerContainer.innerHTML = `<p class="error-text">${escapeHtml(noiDung)}</p>`;
+}
+
+const ngu = (ms) => new Promise(r => setTimeout(r, ms));
+
 async function guiCauHoi(cauHoi, cheDo) {
     const maCauHoi = ++maCauHoiMoiNhat;
+    const conMoiNhat = () => maCauHoi === maCauHoiMoiNhat; // người dùng chưa gửi câu khác
     answerContainer.innerHTML = '<p>Đang tìm trong sách...</p>';
+    localStorage.setItem('cheDo', cheDo);
+    let data;
     try {
         const response = await fetch(`${API_BASE}/api/ask`, {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                cau_hoi: cauHoi,
-                che_do: cheDo
-            })
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ cau_hoi: cauHoi, che_do: cheDo })
         });
-
+        if (!conMoiNhat()) return;
         if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
+            // 503: hàng đợi đầy; 400: câu hỏi rỗng / quá dài
+            hienLoi(await docLoi(response, 'Máy chủ đang bận, vui lòng thử lại sau.'));
+            return;
         }
-
-        const data = await response.json();
-        // Người dùng đã gửi câu khác sau câu này: bỏ câu trả lời cũ
-        if (maCauHoi !== maCauHoiMoiNhat) return;
-        hienThiTraLoi(data);
-        
-        // Lưu chế độ vào localStorage
-        localStorage.setItem('cheDo', cheDo);
-        
+        data = await response.json();
     } catch (error) {
-        if (maCauHoi !== maCauHoiMoiNhat) return;
+        if (!conMoiNhat()) return;
         console.error('Lỗi khi gửi câu hỏi:', error);
-        answerContainer.innerHTML = '<p style="color: red;">Không thể kết nối đến máy chủ. Vui lòng thử lại sau.</p>';
+        hienLoi('Không thể kết nối đến máy chủ. Vui lòng thử lại sau.');
+        return;
     }
+    if (!conMoiNhat()) return;
+
+    const batDau = Date.now();
+    let loiMang = 0;
+    while (dangChoXuLy(data)) {
+        hienThiDangCho(data);
+        if (Date.now() - batDau > CHO_TOI_DA_MS) {
+            hienLoi('Chờ quá lâu. Vui lòng hỏi lại câu này.');
+            return;
+        }
+        await ngu(KHOANG_HOI_LAI_MS);
+        if (!conMoiNhat()) return;
+        try {
+            const r = await fetch(`${API_BASE}/api/ask/${encodeURIComponent(data.ma_yeu_cau)}`);
+            if (!conMoiNhat()) return;
+            if (r.status === 404) {
+                hienLoi('Câu hỏi đã hết hạn. Vui lòng hỏi lại.');
+                return;
+            }
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            data = await r.json();
+            loiMang = 0;
+        } catch (error) {
+            if (!conMoiNhat()) return;
+            console.error('Lỗi khi lấy kết quả:', error);
+            if (++loiMang >= LOI_MANG_TOI_DA) {
+                hienLoi('Không thể kết nối đến máy chủ. Vui lòng thử lại sau.');
+                return;
+            }
+        }
+    }
+    if (!conMoiNhat()) return;
+    hienThiTraLoi(data);
 }
 
 // Hiển thị câu trả lời
@@ -135,6 +199,11 @@ async function guiCauHoi(cauHoi, cheDo) {
 function hienThiTraLoi(data) {
     let traLoi = String(data.cau_tra_loi || '');
     let html = '';
+
+    if (data.trang_thai === 'loi') { // lỗi khi trả lời câu này (Task 22B)
+        hienLoi(traLoi || 'Có lỗi khi trả lời câu này, vui lòng hỏi lại.');
+        return;
+    }
 
     // Cảnh báo cấp cứu luôn ở đầu, màu đỏ. Bỏ câu trùng trong câu trả lời để không hiện 2 lần.
     if (data.canh_bao_cap_cuu === true) {

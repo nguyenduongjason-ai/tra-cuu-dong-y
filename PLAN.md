@@ -24,7 +24,7 @@
 
 - **JSON trong `data/` là nguồn gốc duy nhất** của bệnh / thuốc / món ăn (`benh_ly.json`, `thao_duoc.json`, `thuc_an.json`). Mọi thay đổi nội dung và trạng thái duyệt đều ghi vào JSON trước.
 - **Vector (ChromaDB `data/vector_db/`) chỉ là bản dựng lại từ JSON**, không sửa tay. Sau mỗi thao tác duyệt/sửa, backend dựng lại chunk liên quan; lỗi thì gỡ chunk đó và báo, chạy lại `python -m backend.ingest` để dựng toàn bộ.
-- **SQLite (`data/app.db`) chỉ giữ** người dùng, vai trò, nhật ký thao tác (`audit_log`) — KHÔNG giữ nội dung y học. Bảng lịch sử hỏi đáp (`History`) và cache (`AnswerCache`) mới có model, **chưa được ghi hay đọc**; cache làm ở Task 22, lịch sử làm ở một task riêng.
+- **SQLite (`data/app.db`) chỉ giữ** người dùng, vai trò, nhật ký thao tác (`audit_log`) — KHÔNG giữ nội dung y học. Ngoại lệ: cache câu trả lời (`AnswerCache`, Task 22A) lưu câu trả lời đã có nguồn sách, không gắn người hỏi, tự xoá khi dữ liệu đã duyệt đổi. Bảng lịch sử hỏi đáp (`History`) mới có model, **chưa được ghi hay đọc**; lịch sử làm ở một task riêng.
 - Mọi thao tác ghi JSON + vector chạy trong một khoá chung (`du_lieu.khoa_thao_tac()`, có khoá file), kể cả khi chạy `python -m backend.ingest` ở tiến trình khác.
 
 ### Quy tắc duyệt dữ liệu (đã làm ở Task 19C/19D)
@@ -56,7 +56,10 @@
 | 20D | Log tiếng Việt UTF-8 trên Windows; thuốc / món ăn mất `verified` thì bệnh đã duyệt liên quan về chờ duyệt | ✅ Xong |
 | 20E | Chỉ hạ bệnh khi thuốc mất `verified`; món ăn không làm bệnh về chờ duyệt | ✅ Xong |
 | 21 | Nhập dữ liệu thật từ sách | ⛔ Bị chặn (xem Task 21) |
-| 22–24 | Hàng đợi + cache, quyên góp, triển khai | ⏳ Chưa làm |
+| 22A | Cache câu trả lời (khoá = câu hỏi chuẩn hoá giữ dấu + chế độ), xoá khi dữ liệu đổi | ✅ Xong |
+| 22B | Hàng đợi gọi model: tối đa 50 câu chờ, 1–2 luồng, `GET /api/ask/{ma}` lấy kết quả | ✅ Xong |
+| 22C | Trang hỏi đáp hiện vị trí / thời gian chờ, tự lấy kết quả; tài liệu | ✅ Xong |
+| 23–24 | Quyên góp, triển khai | ⏳ Chưa làm |
 
 Kiểm thử: `python -m pytest tests` (dùng dữ liệu tạm, không đụng `data/` thật).
 
@@ -227,7 +230,9 @@ Kiểm thử: `python -m pytest tests` (dùng dữ liệu tạm, không đụng 
 - **⛔ Đang bị chặn.** Chỉ bắt đầu khi có đủ 3 thứ: (1) sách nguồn do chủ dự án cung cấp (bản giấy chụp/scan hoặc file), (2) danh sách 50 bệnh / 50 thuốc đã được chủ dự án chốt, (3) một thầy thuốc thật nhận làm người duyệt (tài khoản `bac_si`).
 - **Cách làm khi được mở:** chia thành nhiều đợt nhỏ, mỗi đợt khoảng 5 bản ghi, mỗi đợt 1 commit. Nội dung chép từ sách người dùng đưa, ghi đúng `nguon_sach` + `trang`; KHÔNG tự bịa tên khoa học, liều lượng, bài thuốc, tên sách hay số trang. Bản ghi mới luôn `pending`; chỉ thầy thuốc duyệt trên `admin.html` mới thành `verified`. Thuốc phải được nhập và duyệt trước bệnh dùng nó. Việc chép lặp lại này hợp giao cho Cline, người kiểm tra đối chiếu lại với trang sách trước khi commit.
 
-#### Task 22 — Hàng đợi và cache cho trên 50 người cùng lúc
+#### Task 22 — Hàng đợi và cache cho trên 50 người cùng lúc ✅ (đã tách thành 22A cache / 22B hàng đợi / 22C giao diện + tài liệu)
+
+> Đã làm khác bản thiết kế ở 3 điểm: (1) chuẩn hoá câu hỏi GIỮ dấu tiếng Việt ("ba" / "bà" khác nhau); (2) hàng đợi dùng thread thay cho `asyncio.Queue` vì `ask_rag` là hàm chặn; (3) câu chưa có trong cache trả mã yêu cầu ngay, kết quả lấy bằng `GET /api/ask/{ma}`. Chi tiết ở README, mục "Cache và hàng đợi".
 
 - **Mục tiêu:** 50 người hỏi cùng lúc không làm sập server, người sau thấy thời gian chờ.
 - **File cần tạo/sửa:** `backend/queue_cache.py`, `backend/app.py`

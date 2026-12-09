@@ -12,7 +12,8 @@ tra-cuu-dong-y/
 ├── README.md
 ├── .gitignore
 ├── backend/                # FastAPI + RAG
-│   ├── app.py              # FastAPI: /health, /api/ask, /api/stt, /api/auth/*, /api/me
+│   ├── app.py              # FastAPI: /health, /api/ask, /api/ask/{ma}, /api/stt, /api/auth/*, /api/me
+│   ├── queue_cache.py      # Task 22: cache câu trả lời + hàng đợi gọi model
 │   ├── admin.py            # /api/admin/*: danh sách chờ duyệt, duyệt / từ chối, sửa
 │   ├── auth.py             # PIN bcrypt, JWT (JWT_SECRET), vai trò người dùng
 │   ├── cap_quyen.py        # Lệnh cấp vai trò trên máy chủ (python -m backend.cap_quyen)
@@ -51,7 +52,7 @@ tra-cuu-dong-y/
 - `data/*.json` là **nguồn gốc duy nhất** của bệnh / thuốc / món ăn.
 - `data/vector_db/` chỉ là bản dựng lại từ JSON, chạy lại `python -m backend.ingest` là có lại.
 - `data/app.db` giữ người dùng, vai trò và nhật ký thao tác duyệt / sửa (`audit_log`).
-- Bảng lịch sử hỏi đáp (`History`) và cache câu trả lời (`AnswerCache`) mới có model trong `backend/models.py`, **chưa được ghi hay đọc ở đâu**. Sẽ dùng từ Task 22 (cache) hoặc một task riêng (lịch sử); hiện câu hỏi / câu trả lời không được lưu.
+- Bảng cache câu trả lời (`AnswerCache`) được dùng từ Task 22A: chỉ lưu câu trả lời đã có nguồn sách, không gắn với người hỏi, tự xoá khi dữ liệu đã duyệt thay đổi. Bảng lịch sử hỏi đáp (`History`) mới có model, **chưa được ghi hay đọc**; lịch sử làm ở một task riêng.
 
 ## Định dạng dữ liệu
 
@@ -92,6 +93,7 @@ Biến môi trường cần đặt trước (không commit, không hardcode):
 | `DONG_Y_DATA_DIR` | không | Thư mục JSON, mặc định `data` |
 | `DONG_Y_VECTOR_DIR` | không | Thư mục ChromaDB, mặc định `data/vector_db` |
 | `DONG_Y_DATABASE_URL` | không | Mặc định `sqlite:///./data/app.db` |
+| `DONG_Y_SO_LUONG_XU_LY` | không | Số câu model trả lời cùng lúc, `1` (mặc định) hoặc `2` (Task 22B) |
 
 Tạo `FERNET_KEY`: `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`
 
@@ -121,6 +123,25 @@ uvicorn backend.app:app --port 8000 *> log-may-chu.txt
 ```
 
 Mở file log bằng trình soạn thảo đọc được UTF-8.
+
+#### Cache và hàng đợi (Task 22)
+
+Model chạy trên một GPU nên mỗi lúc chỉ trả lời được 1–2 câu. Luồng hỏi `POST /api/ask` (`{cau_hoi, che_do}`):
+
+1. **Câu cấp cứu** (vd. "đau ngực khó thở"): trả cảnh báo 115 ngay, không qua cache, không xếp hàng, kể cả khi hàng đợi đầy.
+2. **Câu đã có trong cache** (cùng câu hỏi + cùng chế độ): trả ngay, `tu_cache: true`, không gọi model.
+3. **Câu còn lại** xếp hàng: trả ngay `trang_thai: "dang_cho"` (hoặc `"dang_xu_ly"`), `ma_yeu_cau`, `vi_tri` (1 = người tiếp theo, 0 = đang được trả lời) và `thoi_gian_cho_uoc_tinh_giay`. Gọi `GET /api/ask/{ma_yeu_cau}` (trang hỏi đáp tự gọi mỗi 2 giây) tới khi `trang_thai` là `"xong"` (có câu trả lời) hoặc `"loi"`. Kết quả giữ 10 phút; quá hạn hoặc mã lạ trả 404.
+
+Câu hỏi rỗng hoặc dài quá 1000 ký tự trả 400. Có quá 50 câu đang chờ thì trả 503 "Đang có quá nhiều người hỏi cùng lúc". Cùng câu + cùng chế độ đang chờ thì dùng chung một yêu cầu (model chỉ trả lời một lần).
+
+Quy tắc cache:
+
+- Khoá = câu hỏi đã chuẩn hoá (chữ thường, bỏ dấu câu, gộp khoảng trắng, **giữ dấu tiếng Việt**) + chế độ. Không bỏ dấu tiếng Việt vì "ba" / "bà" / "bá" là các chữ khác nhau.
+- Chỉ lưu câu trả lời có nguồn sách. Không lưu cảnh báo cấp cứu, câu "chưa tìm thấy trong sách" hay "máy chủ đang bận".
+- Duyệt / từ chối / sửa (trang admin), chạy `python -m backend.ingest` và khởi động lại máy chủ đều xoá toàn bộ cache. Câu trả lời bắt đầu tính trước lúc xoá mà xong sau lúc xoá sẽ không được lưu. Xoá cache lỗi thì cache tạm tắt cho tới lần xoá thành công.
+- Cache hết hạn sau 7 ngày, giữ tối đa 2000 câu.
+
+Chỉ chạy **một** tiến trình máy chủ (`uvicorn` mặc định 1 worker). Hàng đợi nằm trong bộ nhớ của tiến trình đó; chạy nhiều worker thì mỗi worker có hàng đợi riêng và có thể gọi model chồng nhau.
 
 ### 2. Frontend
 
@@ -168,7 +189,8 @@ Test dùng thư mục dữ liệu, DB và vector tạm, không đụng `data/` t
 - Task 20D: log tiếng Việt UTF-8 trên Windows; thuốc / món ăn mất `verified` thì bệnh đã duyệt liên quan về chờ duyệt — xong
 - Task 20E: chỉ hạ bệnh khi thuốc mất `verified`; món ăn không làm bệnh về chờ duyệt — xong
 - Task 21: nhập 50 bệnh / 50 thuốc từ sách — **bị chặn**, chờ sách nguồn, danh sách đã chốt và thầy thuốc duyệt
-- Task 22–24: hàng đợi + cache, quyên góp, triển khai — chưa làm
+- Task 22A / 22B / 22C: cache câu trả lời, hàng đợi gọi model, giao diện chờ — xong
+- Task 23–24: quyên góp, triển khai — chưa làm
 
 ## Dữ liệu hiện có
 

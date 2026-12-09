@@ -147,6 +147,16 @@ h1 {
     border-radius: 4px;
 }
 
+/* Task 22C: đang xếp hàng chờ trả lời */
+.answer-container .waiting {
+    background-color: #fff8e1;
+    border-left: 6px solid #f9a825;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 18px;
+}
+.answer-container .error-text { color: #c62828; font-size: 18px; font-weight: bold; }
+
 .answer-container .follow-up {
     background-color: #e3f2fd;
     border-left: 3px solid #2196f3;
