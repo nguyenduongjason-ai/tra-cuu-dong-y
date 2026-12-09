@@ -31,3 +31,6 @@ __pycache__/
 # Khoá thao tác dữ liệu (Task 19D)
 data/.khoa_du_lieu
 data/.tam_*
+
+# Bao cao ra soat bao mat: giu local, khong dua len repo cong khai
+plans/reports/*review-toan-bo-code*.md
