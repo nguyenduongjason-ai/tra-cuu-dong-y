@@ -184,8 +184,12 @@ def ingest_all() -> int:
     Trả số chunk đã ghi. Giữ khoá dữ liệu suốt quá trình (máy chủ đang duyệt/sửa
     thì lệnh này chờ, và ngược lại).
     """
+    from backend.queue_cache import xoa_cache  # Task 22A: dựng lại vector thì xoá cache
     with du_lieu.khoa_thao_tac():
-        return _ingest_all()
+        try:
+            return _ingest_all()
+        finally:
+            xoa_cache()
 
 
 def _ingest_all() -> int:

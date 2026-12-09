@@ -22,6 +22,9 @@ Mỗi thao tác duyệt / từ chối / sửa chạy TRỌN trong du_lieu.khoa_t
   2. ghi audit_log "dang_xu_ly"; KHÔNG ghi được thì dừng, không đổi JSON / vector
   3. ghi JSON (nguồn gốc) -> dựng lại vector
   4. cập nhật audit_log kết quả cuối ("xong" / "that_bai", vector_dong_bo)
+Task 22A: duyệt / từ chối / sửa đã đổi JSON thì xoá cache câu trả lời (ngay trong
+khoá, sau khi dựng vector), kể cả khi dựng vector hay cập nhật audit bị lỗi.
+
 Nếu dựng vector lỗi thì XOÁ các chunk liên quan (an toàn: không còn nội dung cũ
 được trả lời) và báo trong kết quả; chạy lại `python -m backend.ingest` để dựng lại.
 """
@@ -36,6 +39,7 @@ from backend import du_lieu, ingest
 from backend.auth import VAI_TRO_ADMIN, VAI_TRO_BAC_SI, yeu_cau_vai_tro
 from backend.database import get_db
 from backend.models import AuditLog, User
+from backend.queue_cache import xoa_cache
 from backend.vector_store import xoa_chunk
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
@@ -172,6 +176,7 @@ def duyet(loai: str, id_: str, body: DuyetRequest, user: User = Depends(chi_bac_
                 raise _loi_http(e)
             raise
         kq_vector = _dong_bo_vector(loai, id_, truoc)
+        xoa_cache()
         audit_ok = _dong_audit(db, log, {"ket_qua": "xong", "vector_dong_bo": kq_vector["vector_dong_bo"],
                                          "benh_bi_ha": benh_bi_ha})
 
@@ -213,6 +218,7 @@ def sua(loai: str, id_: str, body: SuaRequest, user: User = Depends(chi_bac_si),
                 raise _loi_http(e)
             raise
         kq_vector = _dong_bo_vector(loai, id_, truoc)
+        xoa_cache()
         audit_ok = _dong_audit(db, log, {"ket_qua": "xong", "vector_dong_bo": kq_vector["vector_dong_bo"],
                                          "benh_bi_ha": benh_bi_ha})
 

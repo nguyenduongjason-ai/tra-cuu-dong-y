@@ -10,6 +10,8 @@ from backend.database import init_db, engine, get_db, hash_pin, verify_pin
 from backend.models import Base, User
 from backend.schemas import AskRequest, AskResponse
 from backend.rag import ask_rag
+from backend.redflag import kiem_tra_cap_cuu
+from backend import queue_cache
 from backend.stt import speech_to_text
 from backend.auth import (
     tao_token,
@@ -47,6 +49,7 @@ app.add_middleware(
 @app.on_event("startup")
 async def startup_event():
     init_db()
+    queue_cache.xoa_cache()  # Task 22A: dữ liệu có thể đã đổi lúc máy chủ tắt
 
 @app.get("/health")
 async def health_check():
@@ -60,7 +63,16 @@ def ask_endpoint(request: AskRequest):
     Khai báo "def" (không async) để FastAPI chạy trong threadpool:
     trong lúc Ollama đang trả lời, người khác vẫn dùng được server.
     """
-    return ask_rag(request.cau_hoi, request.che_do)
+    # Task 22A: câu cấp cứu đi thẳng, không đọc / ghi cache
+    if kiem_tra_cap_cuu(request.cau_hoi):
+        return ask_rag(request.cau_hoi, request.che_do)
+    da_luu = queue_cache.lay_cache(request.cau_hoi, request.che_do)
+    if da_luu is not None:
+        return da_luu.model_copy(update={"tu_cache": True})
+    the_he = queue_cache.the_he()  # lấy TRƯỚC khi trả lời
+    kq = ask_rag(request.cau_hoi, request.che_do)
+    queue_cache.ghi_cache(request.cau_hoi, request.che_do, kq, the_he)
+    return kq
 
 @app.post("/api/stt")
 async def speech_to_text_endpoint(request: Request, file: UploadFile):

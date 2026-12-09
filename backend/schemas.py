@@ -11,3 +11,4 @@ class AskResponse(BaseModel):
     nguon: List[str]
     can_hoi_them: bool
     canh_bao_cap_cuu: bool
+    tu_cache: bool = False  # Task 22A: lấy từ cache, không gọi lại model
