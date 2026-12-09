@@ -14446,6 +14446,2858 @@
         "trang": 111,
         "verification_status": "pending",
         "phien_ban": 1
+      },
+      {
+        "id": "BTN0301001",
+        "ten": "Thổ huyết - phương 1",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị các chứng thổ huyết.",
+        "thanh_phan": [
+          "Tía tô",
+          "Đậu đỏ"
+        ],
+        "vi_thuoc_id": [
+          "TDN093"
+        ],
+        "cach_dung": "Tía tô rửa sạch nấu kỹ lọc bỏ bã, cô thành cao, Đậu đỏ sao chín, tán nhỏ luyện với cao trên làm viên bằng hạt ngô đồng. Liều dùng 30 - 50 viên uống với rượu, uống thường xuyên thì sẽ kiến hiệu.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 114,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301002",
+        "ten": "Thổ huyết - phương 2",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị các chứng thổ huyết.",
+        "thanh_phan": [
+          "Lá ngải cứu",
+          "Tinh tre",
+          "Cao da trâu",
+          "Can khương"
+        ],
+        "vi_thuoc_id": [
+          "TDN023",
+          "TDN239",
+          "TDN411",
+          "TDN116"
+        ],
+        "cach_dung": "Lá ngải cứu, Tinh tre mỗi thức hai phần, Cao da trâu một phần, Can khương một phần sao đen sắc cho uống.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 114,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301003",
+        "ten": "Thổ huyết - phương 3",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị miệng mũi ra máu.",
+        "thanh_phan": [
+          "Cứt ngựa hồng"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Cứt ngựa hồng đốt tán bột, mỗi lần một đồng cân, uống với rượu rất hay.",
+        "luu_y": "Có vị là chất thải hoặc lấy từ cơ thể người/động vật: không khuyến nghị sử dụng.",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 114,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301004",
+        "ten": "Thổ huyết - phương 4",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị miệng mũi ra máu.",
+        "thanh_phan": [
+          "Bồ hoàng"
+        ],
+        "vi_thuoc_id": [
+          "TDN081"
+        ],
+        "cach_dung": "Bồ hoàng tán nhỏ hai lạng, mỗi lần uống 1, 2 đồng với rượu nóng vào lúc đói, hoặc uống với nước lạnh cũng hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 114,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301005",
+        "ten": "Thổ huyết - phương 5",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị miệng mũi ra máu.",
+        "thanh_phan": [
+          "Đại giả thạch",
+          "giấm"
+        ],
+        "vi_thuoc_id": [
+          "TDN486",
+          "TDN101"
+        ],
+        "cach_dung": "Đại giả thạch một lạng. Nung đỏ, tôi với giấm, lại nung lại tôi mấy lần, tán bột, mỗi lần uống 1 đồng với nước nóng sẽ lành.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 114,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301006",
+        "ten": "Thổ huyết - phương 6",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị miệng mũi ra máu.",
+        "thanh_phan": [
+          "Muội nồi",
+          "nếp",
+          "nước giếng ban mai"
+        ],
+        "vi_thuoc_id": [
+          "TDN470"
+        ],
+        "cach_dung": "Muội nồi tán bột, mỗi lần uống 2 đồng, lấy gạo nếp sắc làm thang, hoặc dùng nước giếng ban mai mà uống.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 114,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301007",
+        "ten": "Thổ huyết - phương 7",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị miệng mũi ra máu.",
+        "thanh_phan": [
+          "Muội nồi",
+          "Hoa hòe",
+          "rễ cỏ tranh"
+        ],
+        "vi_thuoc_id": [
+          "TDN470"
+        ],
+        "cach_dung": "Muội nồi 5 đồng cân, Hoa hòe sao 2 lạng cùng tán bột. Một lần uống 2 đồng, sắc rễ cỏ tranh làm thang mà uống rất công hiệu.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 114,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301008",
+        "ten": "Thổ huyết - phương 8",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị miệng mũi ra máu.",
+        "thanh_phan": [
+          "Đất lòng bếp",
+          "Nước mới múc dưới giếng",
+          "Mật"
+        ],
+        "vi_thuoc_id": [
+          "TDN468"
+        ],
+        "cach_dung": "Đất lòng bếp nửa cân, Nước mới múc dưới giếng một thăng. Mật 1 chung. Hòa đều mà uống rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 114,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301009",
+        "ten": "Thổ huyết - phương 9",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị miệng mũi máu ra như suối chảy vì rượu chè sắc dục quá độ mà sinh ra.",
+        "thanh_phan": [
+          "Kinh giới",
+          "Trần bì"
+        ],
+        "vi_thuoc_id": [
+          "TDN167"
+        ],
+        "cach_dung": "Kinh giới: đốt thành tro tán nhỏ, sắc nước Trần bì làm thang mỗi lần uống 2 đồng cân uống vài lần là lành.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 114,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301010",
+        "ten": "Thổ huyết - phương 10",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị bỗng nhiên thổ huyết 1, 2 bát.",
+        "thanh_phan": [
+          "Ngải nhung"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Ngải nhung 3 nhúm, nước 3 thăng, sắc còn nửa mà uống.",
+        "luu_y": "Có vị từ động vật hoang dã: nhiều loài được pháp luật bảo vệ, cấm săn bắt, mua bán.",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 114,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301011",
+        "ten": "Thổ huyết - phương 11",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị bỗng nhiên thổ huyết 1, 2 bát.",
+        "thanh_phan": [
+          "Ngải cứu"
+        ],
+        "vi_thuoc_id": [
+          "TDN023"
+        ],
+        "cach_dung": "Ngải cứu đốt thành tro, hòa với nước uống 2 đồng.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301012",
+        "ten": "Thổ huyết - phương 12",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị bỗng nhiên thổ huyết 1, 2 bát.",
+        "thanh_phan": [
+          "Lá thuốc cứu tươi",
+          "gừng"
+        ],
+        "vi_thuoc_id": [
+          "TDN115"
+        ],
+        "cach_dung": "Lá thuốc cứu tươi sắc rồi hòa với nước gừng mà uống là khỏi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301013",
+        "ten": "Thổ huyết - phương 13",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị bỗng nhiên thổ huyết 1, 2 bát.",
+        "thanh_phan": [
+          "Ngó sen",
+          "cuống sen",
+          "mật"
+        ],
+        "vi_thuoc_id": [
+          "TDN192"
+        ],
+        "cach_dung": "Ngó sen, cuống sen đều 7 cái, cùng giã nát, dùng một ít mật và 2 chén nước sắc còn một nửa, bỏ bã uống nóng.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301014",
+        "ten": "Thổ huyết - phương 14",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị bỗng nhiên thổ huyết 1, 2 bát.",
+        "thanh_phan": [
+          "Mai mực"
+        ],
+        "vi_thuoc_id": [
+          "TDN312"
+        ],
+        "cach_dung": "Mai mực tán nhỏ, mỗi lần uống 2 đồng, lấy nước cơm mà uống.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301015",
+        "ten": "Thổ huyết - phương 15",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị thượng tiêu hỏa bức, khạc ra máu hay ứ máu buồn phiền, khô ráo, khát nước.",
+        "thanh_phan": [
+          "Đậu đen",
+          "Tử tô",
+          "Ô mai",
+          "Nước",
+          "gừng sống"
+        ],
+        "vi_thuoc_id": [
+          "TDN092",
+          "TDN152",
+          "TDN115"
+        ],
+        "cach_dung": "Đậu đen một vốc, Tử tô 2 cành, Ô mai 2 quả, Nước ba bát. Sắc còn 6 phần, giã gừng sống lấy nước 1 chén hòa vào chia ra mà uống dần sau bữa ăn.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301016",
+        "ten": "Thổ huyết - phương 16",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị vấp ngã tổn thương sinh thổ huyết.",
+        "thanh_phan": [
+          "Củ nghệ",
+          "nước đái trẻ em"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Củ nghệ tán bột (uống với nước giếng) 2 đồng, nặng thì uống vài lần, hoặc lấy nước đái trẻ em hòa vào uống càng hay.",
+        "luu_y": "Có vị là chất thải hoặc lấy từ cơ thể người/động vật: không khuyến nghị sử dụng.",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301017",
+        "ten": "Thổ huyết - phương 17",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Truyền trị vì dạ dày lạnh không nạp huyết, sinh mửa ào ra, tay chân lạnh ngắt chớ chữa bằng thuốc mát.",
+        "thanh_phan": [
+          "Gừng khô",
+          "nước đái trẻ em"
+        ],
+        "vi_thuoc_id": [
+          "TDN115"
+        ],
+        "cach_dung": "Gừng khô (sao đen) sắc rồi hòa nước đái trẻ em mà uống.",
+        "luu_y": "Có vị là chất thải hoặc lấy từ cơ thể người/động vật: không khuyến nghị sử dụng.",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301018",
+        "ten": "Thổ huyết - phương 18",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị phổi bị tổn thương sinh thổ huyết.",
+        "thanh_phan": [
+          "Thạch xương bồ",
+          "Phèn chua"
+        ],
+        "vi_thuoc_id": [
+          "TDN080"
+        ],
+        "cach_dung": "Thạch xương bồ, Phèn chua đều nhau, tán bột. Mỗi lần uống 3 đồng với nước mới múc ngày uống một lần là khỏi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301019",
+        "ten": "Thổ huyết - phương 19",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị khí uất sinh thổ huyết.",
+        "thanh_phan": [
+          "Hương phụ mễ",
+          "nước đái trẻ em"
+        ],
+        "vi_thuoc_id": [
+          "TDN013"
+        ],
+        "cach_dung": "Hương phụ mễ tán bột, mỗi lần uống 2 đồng với nước đái trẻ em vào khi đói.",
+        "luu_y": "Có vị là chất thải hoặc lấy từ cơ thể người/động vật: không khuyến nghị sử dụng.",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301020",
+        "ten": "Thổ huyết - phương 20",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị lao tâm mà thổ huyết.",
+        "thanh_phan": [
+          "Tim sen",
+          "Gạo nếp"
+        ],
+        "vi_thuoc_id": [
+          "TDN087"
+        ],
+        "cach_dung": "Tim sen 7 cái, Gạo nếp 21 hạt. Đều tán bột uống với rượu thì dứt ngay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301021",
+        "ten": "Thổ huyết - phương 21",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị lao tâm mà thổ huyết.",
+        "thanh_phan": [
+          "Lá sen non"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Lá sen non (giã nhỏ, chế nước vào) vắt nước uống.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301022",
+        "ten": "Thổ huyết - phương 22",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị lao tâm mà thổ huyết.",
+        "thanh_phan": [
+          "Lá sen khô",
+          "Bồ hoàng sống",
+          "vỏ rễ dâu"
+        ],
+        "vi_thuoc_id": [
+          "TDN195",
+          "TDN081"
+        ],
+        "cach_dung": "Lá sen khô, Bồ hoàng sống đều nhau, tán bột. Mỗi lần uống 1 đồng, sắc nước vỏ rễ dâu làm thang.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301023",
+        "ten": "Thổ huyết - phương 23",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị lao tâm mà thổ huyết.",
+        "thanh_phan": [
+          "lá sen tàn"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Dùng lá sen tàn đốt tồn tính, tán bột hòa với nước uống hai đồng thì khỏi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301024",
+        "ten": "Thổ huyết - phương 24",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị lao tâm mà thổ huyết.",
+        "thanh_phan": [
+          "Lá trắc bá"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Lá trắc bá giã bỏ vào nước cơm vắt lấy nước uống cũng hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301025",
+        "ten": "Thổ huyết - phương 25",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị lao tâm mà thổ huyết.",
+        "thanh_phan": [
+          "Gạo lâu năm"
+        ],
+        "vi_thuoc_id": [
+          "TDN234"
+        ],
+        "cach_dung": "Gạo lâu năm, vo lấy nước 1 chén hâm nóng ngày uống 3 lần.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301026",
+        "ten": "Thổ huyết - phương 26",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị vì trong nóng mà thổ huyết.",
+        "thanh_phan": [
+          "Thanh đại"
+        ],
+        "vi_thuoc_id": [
+          "TDN045"
+        ],
+        "cach_dung": "Thanh đại 2 đồng lấy nước mới múc mà uống thì yên.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301027",
+        "ten": "Thổ huyết - phương 27",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị vì trong nóng mà thổ huyết.",
+        "thanh_phan": [
+          "Củ sắn dây"
+        ],
+        "vi_thuoc_id": [
+          "TDN072"
+        ],
+        "cach_dung": "Củ sắn dây để sống, giã vắt lấy nước nửa thăng, uống ngay thì cầm máu liền.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301028",
+        "ten": "Thổ huyết - phương 28",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị thổ huyết mãi không thôi.",
+        "thanh_phan": [
+          "Hoa hòe"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Hoa hòe sao đen, dùng nước ấm hoặc nước cơm nếp uống 3 đồng là yên ngay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301029",
+        "ten": "Thổ huyết - phương 29",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị thổ huyết mãi không thôi.",
+        "thanh_phan": [
+          "Kinh giới cả rễ"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Kinh giới cả rễ rửa sạch giã vắt lấy nước cốt nửa chén mà uống.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301030",
+        "ten": "Thổ huyết - phương 30",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị thổ huyết mãi không thôi.",
+        "thanh_phan": [
+          "Củ cải sống",
+          "hột cải củ",
+          "Tử tô"
+        ],
+        "vi_thuoc_id": [
+          "TDN114"
+        ],
+        "cach_dung": "Củ cải sống giã nát lấy nước 1 chén, cho vào chút muối mà uống, công hiệu ngay, hoặc không có Củ cải thì dùng hột cải củ 1 phần, Tử tô nửa phần sắc uống cũng cầm máu ngay. Vì củ cải hạ khí rất mạnh, nên huyết cũng theo khí mà xuống cũng không chạy bậy nữa.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301031",
+        "ten": "Thổ huyết - phương 31",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị thổ huyết mãi không thôi.",
+        "thanh_phan": [
+          "Gừng khô",
+          "lá hẹ",
+          "muội nồi",
+          "nước đái trẻ em"
+        ],
+        "vi_thuoc_id": [
+          "TDN115",
+          "TDN470"
+        ],
+        "cach_dung": "Gừng khô, lá hẹ hai vị đều nhau, giã nát vắt lấy nước, cho muội nồi vào hòa với nước đái trẻ em mà uống rất mau khỏi.",
+        "luu_y": "Có vị là chất thải hoặc lấy từ cơ thể người/động vật: không khuyến nghị sử dụng.",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 115,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301032",
+        "ten": "Thổ huyết - phương 32",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị trẻ em bị thổ huyết.",
+        "thanh_phan": [
+          "Xác rắn"
+        ],
+        "vi_thuoc_id": [
+          "TDN278"
+        ],
+        "cach_dung": "Xác rắn, đốt tồn tính, tán bột, mỗi lần uống nửa đồng với sữa, rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0301033",
+        "ten": "Thổ huyết - phương 33",
+        "benh_id": "BLN0301",
+        "muc_benh": "Thổ huyết",
+        "chu_tri": "Kinh trị thổ huyết uống nhiều thuốc không lành.",
+        "thanh_phan": [
+          "Mạch môn đông",
+          "mật ong"
+        ],
+        "vi_thuoc_id": [
+          "TDN058",
+          "TDN242"
+        ],
+        "cach_dung": "Mạch môn đông bỏ tim 4 lạng, rưới nước vào rồi giã vắt lấy nước, cho nửa chung mật ong vào mà uống, cầm máu ngay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302001",
+        "ten": "Nục huyết (chảy máu cam) - phương 1",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam.",
+        "thanh_phan": [],
+        "vi_thuoc_id": [],
+        "cach_dung": "Lỗ mũi bên trái chảy máu, lấy chỉ buộc chặt ở gốc ngón tay giữa bên phải; lỗ mũi bên phải chảy máu, thì buộc bên trái, cả hai lỗ mũi đều chảy máu thì buộc cả hai ngón tay giữa, như thế thì cầm máu được ngay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302002",
+        "ten": "Nục huyết (chảy máu cam) - phương 2",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không lành.",
+        "thanh_phan": [
+          "Rễ cây ráng"
+        ],
+        "vi_thuoc_id": [
+          "TDN001"
+        ],
+        "cach_dung": "Rễ cây ráng (Quán chúng) tán bột mỗi lần uống 1 đồng với nước lạnh.",
+        "luu_y": "Có vị độc hoặc mạnh (theo sách hoặc dược điển): chỉ dùng khi có thầy thuốc chỉ định, không tự dùng.",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302003",
+        "ten": "Nục huyết (chảy máu cam) - phương 3",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không lành.",
+        "thanh_phan": [
+          "Lá bạc hà"
+        ],
+        "vi_thuoc_id": [
+          "TDN021"
+        ],
+        "cach_dung": "Lá bạc hà, sắc uống, lại lấy lá tươi vò nát nhét vào mũi, khỏi ngay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302004",
+        "ten": "Nục huyết (chảy máu cam) - phương 4",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không lành.",
+        "thanh_phan": [
+          "Đất lòng bếp",
+          "mật"
+        ],
+        "vi_thuoc_id": [
+          "TDN468"
+        ],
+        "cach_dung": "Đất lòng bếp, một cục, xáo nước hòa với mật mà uống, khỏi ngay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302005",
+        "ten": "Nục huyết (chảy máu cam) - phương 5",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không lành.",
+        "thanh_phan": [
+          "Tai dừa"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Tai dừa xắt lát, sắc uống.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302006",
+        "ten": "Nục huyết (chảy máu cam) - phương 6",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không lành.",
+        "thanh_phan": [
+          "Củ nghệ"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Củ nghệ tán bột dùng nước giếng uống hai đồng, bệnh nặng thì uống hai lần là khỏi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302007",
+        "ten": "Nục huyết (chảy máu cam) - phương 7",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không lành.",
+        "thanh_phan": [
+          "Hương nhu"
+        ],
+        "vi_thuoc_id": [
+          "TDN020"
+        ],
+        "cach_dung": "Hương nhu, tán bột mỗi lần uống 1 đồng với nước sôi khỏi ngay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302008",
+        "ten": "Nục huyết (chảy máu cam) - phương 8",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị miệng mũi ra máu như suối vọt, đó là vì tửu sắc quá độ.",
+        "thanh_phan": [
+          "Kinh giới",
+          "Trần bì"
+        ],
+        "vi_thuoc_id": [
+          "TDN167"
+        ],
+        "cach_dung": "Kinh giới đốt, tán bột, mỗi lần uống hai đồng, sắc nước Trần bì làm thang mà uống, hai lần uống là lành.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302009",
+        "ten": "Nục huyết (chảy máu cam) - phương 9",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị miệng mũi ra máu như suối vọt, đó là vì tửu sắc quá độ.",
+        "thanh_phan": [
+          "Bạc hà",
+          "Đậu sị"
+        ],
+        "vi_thuoc_id": [
+          "TDN021",
+          "TDN098"
+        ],
+        "cach_dung": "Bạc hà 5 phần, Đậu sị 3 phần. Cùng giã làm viên bằng hột táo, nhét vào mũi thì cầm được.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302010",
+        "ten": "Nục huyết (chảy máu cam) - phương 10",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Bạc hà"
+        ],
+        "vi_thuoc_id": [
+          "TDN021"
+        ],
+        "cach_dung": "Bạc hà tươi giã lấy nước mà nhỏ vào hoặc thứ khô thì sắc nước lấy bông nhúng mà nhét vào, khỏi ngay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302011",
+        "ten": "Nục huyết (chảy máu cam) - phương 11",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Lá ngải cứu"
+        ],
+        "vi_thuoc_id": [
+          "TDN023"
+        ],
+        "cach_dung": "Lá ngải cứu, sắc uống và lấy ngải cứu đốt ra tro mà thổi vào mũi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302012",
+        "ten": "Nục huyết (chảy máu cam) - phương 12",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Thanh cao"
+        ],
+        "vi_thuoc_id": [
+          "TDN024"
+        ],
+        "cach_dung": "Thanh cao, giã lấy nước uống, bã nhét vào mũi rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302013",
+        "ten": "Nục huyết (chảy máu cam) - phương 13",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [],
+        "vi_thuoc_id": [],
+        "cach_dung": "Một tờ giấy trắng gấp lại 4, 5 lần, thấm nước ướt dán lên trán, khỏi ngay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302014",
+        "ten": "Nục huyết (chảy máu cam) - phương 14",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Ké đầu ngựa"
+        ],
+        "vi_thuoc_id": [
+          "TDN030"
+        ],
+        "cach_dung": "Ké đầu ngựa cành và lá rửa sạch, giã vắt lấy nước một chén mà uống, khỏi ngay.",
+        "luu_y": "Có vị độc hoặc mạnh (theo sách hoặc dược điển): chỉ dùng khi có thầy thuốc chỉ định, không tự dùng.",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302015",
+        "ten": "Nục huyết (chảy máu cam) - phương 15",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Nấm cây dâu"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Nấm cây dâu, sao cháy tán bột, chế nước làm viên bằng đầu ngón tay, nhét vào mũi vài lần thì hết.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302016",
+        "ten": "Nục huyết (chảy máu cam) - phương 16",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Hột mã đề"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Hột mã đề hoặc lá, giã lấy nước mà uống rất tốt.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302017",
+        "ten": "Nục huyết (chảy máu cam) - phương 17",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Bồ hoàng",
+          "Thanh đại"
+        ],
+        "vi_thuoc_id": [
+          "TDN081",
+          "TDN045"
+        ],
+        "cach_dung": "Bồ hoàng, Thanh đại đều 1 đồng, uống với nước mới múc rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302018",
+        "ten": "Nục huyết (chảy máu cam) - phương 18",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Bèo cái"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Bèo cái phơi khô tán bột, thổi vào mũi khỏi ngay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302019",
+        "ten": "Nục huyết (chảy máu cam) - phương 19",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Rêu tường"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Rêu tường, không có thì lấy rêu nóc nhà, giã nát hòa với nước mới múc mà uống, rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 116,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302020",
+        "ten": "Nục huyết (chảy máu cam) - phương 20",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Gạo nếp"
+        ],
+        "vi_thuoc_id": [
+          "TDN087"
+        ],
+        "cach_dung": "Gạo nếp rang, tán nhỏ, mỗi lần uống 2 đồng với nước mới múc mà uống và lấy một ít bột thổi vào mũi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 117,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302021",
+        "ten": "Nục huyết (chảy máu cam) - phương 21",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "dầu mè"
+        ],
+        "vi_thuoc_id": [
+          "TDN090"
+        ],
+        "cach_dung": "Lấy giấy xoắn lại nhúng dầu mè ngoáy vào trong lỗ mũi, hễ nhảy mũi là được là lành, đã kinh nghiệm.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 117,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302022",
+        "ten": "Nục huyết (chảy máu cam) - phương 22",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Tỏi"
+        ],
+        "vi_thuoc_id": [
+          "TDN109"
+        ],
+        "cach_dung": "Tỏi giã nát đắp ở lòng bàn chân, chảy máu mũi bên trái thì đắp bên trái, chảy máu mũi bên phải thì đắp bên phải khỏi ngay.",
+        "luu_y": "Có vị độc hoặc mạnh (theo sách hoặc dược điển): chỉ dùng khi có thầy thuốc chỉ định, không tự dùng.",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 117,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302023",
+        "ten": "Nục huyết (chảy máu cam) - phương 23",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Hạt cải bẹ trắng"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Hạt cải bẹ trắng tán bột hòa với nước đắp trên xoáy thượng và trước mỏ ác khỏi ngay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 117,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302024",
+        "ten": "Nục huyết (chảy máu cam) - phương 24",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Củ cải củ"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Củ cải củ giã lấy nước cốt nửa chén cho vào ít rượu mà uống và cũng lấy nước đó nhỏ vào mũi rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 117,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302025",
+        "ten": "Nục huyết (chảy máu cam) - phương 25",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Ngó sen"
+        ],
+        "vi_thuoc_id": [
+          "TDN192"
+        ],
+        "cach_dung": "Ngó sen giã vắt lấy nước uống và nhỏ vào lỗ mũi khỏi ngay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 117,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302026",
+        "ten": "Nục huyết (chảy máu cam) - phương 26",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Gừng khô"
+        ],
+        "vi_thuoc_id": [
+          "TDN115"
+        ],
+        "cach_dung": "Gừng khô vót nhọn, nướng vàng nhét vào lỗ mũi khỏi ngay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 117,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302027",
+        "ten": "Nục huyết (chảy máu cam) - phương 27",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Lá trắc bá",
+          "Hoa thạch lựu khô"
+        ],
+        "vi_thuoc_id": [
+          "TDN165"
+        ],
+        "cach_dung": "Lá trắc bá, Hoa thạch lựu khô. Đều tán nhỏ bột thổi vào, hoặc dùng sống giã nát nhét vào mũi khỏi ngay.",
+        "luu_y": "Có vị độc hoặc mạnh (theo sách hoặc dược điển): chỉ dùng khi có thầy thuốc chỉ định, không tự dùng.",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 117,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302028",
+        "ten": "Nục huyết (chảy máu cam) - phương 28",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Hoa hòe",
+          "Mai mực"
+        ],
+        "vi_thuoc_id": [
+          "TDN312"
+        ],
+        "cach_dung": "Hoa hòe, Mai mực 2 vị đều nhau, nửa sao nửa sống, tán bột thổi vào mũi khỏi ngay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 117,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302029",
+        "ten": "Nục huyết (chảy máu cam) - phương 29",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Quả dành dành"
+        ],
+        "vi_thuoc_id": [
+          "TDN229"
+        ],
+        "cach_dung": "Quả dành dành đốt thành tro, tán bột thổi vào mũi, đã kinh nghiệm.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 117,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302030",
+        "ten": "Nục huyết (chảy máu cam) - phương 30",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Vảy cá chép"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Vảy cá chép sao đen, tán bột, mỗi lần uống 2 đồng với nước lạnh thì khỏi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 117,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302031",
+        "ten": "Nục huyết (chảy máu cam) - phương 31",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Tóc rối"
+        ],
+        "vi_thuoc_id": [
+          "TDN494"
+        ],
+        "cach_dung": "Tóc rối đốt tán bột hòa với nước 1 đồng mà uống, lại lấy tro tóc thổi vào mũi khỏi ngay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 117,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302032",
+        "ten": "Nục huyết (chảy máu cam) - phương 32",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không ngớt.",
+        "thanh_phan": [
+          "Nước mới múc"
+        ],
+        "vi_thuoc_id": [
+          "TDN455"
+        ],
+        "cach_dung": "Nước mới múc 1 chén, mũi bên trái chảy máu thì rửa chân bên trái, mũi bên phải chảy máu thì rửa chân bên phải, đã chữa khỏi nhiều người.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 117,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302033",
+        "ten": "Nục huyết (chảy máu cam) - phương 33",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam không thuốc gì chữa khỏi.",
+        "thanh_phan": [
+          "Mạch môn",
+          "mật"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Mạch môn (bỏ lõi) 4 lạng, tẩm nước rồi giã nhỏ vắt lấy nước cốt, chế nửa chung mật vào cho uống, là khỏi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 117,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302034",
+        "ten": "Nục huyết (chảy máu cam) - phương 34",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam vì nhiệt quá.",
+        "thanh_phan": [
+          "Rễ hoa hiên",
+          "mật ong"
+        ],
+        "vi_thuoc_id": [
+          "TDN242"
+        ],
+        "cach_dung": "Rễ hoa hiên (Kim châm) giã vắt lấy nước cốt 1 bát, chế mật ong vào cho uống, rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 117,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302035",
+        "ten": "Nục huyết (chảy máu cam) - phương 35",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu cam vì nhiệt quá.",
+        "thanh_phan": [
+          "Muội nồi",
+          "Lọ nồi",
+          "Hoa hòe",
+          "rễ tranh"
+        ],
+        "vi_thuoc_id": [
+          "TDN470"
+        ],
+        "cach_dung": "Muội nồi tán nhỏ, liều dùng 2 đồng cân, uống với nước cháo nếp. Hoặc dùng Lọ nồi 5 đồng cân, Hoa hòe 2 lạng tán nhỏ, liều dùng 2 đồng cân uống với nước rễ tranh càng hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 117,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0302036",
+        "ten": "Nục huyết (chảy máu cam) - phương 36",
+        "benh_id": "BLN0302",
+        "muc_benh": "Nục huyết (chảy máu cam)",
+        "chu_tri": "Kinh trị chảy máu mũi đêm ngày không dứt, máu chảy thành vũng.",
+        "thanh_phan": [
+          "Cỏ nhọ nồi"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Cỏ nhọ nồi (Cỏ mực) Giã nát đắp giữa mỏ ác và trên trán là khỏi ngay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 117,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0303001",
+        "ten": "Lạc huyết - phương 1",
+        "benh_id": "BLN0303",
+        "muc_benh": "Lạc huyết",
+        "chu_tri": "Kinh trị phổi rách khạc ra máu.",
+        "thanh_phan": [
+          "Hương phụ mễ"
+        ],
+        "vi_thuoc_id": [
+          "TDN013"
+        ],
+        "cach_dung": "Hương phụ mễ tán bột mỗi lần uống 1 đồng với nước cơm.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 117,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0303002",
+        "ten": "Lạc huyết - phương 2",
+        "benh_id": "BLN0303",
+        "muc_benh": "Lạc huyết",
+        "chu_tri": "Kinh trị phổi nóng khạc ra máu.",
+        "thanh_phan": [
+          "Thanh đại",
+          "Hạnh nhân",
+          "Mẫu lệ",
+          "sáp vàng",
+          "mít hồng"
+        ],
+        "vi_thuoc_id": [
+          "TDN045",
+          "TDN324"
+        ],
+        "cach_dung": "Thanh đại 1 lạng, Hạnh nhân 1 lạng (trộn với bột Mẫu lệ sao qua). Hai vị đều tán bột, lấy sáp vàng nấu chảy hòa trộn làm thành 30 cái bánh, mỗi lần dùng một bánh, lấy nửa quả mít hồng kẹp lại, ngoài bọc giấy nướng thơm, cắn ăn với cháo, mỗi ngày 3 lần rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 117,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0303003",
+        "ten": "Lạc huyết - phương 3",
+        "benh_id": "BLN0303",
+        "muc_benh": "Lạc huyết",
+        "chu_tri": "Kinh trị phổi bị tổn thương, khạc ra máu.",
+        "thanh_phan": [
+          "Ý dĩ",
+          "phổi heo"
+        ],
+        "vi_thuoc_id": [
+          "TDN091",
+          "TDN396"
+        ],
+        "cach_dung": "Ý dĩ tán bột, lấy phổi heo luộc chín, khi đói xắt lát mỏng, chấm bột ý dĩ ăn đến khỏi thì thôi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 118,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0303004",
+        "ten": "Lạc huyết - phương 4",
+        "benh_id": "BLN0303",
+        "muc_benh": "Lạc huyết",
+        "chu_tri": "Kinh trị phổi bị tổn thương, khạc ra máu.",
+        "thanh_phan": [
+          "Lá sen"
+        ],
+        "vi_thuoc_id": [
+          "TDN195"
+        ],
+        "cach_dung": "Lá sen sấy khô tán bột, mỗi ngày uống 2 đồng với nước cơm, ngày uống 2 lần đến khỏi thì thôi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 118,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0303005",
+        "ten": "Lạc huyết - phương 5",
+        "benh_id": "BLN0303",
+        "muc_benh": "Lạc huyết",
+        "chu_tri": "Kinh trị phổi bị tổn thương, khạc ra máu.",
+        "thanh_phan": [
+          "Lá sen tàn",
+          "Bồ hoàng",
+          "Rễ tranh",
+          "rễ dâu"
+        ],
+        "vi_thuoc_id": [
+          "TDN081"
+        ],
+        "cach_dung": "Lá sen tàn, Bồ hoàng, Rễ tranh đều đã qua mùa sương, phân lạng đều nhau. Tán bột, mỗi lần uống hai đồng cân, lấy vỏ trắng rễ dâu sắc nước làm thang mà uống.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 118,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0303006",
+        "ten": "Lạc huyết - phương 6",
+        "benh_id": "BLN0303",
+        "muc_benh": "Lạc huyết",
+        "chu_tri": "Kinh trị phổi bị tổn thương, khạc ra máu.",
+        "thanh_phan": [
+          "Hoa hòe"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Hoa hòe sao tán bột, mỗi lần uống 3 đồng với nước cháo nếp, rồi nằm ngửa một chốc là lành.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 118,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0303007",
+        "ten": "Lạc huyết - phương 7",
+        "benh_id": "BLN0303",
+        "muc_benh": "Lạc huyết",
+        "chu_tri": "Kinh trị thổ ra huyết và khạc ra huyết.",
+        "thanh_phan": [
+          "Nhọ nồi"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Nhọ nồi (cạo dưới đít chảo) sao qua, tán bột mỗi lần uống 2 đồng với nước mới múc uống luôn 3 đồng là khỏi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 118,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0303008",
+        "ten": "Lạc huyết - phương 8",
+        "benh_id": "BLN0303",
+        "muc_benh": "Lạc huyết",
+        "chu_tri": "Truyền trị thượng tiêu có nhiệt, khạc ra máu hoặc ra đờm có máu, buồn phiền táo khát.",
+        "thanh_phan": [
+          "Đậu đen",
+          "Tử tô",
+          "Ô mai",
+          "Nước",
+          "gừng"
+        ],
+        "vi_thuoc_id": [
+          "TDN092",
+          "TDN152",
+          "TDN115"
+        ],
+        "cach_dung": "Đậu đen 3 vốc, Tử tô cành và lá một nắm, Ô mai 2 quả, Nước 1 bát. Nấu chín hòa vào 1 muỗng nước gừng sau khi ăn sẽ uống dần dần.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 118,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0303009",
+        "ten": "Lạc huyết - phương 9",
+        "benh_id": "BLN0303",
+        "muc_benh": "Lạc huyết",
+        "chu_tri": "Truyền trị thượng tiêu có nhiệt, khạc ra máu hoặc ra đờm có máu, buồn phiền táo khát.",
+        "thanh_phan": [
+          "Bồ hoàng sống",
+          "Lá sen khô",
+          "vỏ trắng rễ dâu"
+        ],
+        "vi_thuoc_id": [
+          "TDN081",
+          "TDN195"
+        ],
+        "cach_dung": "Bồ hoàng sống, Lá sen khô. Hai vị đều bằng nhau, tán bột, mỗi lần uống 2 -3 đồng, sắc nước vỏ trắng rễ dâu làm thang mà uống vào sau khi ăn.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 118,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0304001",
+        "ten": "Thóa huyết - phương 1",
+        "benh_id": "BLN0304",
+        "muc_benh": "Thóa huyết",
+        "chu_tri": "Kinh trị ho nhổ ra máu, mệt gầy nóng âm ỉ trong xương, cứ tối đến thì nóng.",
+        "thanh_phan": [
+          "Nước địa hoàng sống"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Nước địa hoàng sống 3 chung, nấu cháo chín rồi cho nước địa hoàng và hòa đều ăn vào khi đói rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 118,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0304002",
+        "ten": "Thóa huyết - phương 2",
+        "benh_id": "BLN0304",
+        "muc_benh": "Thóa huyết",
+        "chu_tri": "Kinh trị nhổ ra máu.",
+        "thanh_phan": [
+          "Hoa hòe"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Hoa hòe sao tán bột, mỗi lần uống 3 đồng với nước cháo nếp, nằm ngửa một chốc là khỏi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 118,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0304003",
+        "ten": "Thóa huyết - phương 3",
+        "benh_id": "BLN0304",
+        "muc_benh": "Thóa huyết",
+        "chu_tri": "Truyền trị nhổ ra máu, ho ra máu, mửa ra máu đều dùng được cả.",
+        "thanh_phan": [
+          "Quả dành dành",
+          "Hoa hòe",
+          "củ sắn dây"
+        ],
+        "vi_thuoc_id": [
+          "TDN229",
+          "TDN072"
+        ],
+        "cach_dung": "Quả dành dành bỏ vỏ, Hoa hòe, củ sắn dây. Các vị đều bằng nhau tán bột, mỗi lần uống 3 đồng, dùng nước mới múc bỏ vào ít muối mà uống sau khi ăn.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 118,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305001",
+        "ten": "Tiện huyết - phương 1",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Truyền trị đi ngoài ra máu (trường phong hay tạng độc) đã lâu hay mới phát.",
+        "thanh_phan": [
+          "Lá đơn tía"
+        ],
+        "vi_thuoc_id": [
+          "TDNL01"
+        ],
+        "cach_dung": "Lá đơn tía, (Đơn mặt trời) 1 nắm rửa sạch, đổ nước sắc đặc, uống vào khi đói, bệnh nặng cũng chỉ uống 3 lần là khỏi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 119,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305002",
+        "ten": "Tiện huyết - phương 2",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Truyền trị đi ngoài ra máu (trường phong hay tạng độc) đã lâu hay mới phát.",
+        "thanh_phan": [
+          "Cỏ seo gà",
+          "Gương sen",
+          "Vỏ cây cải",
+          "Tinh tre",
+          "Hồng hoa",
+          "Vỏ bưởi",
+          "Cỏ bấc",
+          "Mộc thông",
+          "Hoàng cầm",
+          "Mật ong"
+        ],
+        "vi_thuoc_id": [
+          "TDN194",
+          "TDN239",
+          "TDN172",
+          "TDN031",
+          "TDN079",
+          "TDN242"
+        ],
+        "cach_dung": "Cỏ seo gà, Gương sen, Vỏ cây cải, Tinh tre, Hồng hoa đều 3 phần: Vỏ bưởi (bỏ phần trắng) 2 phần, Cỏ bấc 1 phần Mộc thông 1 phần, Hoàng cầm 5 phần, đều thái nhỏ rồi sắc bỏ bã, hòa nửa chén Mật ong vào uống khi đói rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 119,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305003",
+        "ten": "Tiện huyết - phương 3",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Truyền trị đi ngoài ra máu (trường phong hay tạng độc) đã lâu hay mới phát.",
+        "thanh_phan": [
+          "Lá ngải cứu",
+          "Đậu đen",
+          "Nước",
+          "gừng"
+        ],
+        "vi_thuoc_id": [
+          "TDN023",
+          "TDN092",
+          "TDN115"
+        ],
+        "cach_dung": "Lá ngải cứu 1 nắm, Đậu đen 100 hột, Nước 1 bát. Sắc còn nửa, dùng nửa chén nước cốt gừng hòa vào mà uống.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 119,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305004",
+        "ten": "Tiện huyết - phương 4",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong hạ huyết.",
+        "thanh_phan": [
+          "Quả cà già"
+        ],
+        "vi_thuoc_id": [
+          "TDN137"
+        ],
+        "cach_dung": "Quả cà già cả tai (đã qua mùa sương), đốt tồn tính tán bột, mỗi lần uống 2 đồng với rượu vào khi đói là khỏi.",
+        "luu_y": "Có vị độc hoặc mạnh (theo sách hoặc dược điển): chỉ dùng khi có thầy thuốc chỉ định, không tự dùng.",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 119,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305005",
+        "ten": "Tiện huyết - phương 5",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong hạ huyết.",
+        "thanh_phan": [
+          "Mướp",
+          "hoa hòe"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Mướp 1 quả đã qua mùa sương và đã già, hái đốt tồn tính, tán bột, mỗi lần uống 2 đồng với rượu vào khi đói, hoặc gia nửa phần hoa hòe cùng sao, tán bột uống với nước cơm, bệnh đã nguy lắm vẫn cứu được.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 119,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305006",
+        "ten": "Tiện huyết - phương 6",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong hạ huyết.",
+        "thanh_phan": [
+          "Thạch xương bồ",
+          "Hoa hòe"
+        ],
+        "vi_thuoc_id": [
+          "TDN080"
+        ],
+        "cach_dung": "Thạch xương bồ (tẩm nước vo gạo), Hoa hòe (sao) 2 vị đều nhau. Tán bột, mỗi lần uống 2 - 3 đồng với nước cơm vào khi đói.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 119,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305007",
+        "ten": "Tiện huyết - phương 7",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong hạ huyết.",
+        "thanh_phan": [
+          "Hột bồ kết",
+          "Hoa hòe",
+          "Gạo trần mễ"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Hột bồ kết, Hoa hòe đều 1 phần. Sao chung với lúa sớm, bỏ lúa lấy 2 vị tán bột, mỗi lần uống 1 đồng, sắc Gạo trần mễ làm thang mà uống rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 119,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305008",
+        "ten": "Tiện huyết - phương 8",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong hạ huyết.",
+        "thanh_phan": [
+          "Chỉ xác",
+          "Xương ống chân dê"
+        ],
+        "vi_thuoc_id": [
+          "TDN227"
+        ],
+        "cach_dung": "Chỉ xác đốt tồn tính, Xương ống chân dê đốt thành than tro 3 đồng. Đều tán bột. Đến canh năm (mờ sáng) khi đói lòng uống với nước cơm, độ nửa giờ sau lại uống nữa. Phương này không kể bệnh đã lâu ngày mới phát, uống vào một ngày thì thấy công hiệu.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 119,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305009",
+        "ten": "Tiện huyết - phương 9",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong hạ huyết.",
+        "thanh_phan": [
+          "Hạt dành dành",
+          "hồ tiêu"
+        ],
+        "vi_thuoc_id": [
+          "TDN229",
+          "TDN186"
+        ],
+        "cach_dung": "Hạt dành dành sao đen một vốc tán bột mỗi lần uống một đồng, với nước. Có phương gia hồ tiêu 5 hột, khuấy hồ làm viên bằng hạt ngô đồng, mỗi lần uống 20 viên.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 119,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305010",
+        "ten": "Tiện huyết - phương 10",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong hạ huyết.",
+        "thanh_phan": [
+          "Vỏ cây vải"
+        ],
+        "vi_thuoc_id": [
+          "TDN175"
+        ],
+        "cach_dung": "Vỏ cây vải cạo bỏ vỏ ngoài xắt nhỏ, sắc uống vào khi đói.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 119,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305011",
+        "ten": "Tiện huyết - phương 11",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong hạ huyết.",
+        "thanh_phan": [
+          "Củ nghệ",
+          "Hoa hòe",
+          "đậu đen"
+        ],
+        "vi_thuoc_id": [
+          "TDN092"
+        ],
+        "cach_dung": "Củ nghệ xắt lát sấy khô 1 phần. Hoa hòe sao 2 phần. Cùng tán bột, mỗi lần uống 2 đồng, dùng đậu đen nấu lên làm thang, ngày uống 2 lần thì lành.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 119,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305012",
+        "ten": "Tiện huyết - phương 12",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong hạ huyết.",
+        "thanh_phan": [
+          "Đậu đen xanh lòng",
+          "Bồ kết",
+          "gạo trần mễ"
+        ],
+        "vi_thuoc_id": [
+          "TDN216"
+        ],
+        "cach_dung": "Đậu đen xanh lòng dùng Bồ kết sắc lấy nước mà tẩm một chốc, rồi đem đậu sao vàng, xát bỏ vỏ tán nhỏ, rán mỡ heo luyện làm viên bằng hạt ngô đồng, mỗi lần uống 30 viên với nước gạo trần mễ, rất hay.",
+        "luu_y": "Có vị độc hoặc mạnh (theo sách hoặc dược điển): chỉ dùng khi có thầy thuốc chỉ định, không tự dùng.",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 119,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305013",
+        "ten": "Tiện huyết - phương 13",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong hạ huyết.",
+        "thanh_phan": [
+          "Hoa kinh giới",
+          "Hoa hòe",
+          "Bạc hà",
+          "Thanh bì",
+          "Trắc bá diệp",
+          "Chỉ xác",
+          "Tằm vôi",
+          "Ô mai nhục"
+        ],
+        "vi_thuoc_id": [
+          "TDN021",
+          "TDN168",
+          "TDN227"
+        ],
+        "cach_dung": "Hoa kinh giới, Hoa hòe sao đỏ đều bằng nhau. Tán nhỏ, mỗi lần uống 3 đồng với nước trà hay sắc nước Bạc hà, lành ngay. Có phương gia thêm Thanh bì có phương gia thêm Trắc bá diệp sấy khô, Chỉ xác bỏ ruột sao, các vị bằng nhau, Tằm vôi bỏ đầu, chân 2 phần, Ô mai nhục 1 phần. Tán bột khuấy hồ làm viên bằng hột ngô đồng, mỗi lần uống 20 viên với nước cơm vào lúc đói, rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 119,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305014",
+        "ten": "Tiện huyết - phương 14",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong đi cầu ra máu hàng tuần không thôi.",
+        "thanh_phan": [
+          "Củ cải",
+          "giấm"
+        ],
+        "vi_thuoc_id": [
+          "TDN101"
+        ],
+        "cach_dung": "Củ cải thứ lớn dùng 2, 3 củ để luôn cả tàu lá xanh, lấy nước giếng bỏ vào nồi nấu chín nhừ, hòa với giấm lạt, ăn cho phải sức vào khi đói, rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 119,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305015",
+        "ten": "Tiện huyết - phương 15",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong đi cầu ra máu hàng tuần không thôi.",
+        "thanh_phan": [
+          "Quả roi"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Quả roi (Yến đào tử) vỏ vỏ lấy nhân, dùng nước cơm mài đặc mà uống rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 119,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305016",
+        "ten": "Tiện huyết - phương 16",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong đi cầu ra máu hàng tuần không thôi.",
+        "thanh_phan": [
+          "Vỏ củ cải",
+          "Lá sen",
+          "Bông nàng"
+        ],
+        "vi_thuoc_id": [
+          "TDN195"
+        ],
+        "cach_dung": "Vỏ củ cải, Lá sen, Bông nàng tươi cùng đốt tồn tính. Các vị đều nhau tán bột, mỗi lần uống một đồng với nước cơm rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 119,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305017",
+        "ten": "Tiện huyết - phương 17",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong đi cầu ra máu hàng tuần không thôi.",
+        "thanh_phan": [
+          "Củ tỏi",
+          "Hoàng liên"
+        ],
+        "vi_thuoc_id": [
+          "TDN109"
+        ],
+        "cach_dung": "Củ tỏi một nướng chín, Hoàng liên tán bột. Trộn đều làm viên bằng hột ngô đồng, mỗi lần uống 30 viên với nước cơm khi đói rất hay.",
+        "luu_y": "Có vị độc hoặc mạnh (theo sách hoặc dược điển): chỉ dùng khi có thầy thuốc chỉ định, không tự dùng.",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 119,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305018",
+        "ten": "Tiện huyết - phương 18",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong đi cầu ra máu hàng tuần không thôi.",
+        "thanh_phan": [
+          "Bao tử heo",
+          "Hoa hòe",
+          "giấm",
+          "Rượu ngon"
+        ],
+        "vi_thuoc_id": [
+          "TDN101"
+        ],
+        "cach_dung": "Bao tử heo (dạ dày lợn), rửa sạch 1 cái, Hoa hòe (sao tán bột). Bỏ vào trong bao tử lấy dây buộc chặt, dùng giấm tốt, Rượu ngon và nước cùng đổ vào đun nhỏ lửa, nấu chín nhừ đem ra nghiền nhỏ làm viên bằng hột ngô đồng, mỗi lần uống 50 viên - 60 viên với rượu hay nước cơm vào lúc đói.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 120,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305019",
+        "ten": "Tiện huyết - phương 19",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong đi cầu ra máu hàng tuần không thôi.",
+        "thanh_phan": [
+          "Chỉ xác",
+          "Da nhím",
+          "Tóc rối",
+          "Quả hòe",
+          "rễ tranh"
+        ],
+        "vi_thuoc_id": [
+          "TDN227",
+          "TDN494"
+        ],
+        "cach_dung": "Chỉ xác bỏ ruột 2 lạng, Da nhím, Tóc rối, Quả hòe, đều 1 lạng. Đốt thành tro tán bột, mỗi lần uống 2 đồng cân, sắc nước rễ tranh mà uống vào lúc đói.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 120,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305020",
+        "ten": "Tiện huyết - phương 20",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong đi cầu ra máu hàng tuần không thôi.",
+        "thanh_phan": [
+          "Mực nang",
+          "Mộc tặc"
+        ],
+        "vi_thuoc_id": [
+          "TDN034"
+        ],
+        "cach_dung": "Mực nang (Mai mực) nướng vàng tán bột, mỗi lần uống 1, 2 đồng, sắc nước Mộc tặc mà uống rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 120,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305021",
+        "ten": "Tiện huyết - phương 21",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong đi cầu ra máu hàng tuần không thôi.",
+        "thanh_phan": [
+          "Nam tinh"
+        ],
+        "vi_thuoc_id": [
+          "TDN052"
+        ],
+        "cach_dung": "Nam tinh cùng vôi đá, sao cháy vàng, bỏ vôi lấy Nam tinh tán bột, dùng rượu khuấy hồ làm viên bằng hột ngô đồng, mỗi lần uống 20 viên với rượu nhạt là lành.",
+        "luu_y": "Có vị độc hoặc mạnh (theo sách hoặc dược điển): chỉ dùng khi có thầy thuốc chỉ định, không tự dùng.",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 120,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305022",
+        "ten": "Tiện huyết - phương 22",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong đi cầu ra máu hàng tuần không thôi.",
+        "thanh_phan": [
+          "Cốt toái bổ"
+        ],
+        "vi_thuoc_id": [
+          "TDN059"
+        ],
+        "cach_dung": "Cốt toái bổ 5 đồng tồn tính, uống với rượu hay nước cơm vào lúc đói.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 120,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305023",
+        "ten": "Tiện huyết - phương 23",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng tạng độc ra máu không ngớt.",
+        "thanh_phan": [
+          "Hà thủ ô"
+        ],
+        "vi_thuoc_id": [
+          "TDN075"
+        ],
+        "cach_dung": "Hà thủ ô 2 lạng, kỵ sắt, tán bột, mỗi lần uống 2 đồng với nước cơm, uống trước khi ăn.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 120,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305024",
+        "ten": "Tiện huyết - phương 24",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng tạng độc ra máu không ngớt.",
+        "thanh_phan": [
+          "Hạt bìm bìm",
+          "Bồ kết"
+        ],
+        "vi_thuoc_id": [
+          "TDN069",
+          "TDN216"
+        ],
+        "cach_dung": "Hạt bìm bìm, 2 lạng rưỡi, Bồ kết 1 lạng rưỡi. Cùng ngâm nước 3 ngày, bỏ bồ kết, dùng rượu nửa cân nấu cạn rượu, sấy khô tán bột, luyện mật làm viên bằng hột ngô đồng. mỗi lần uống 7 viên với rượu vào lúc đói, trong ngày uống thật nhiều, đi ra vật vàng cũng không can gì. Bệnh bớt rồi uống 5 viên với nước cơm.",
+        "luu_y": "Có vị độc hoặc mạnh (theo sách hoặc dược điển): chỉ dùng khi có thầy thuốc chỉ định, không tự dùng.",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 120,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305025",
+        "ten": "Tiện huyết - phương 25",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng tạng độc ra máu không ngớt.",
+        "thanh_phan": [
+          "Hột trám"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Hột trám (cà na) đốt tán bột, mỗi lần uống 2 đồng với nước cơm vào khi đói thì khỏi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 120,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305026",
+        "ten": "Tiện huyết - phương 26",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng tạng độc ra máu không ngớt.",
+        "thanh_phan": [
+          "Nấm cây hòe",
+          "Sơn khô"
+        ],
+        "vi_thuoc_id": [
+          "TDN211"
+        ],
+        "cach_dung": "Nấm cây hòe 2 lạng, Sơn khô 2 lạng, đều tán bột mỗi lần uống 1 đồng với rượu nóng.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 120,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305027",
+        "ten": "Tiện huyết - phương 27",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng tạng độc ra máu không ngớt.",
+        "thanh_phan": [
+          "Muội nồi"
+        ],
+        "vi_thuoc_id": [
+          "TDN470"
+        ],
+        "cach_dung": "Muội nồi 5 đồng, hòa với nước cơm, phơi sương một đêm, sáng mai uống vào khi đói là khỏi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 120,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305028",
+        "ten": "Tiện huyết - phương 28",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị đàn ông đi cầu ra máu.",
+        "thanh_phan": [
+          "Đậu đen"
+        ],
+        "vi_thuoc_id": [
+          "TDN092"
+        ],
+        "cach_dung": "Đậu đen 1 thăng sao cháy tán bột, ngâm rượu nóng lọc bã cho uống rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 120,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305029",
+        "ten": "Tiện huyết - phương 29",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị đại tiện ra máu vài thăng.",
+        "thanh_phan": [
+          "Hoàng bá",
+          "lòng trắng trứng gà"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Hoàng bá 1 lạng, bỏ vỏ, dùng lòng trắng trứng gà bôi vào mà nướng, tán bột, hòa nước làm viên bằng hột đậu xanh, mỗi lần uống 7 viên với rượu hết ngay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 120,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305030",
+        "ten": "Tiện huyết - phương 30",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị đại tiện ra máu vài thăng.",
+        "thanh_phan": [
+          "Lá trắc bá"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Lá trắc bá tùy 4 mùa mà hái. Bệnh về mùa xuân thì hái lá hướng đông, bệnh mùa hè thì hái lá hướng nam, bệnh mùa thu hái lá hướng tây, bệnh mùa đông thì hái lá hướng bắc, đốt tán bột mà uống rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 120,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305031",
+        "ten": "Tiện huyết - phương 31",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị đại tiện ra máu khi bệnh lành, nguyên khí trong mình suy, lưng gối nặng nề yếu sức.",
+        "thanh_phan": [
+          "Tầm gửi cây dâu"
+        ],
+        "vi_thuoc_id": [
+          "TDN235"
+        ],
+        "cach_dung": "Tầm gửi cây dâu tán bột, mỗi lần uống 1 đồng với nước sôi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 120,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305032",
+        "ten": "Tiện huyết - phương 32",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị đại tiện ra máu do di truyền.",
+        "thanh_phan": [
+          "Sa nhân"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Sa nhân, tán bột, sắc 2 đồng với nước cơm mà uống mãi đến lành thì thôi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 120,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305033",
+        "ten": "Tiện huyết - phương 33",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị đại tiện phân ra trước rồi máu ra sau.",
+        "thanh_phan": [
+          "Lá ngải cứu",
+          "gừng sống",
+          "Đậu đen"
+        ],
+        "vi_thuoc_id": [
+          "TDN023",
+          "TDN115",
+          "TDN092"
+        ],
+        "cach_dung": "Lá ngải cứu 1 nắm gừng sống 1 củ nhỏ. Xắt lát, đổ nước sắc đặc, uống 3 chung là lành hoặc gia thêm Đậu đen 1 vốc.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 120,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305034",
+        "ten": "Tiện huyết - phương 34",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị đại tiện phân ra trước rồi máu ra sau.",
+        "thanh_phan": [
+          "nốt sù sì cây dâu to"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Cạo lấy nốt sù sì cây dâu to đổ nước sắc uống.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 120,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305035",
+        "ten": "Tiện huyết - phương 35",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị uống rượu nhiều sinh ra đi ngoài ra máu.",
+        "thanh_phan": [
+          "Thanh cao"
+        ],
+        "vi_thuoc_id": [
+          "TDN024"
+        ],
+        "cach_dung": "Thanh cao dùng lá thì bỏ cuộng, dùng gọng thì bỏ lá, sấy khô tán bột, mỗi lần uống 2, 3 đồng, máu ra trước phân thì thang với nước lạnh, máu ra sau phân thì thang với rượu, rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 120,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305036",
+        "ten": "Tiện huyết - phương 36",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị độc rượu đi ngoài ra máu hoặc đi lỵ.",
+        "thanh_phan": [
+          "Lá trắc bá non",
+          "Hoa hòe"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Lá trắc bá non (9 lần đồ 9 lần phơi) 2 lạng, Hoa hòe lâu năm, sao đen 1 lạng. Đều tán bột luyện mật làm viên bằng hột ngô đồng, mỗi lần uống 40 viên với rượu ấm vào lúc đói rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 121,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305037",
+        "ten": "Tiện huyết - phương 37",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị độc rượu đi ngoài ra máu hoặc đi lỵ.",
+        "thanh_phan": [
+          "Lá trắc bá",
+          "Hoa hòe",
+          "Bẹ móc"
+        ],
+        "vi_thuoc_id": [
+          "TDN222"
+        ],
+        "cach_dung": "Lá trắc bá, Hoa hòe đều sao, Bẹ móc đốt thành than. Các vị đều nhau, tán bột, mỗi lần uống 1 đồng cân với nước cơm khi đói.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 121,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305038",
+        "ten": "Tiện huyết - phương 38",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị độc rượu đi ngoài ra máu hoặc đi lỵ.",
+        "thanh_phan": [
+          "Hạt dành dành"
+        ],
+        "vi_thuoc_id": [
+          "TDN229"
+        ],
+        "cach_dung": "Hạt dành dành sấy khô tán bột, mỗi lần uống 1 đồng với nước mới múc, rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 121,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305039",
+        "ten": "Tiện huyết - phương 39",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị độc rượu đi ngoài ra máu hoặc đi lỵ.",
+        "thanh_phan": [
+          "Quả hòe",
+          "Hột dành dành"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Quả hòe 1 lạng, nửa sống nửa sao. Hột dành dành 5 đồng. Đều sao tán bột, mỗi lần uống 2 đồng với nước mới múc vào khi đói.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 121,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305040",
+        "ten": "Tiện huyết - phương 40",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị độc rượu đi ngoài ra máu hoặc đi lỵ.",
+        "thanh_phan": [
+          "Gương sen",
+          "Chỉ xác"
+        ],
+        "vi_thuoc_id": [
+          "TDN194",
+          "TDN227"
+        ],
+        "cach_dung": "Theo phương trên bỏ Hột dành dành gia Gương sen, Chỉ xác đều sao, uống với nước cơm.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 121,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305041",
+        "ten": "Tiện huyết - phương 41",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị vì nhiều độc mà ra máu, vì ăn đồ nóng mà ra máu.",
+        "thanh_phan": [
+          "Đậu đỏ"
+        ],
+        "vi_thuoc_id": [
+          "TDN093"
+        ],
+        "cach_dung": "Đậu đỏ tán bột, mỗi lần uống 2 đồng với nước lã.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 121,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305042",
+        "ten": "Tiện huyết - phương 42",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị vì nhiều độc mà ra máu, vì ăn đồ nóng mà ra máu.",
+        "thanh_phan": [
+          "Củ sắn dây",
+          "Ngó sen"
+        ],
+        "vi_thuoc_id": [
+          "TDN072",
+          "TDN192"
+        ],
+        "cach_dung": "Củ sắn dây, Ngó sen đều bằng nhau. Đều giã sống vắt lấy nước hai thăng uống rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 121,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305043",
+        "ten": "Tiện huyết - phương 43",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị đại tiện ra máu và vì độc rượu sinh lỵ hay đi lâu ngày.",
+        "thanh_phan": [
+          "Ô mai",
+          "giấm"
+        ],
+        "vi_thuoc_id": [
+          "TDN152",
+          "TDN101"
+        ],
+        "cach_dung": "Ô mai 3 lạng đốt tồn tính, tán bột lấy giấm khuấy hồ làm viên bằng hột ngô đồng, mỗi lần uống 20 viên với nước cơm vào khi đói, mỗi ngày uống 3 lần thì hết.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 121,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305044",
+        "ten": "Tiện huyết - phương 44",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong chứng uống rượu sinh lỵ và chứng loét ruột sinh lỵ ra máu.",
+        "thanh_phan": [
+          "Quán chúng"
+        ],
+        "vi_thuoc_id": [
+          "TDN001"
+        ],
+        "cach_dung": "Quán chúng, bỏ lông, xắt nhỏ, sấy khô tán bột, mỗi lần uống 2 đồng với nước cơm vào lúc đói.",
+        "luu_y": "Có vị độc hoặc mạnh (theo sách hoặc dược điển): chỉ dùng khi có thầy thuốc chỉ định, không tự dùng.",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 121,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305045",
+        "ten": "Tiện huyết - phương 45",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Kinh trị chứng trường phong chứng uống rượu sinh lỵ và chứng loét ruột sinh lỵ ra máu.",
+        "thanh_phan": [
+          "Quán chúng",
+          "Xạ hương"
+        ],
+        "vi_thuoc_id": [
+          "TDN001",
+          "TDN433"
+        ],
+        "cach_dung": "Quán chúng đốt tồn tính, để cho tiết hết hỏa độc, tán bột, gia vào một ít Xạ hương uống với nước cơm.",
+        "luu_y": "Có vị độc hoặc mạnh (theo sách hoặc dược điển): chỉ dùng khi có thầy thuốc chỉ định, không tự dùng. Có vị từ động vật hoang dã: nhiều loài được pháp luật bảo vệ, cấm săn bắt, mua bán.",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 121,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0305046",
+        "ten": "Tiện huyết - phương 46",
+        "benh_id": "BLN0305",
+        "muc_benh": "Tiện huyết",
+        "chu_tri": "Truyền trị trẻ con đại tiện ra máu.",
+        "thanh_phan": [
+          "Rễ cây mơ"
+        ],
+        "vi_thuoc_id": [
+          "TDNL31"
+        ],
+        "cach_dung": "Rễ cây mơ cạo vỏ ngoài, rửa sạch, đập nát, nước một bát sắc còn nửa uống vào lúc đói là khỏi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 121,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0306001",
+        "ten": "Niệu huyết - phương 1",
+        "benh_id": "BLN0306",
+        "muc_benh": "Niệu huyết",
+        "chu_tri": "Kinh trị trẻ con đái ra dây máu.",
+        "thanh_phan": [
+          "Đậu sị"
+        ],
+        "vi_thuoc_id": [
+          "TDN098"
+        ],
+        "cach_dung": "Đậu sị 1 nắm, sắc uống vào khi đói, hoặc hòa vào chút rượu càng hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 121,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0306002",
+        "ten": "Niệu huyết - phương 2",
+        "benh_id": "BLN0306",
+        "muc_benh": "Niệu huyết",
+        "chu_tri": "Kinh trị trẻ con đái máu.",
+        "thanh_phan": [
+          "Rễ cây gai"
+        ],
+        "vi_thuoc_id": [
+          "TDN029"
+        ],
+        "cach_dung": "Rễ cây gai rửa sạch, sắc nước thỉnh thoảng uống là khỏi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 121,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0306003",
+        "ten": "Niệu huyết - phương 3",
+        "benh_id": "BLN0306",
+        "muc_benh": "Niệu huyết",
+        "chu_tri": "Kinh trị trẻ con đái máu.",
+        "thanh_phan": [
+          "Long đởm thảo"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Long đởm thảo, 1 nắm, nước 5 thăng, sắc còn nửa, chia uống 5 lần, rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 121,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0306004",
+        "ten": "Niệu huyết - phương 4",
+        "benh_id": "BLN0306",
+        "muc_benh": "Niệu huyết",
+        "chu_tri": "Kinh trị trẻ con đái máu.",
+        "thanh_phan": [
+          "Củ nghệ",
+          "Củ hành bóc trắng",
+          "Nước"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Củ nghệ 1 lạng tán bột, Củ hành bóc trắng 1 nắm, Nước 1 thăng. Sắc còn nửa, uống nóng, ngày 3 lần đã kinh nghiệm.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 121,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0306005",
+        "ten": "Niệu huyết - phương 5",
+        "benh_id": "BLN0306",
+        "muc_benh": "Niệu huyết",
+        "chu_tri": "Kinh trị trẻ con đái máu.",
+        "thanh_phan": [
+          "Hương phụ",
+          "Địa du"
+        ],
+        "vi_thuoc_id": [
+          "TDN013"
+        ],
+        "cach_dung": "Hương phụ 1 lạng, Địa du 1 lạng. Đều sắc riêng, trước uống nước Hương phụ 3, 5 chén, sau uống nước Địa du cho hết, chưa lành lại uống nữa.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 121,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0306006",
+        "ten": "Niệu huyết - phương 6",
+        "benh_id": "BLN0306",
+        "muc_benh": "Niệu huyết",
+        "chu_tri": "Kinh trị trẻ con đái máu.",
+        "thanh_phan": [
+          "Kinh giới",
+          "Sa nhân"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Kinh giới, Sa nhân đều nhau. Tán bột uống 3 đồng với nước cháo nếp, ngày 3 lần uống rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 122,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0306007",
+        "ten": "Niệu huyết - phương 7",
+        "benh_id": "BLN0306",
+        "muc_benh": "Niệu huyết",
+        "chu_tri": "Kinh trị trẻ con đái máu.",
+        "thanh_phan": [
+          "Ích mẫu thảo"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Ích mẫu thảo, giã sống vắt lấy nước uống 1, 2 thăng thì lành.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 122,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0306008",
+        "ten": "Niệu huyết - phương 8",
+        "benh_id": "BLN0306",
+        "muc_benh": "Niệu huyết",
+        "chu_tri": "Kinh trị trẻ con đái máu.",
+        "thanh_phan": [
+          "Mã đề",
+          "Cỏ mực"
+        ],
+        "vi_thuoc_id": [
+          "TDN041"
+        ],
+        "cach_dung": "Mã đề. giã vắt lấy nước 5 chung, uống vào khi đói rất hay. Có phương gia thêm Cỏ mực, phân lạng cũng bằng Cỏ mã đề.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 122,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0306009",
+        "ten": "Niệu huyết - phương 9",
+        "benh_id": "BLN0306",
+        "muc_benh": "Niệu huyết",
+        "chu_tri": "Kinh trị trẻ con đái máu.",
+        "thanh_phan": [
+          "Quả dành dành"
+        ],
+        "vi_thuoc_id": [
+          "TDN229"
+        ],
+        "cach_dung": "Quả dành dành 5 đồng, bỏ vỏ sao đen, một bát nước sắc còn nửa, uống vào lúc đói.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 122,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0306010",
+        "ten": "Niệu huyết - phương 10",
+        "benh_id": "BLN0306",
+        "muc_benh": "Niệu huyết",
+        "chu_tri": "Kinh trị trẻ con đái máu.",
+        "thanh_phan": [
+          "Rễ cây cỏ xước"
+        ],
+        "vi_thuoc_id": [
+          "TDN035"
+        ],
+        "cach_dung": "Rễ cây cỏ xước, Kỵ sắt, bỏ cuống sắc uống vào khi đói hoặc làm trà thường uống rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 122,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0306011",
+        "ten": "Niệu huyết - phương 11",
+        "benh_id": "BLN0306",
+        "muc_benh": "Niệu huyết",
+        "chu_tri": "Kinh trị trẻ con đái máu.",
+        "thanh_phan": [
+          "Bồ hoàng",
+          "Sinh địa"
+        ],
+        "vi_thuoc_id": [
+          "TDN081"
+        ],
+        "cach_dung": "Bồ hoàng, tán bột mỗi lần uống nửa đồng, dùng củ Sinh địa nấu lấy nước mà uống rất hay.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 122,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0306012",
+        "ten": "Niệu huyết - phương 12",
+        "benh_id": "BLN0306",
+        "muc_benh": "Niệu huyết",
+        "chu_tri": "Kinh trị trẻ con đái máu.",
+        "thanh_phan": [
+          "Vừng"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Vừng (Mè) 1 thăng giã nát, lấy nước chảy 2 thăng ngâm một đêm, sáng sớm vắt lấy nước uống thì khỏi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 122,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0306013",
+        "ten": "Niệu huyết - phương 13",
+        "benh_id": "BLN0306",
+        "muc_benh": "Niệu huyết",
+        "chu_tri": "Kinh trị trẻ con đái máu.",
+        "thanh_phan": [
+          "Hành trắng",
+          "Củ nghệ",
+          "Nước"
+        ],
+        "vi_thuoc_id": [
+          "TDN107"
+        ],
+        "cach_dung": "Hành trắng 1 nắm, Củ nghệ 1 lạng, Nước 1 thăng. Sắc lấy quá nửa cho uống nóng, ngày ba lần lành thì thôi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 122,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0306014",
+        "ten": "Niệu huyết - phương 14",
+        "benh_id": "BLN0306",
+        "muc_benh": "Niệu huyết",
+        "chu_tri": "Kinh trị trẻ con đái máu.",
+        "thanh_phan": [
+          "Ô mai"
+        ],
+        "vi_thuoc_id": [
+          "TDN152"
+        ],
+        "cach_dung": "Ô mai đốt tồn tính, tán bột khuấy hồ làm viên bằng hột ngô đồng mỗi lần uống 10 viên với rượu.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 122,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0306015",
+        "ten": "Niệu huyết - phương 15",
+        "benh_id": "BLN0306",
+        "muc_benh": "Niệu huyết",
+        "chu_tri": "Kinh trị trẻ con đái máu.",
+        "thanh_phan": [
+          "Rễ tranh",
+          "gừng sống",
+          "Mật"
+        ],
+        "vi_thuoc_id": [
+          "TDN115"
+        ],
+        "cach_dung": "Rễ tranh 1 nắm, gừng sống 7 lát, Mật 1 muỗng, nước hai bát. Sắc còn một nửa, uống khi đói.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 122,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0306016",
+        "ten": "Niệu huyết - phương 16",
+        "benh_id": "BLN0306",
+        "muc_benh": "Niệu huyết",
+        "chu_tri": "Kinh trị trẻ con đái máu.",
+        "thanh_phan": [
+          "Hoa hòe",
+          "Nghệ",
+          "Đậu sị"
+        ],
+        "vi_thuoc_id": [
+          "TDN098"
+        ],
+        "cach_dung": "Hoa hòe sao vàng, Nghệ nướng chín, đều 1 lạng. Đều tán bột, mỗi lần uống 2 đồng, sắc nước Đậu sị nhạt làm thang.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 122,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0306017",
+        "ten": "Niệu huyết - phương 17",
+        "benh_id": "BLN0306",
+        "muc_benh": "Niệu huyết",
+        "chu_tri": "Kinh trị trẻ con đái máu.",
+        "thanh_phan": [
+          "Ngũ bội tử",
+          "Bạch mai"
+        ],
+        "vi_thuoc_id": [],
+        "cach_dung": "Ngũ bội tử tán bột, dùng nhục Bạch mai (mơ muối) giã nhỏ hòa lẫn vào làm viên bằng hột ngô đồng, mỗi lần uống 50 viên với rượu vào lúc đói.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 122,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0306018",
+        "ten": "Niệu huyết - phương 18",
+        "benh_id": "BLN0306",
+        "muc_benh": "Niệu huyết",
+        "chu_tri": "Kinh trị trẻ con đái máu.",
+        "thanh_phan": [
+          "Tóc rối",
+          "giấm",
+          "móng tay người"
+        ],
+        "vi_thuoc_id": [
+          "TDN494",
+          "TDN101"
+        ],
+        "cach_dung": "Tóc rối đốt thành tro 2 đồng, lấy nước hòa thêm giấm mà uống vào khi đói. Có phương gia thêm móng tay người nửa phần cùng đốt thành tro than.",
+        "luu_y": "Có vị là chất thải hoặc lấy từ cơ thể người/động vật: không khuyến nghị sử dụng.",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 122,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "BTN0306019",
+        "ten": "Niệu huyết - phương 19",
+        "benh_id": "BLN0306",
+        "muc_benh": "Niệu huyết",
+        "chu_tri": "Kinh trị trẻ con đái máu.",
+        "thanh_phan": [
+          "Nhựa cây đào"
+        ],
+        "vi_thuoc_id": [
+          "TDN158"
+        ],
+        "cach_dung": "Nhựa cây đào 1 cục bằng quả táo, nước 1 bát sắc còn nửa uống nóng hết, trẻ con thì chia uống làm ba lần, ngày uống 3 lần, đi tả ra hết sạn đá thì thôi.",
+        "luu_y": "",
+        "nguon_sach": "Tuệ Tĩnh toàn tập - Nam dược thần hiệu, Quyển III (NXB Y học, 2007)",
+        "trang": 122,
+        "verification_status": "pending",
+        "phien_ban": 1
       }
     ]
   }
