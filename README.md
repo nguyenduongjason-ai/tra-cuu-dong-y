@@ -40,6 +40,7 @@ tra-cuu-dong-y/
 │   ├── benh_ly.json        # Bệnh (nguồn gốc dữ liệu)
 │   ├── thao_duoc.json      # Thảo dược
 │   ├── thuc_an.json        # Món ăn
+│   ├── kien_thuc.json      # Kiến thức nền (Task 21A)
 │   ├── app.db              # SQLite (tự tạo khi chạy, đã gitignore)
 │   ├── vector_db/          # ChromaDB (tự tạo khi ingest, đã gitignore)
 │   └── images/             # Hình cây thuốc (Task 21)
@@ -62,11 +63,17 @@ Dữ liệu lồng một cấp, `records` nằm trong dict con. Mỗi bản ghi 
   Mỗi bệnh: `{id, ten, ten_khoa_hoc, trieu_chung[], mo_ta, bai_thuoc_id[],
   nen_an[], nen_kieng[], nguon_sach, trang, verification_status, hinh}`
 - `data/thao_duoc.json`: `{"herb_database": {"records": [...]}}`
-  Mỗi thuốc: `{id, ten, ten_khoa_hoc, ten_han_viet, tac_dung, cach_dung,
-  lieu_luong, luu_y, nguon_sach, trang, verification_status, hinh}`
+  Mỗi thuốc: `{id, ten, ten_khac[], ten_khoa_hoc, ten_han_viet, nhom,
+  bo_phan_dung, tinh, vi, quy_kinh[], tac_dung, chu_tri, cach_dung,
+  lieu_luong, che_bien, luu_y, nguon_sach, trang, trang_den,
+  verification_status, hinh}` (trường mới từ Task 21A; bản ghi cũ thiếu trường
+  vẫn đọc được)
 - `data/thuc_an.json`: `{"food_database": {"records": [...]}}`
   Mỗi món: `{id, ten, nen_an_cho_benh_id[], nen_kieng_cho_benh_id[], ghi_chu,
   nguon_sach, trang, verification_status}`
+- `data/kien_thuc.json`: `{"knowledge_database": {"records": [...]}}` (Task 21A)
+  Mỗi kiến thức nền: `{id (KT...), ten, chuong, noi_dung, tu_khoa[],
+  lien_ket_thuoc_id[], nguon_sach, trang, trang_den, verification_status}`
 
 `verification_status` là `pending` / `verified` / `rejected`. RAG chỉ trả lời từ bản ghi `verified`.
 
@@ -136,7 +143,7 @@ Câu hỏi rỗng hoặc dài quá 1000 ký tự trả 400. Có quá 50 câu đa
 
 Quy tắc cache:
 
-- Khoá = phiên bản cache + câu hỏi đã chuẩn hoá (chữ thường, bỏ dấu câu, gộp khoảng trắng, **giữ dấu tiếng Việt**) + chế độ + dấu vân tay SHA-256 nội dung 3 file JSON dữ liệu (`benh_ly.json`, `thao_duoc.json`, `thuc_an.json` trong `DONG_Y_DATA_DIR`). Không bỏ dấu tiếng Việt vì "ba" / "bà" / "bá" là các chữ khác nhau. Khoá được tính trước khi bắt đầu trả lời và dùng đúng khoá đó khi ghi, nên dữ liệu đổi trong lúc model đang trả lời (kể cả ingest chạy ở tiến trình riêng) thì câu trả lời cũ không được dùng lại. Không đọc được file JSON thì không dùng cache.
+- Khoá = phiên bản cache + câu hỏi đã chuẩn hoá (chữ thường, bỏ dấu câu, gộp khoảng trắng, **giữ dấu tiếng Việt**) + chế độ + dấu vân tay SHA-256 nội dung các file JSON dữ liệu (`benh_ly.json`, `thao_duoc.json`, `thuc_an.json`, `kien_thuc.json` trong `DONG_Y_DATA_DIR`). Không bỏ dấu tiếng Việt vì "ba" / "bà" / "bá" là các chữ khác nhau. Khoá được tính trước khi bắt đầu trả lời và dùng đúng khoá đó khi ghi, nên dữ liệu đổi trong lúc model đang trả lời (kể cả ingest chạy ở tiến trình riêng) thì câu trả lời cũ không được dùng lại. Không đọc được file JSON thì không dùng cache.
 - Chỉ lưu câu trả lời có nguồn sách và không cần hỏi thêm. Không lưu cảnh báo cấp cứu, câu "chưa tìm thấy trong sách" hay "máy chủ đang bận".
 - Duyệt / từ chối / sửa (trang admin), chạy `python -m backend.ingest` và khởi động lại máy chủ đều xoá toàn bộ cache. Câu trả lời bắt đầu tính trước lúc xoá mà xong sau lúc xoá sẽ không được lưu. Xoá cache lỗi thì cache tạm tắt cho tới lần xoá thành công.
 - Cache hết hạn sau 7 ngày, giữ tối đa 2000 câu.
@@ -188,7 +195,8 @@ Test dùng thư mục dữ liệu, DB và vector tạm, không đụng `data/` t
 - Task 20B / 20C: số phiên bản chặn form cũ ghi đè, xem theo trạng thái, mở lại bản đã duyệt / từ chối để sửa, chữ tối thiểu 18px — xong
 - Task 20D: log tiếng Việt UTF-8 trên Windows; thuốc / món ăn mất `verified` thì bệnh đã duyệt liên quan về chờ duyệt — xong
 - Task 20E: chỉ hạ bệnh khi thuốc mất `verified`; món ăn không làm bệnh về chờ duyệt — xong
-- Task 21: nhập 50 bệnh / 50 thuốc từ sách — **bị chặn**, chờ sách nguồn, danh sách đã chốt và thầy thuốc duyệt
+- Task 21A: mở rộng schema thuốc (tính, vị, quy kinh, nhóm, bộ phận dùng, chủ trị, chế biến) và loại kiến thức nền — xong
+- Task 21: nhập dữ liệu thật từ sách — chờ trích xuất theo nhóm và thầy thuốc duyệt
 - Task 22A / 22B / 22C / 22D: cache câu trả lời (khoá gắn với dấu vân tay dữ liệu), hàng đợi gọi model, giao diện chờ — xong
 - Task 23–24: quyên góp, triển khai — chưa làm
 

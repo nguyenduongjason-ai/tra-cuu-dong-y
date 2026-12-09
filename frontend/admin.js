@@ -5,7 +5,7 @@
 
 const API_BASE = "http://localhost:8000";
 
-const TEN_LOAI = { benh: "Bệnh", thuoc: "Thuốc", mon_an: "Món ăn" };
+const TEN_LOAI = { benh: "Bệnh", thuoc: "Thuốc", mon_an: "Món ăn", kien_thuc: "Kiến thức nền" };
 const TEN_TRANG_THAI = { pending: "Chờ duyệt", verified: "Đã duyệt", rejected: "Đã từ chối", tat_ca: "Tất cả trạng thái" };
 
 // Trường được sửa theo từng loại (khớp TRUONG_DUOC_SUA ở backend/du_lieu.py).
@@ -18,15 +18,27 @@ const TRUONG_SUA = {
         ["nen_kieng", "Nên kiêng", "ds"], ["nguon_sach", "Nguồn sách", "chuoi"], ["trang", "Trang", "so"],
     ],
     thuoc: [
-        ["ten", "Tên thuốc", "chuoi"], ["ten_khoa_hoc", "Tên khoa học", "chuoi"],
-        ["ten_han_viet", "Tên Hán Việt", "chuoi"], ["tac_dung", "Tác dụng", "doan"],
+        ["ten", "Tên thuốc", "chuoi"], ["ten_khac", "Tên khác", "ds"],
+        ["ten_khoa_hoc", "Tên khoa học", "chuoi"], ["ten_han_viet", "Tên Hán Việt", "chuoi"],
+        ["nhom", "Nhóm thuốc", "chuoi"], ["bo_phan_dung", "Bộ phận dùng", "chuoi"],
+        ["tinh", "Tính", "chuoi"], ["vi", "Vị", "chuoi"], ["quy_kinh", "Quy kinh", "ds"],
+        ["tac_dung", "Tác dụng", "doan"], ["chu_tri", "Chủ trị", "doan"],
         ["cach_dung", "Cách dùng", "doan"], ["lieu_luong", "Liều lượng", "chuoi"],
-        ["luu_y", "Lưu ý", "doan"], ["nguon_sach", "Nguồn sách", "chuoi"], ["trang", "Trang", "so"],
+        ["che_bien", "Chế biến", "doan"], ["luu_y", "Lưu ý", "doan"],
+        ["nguon_sach", "Nguồn sách", "chuoi"], ["trang", "Trang bắt đầu", "so"],
+        ["trang_den", "Trang kết thúc", "so"],
     ],
     mon_an: [
         ["ten", "Tên món", "chuoi"], ["nen_an_cho_benh_id", "Nên ăn cho bệnh (mã BL...)", "ds"],
         ["nen_kieng_cho_benh_id", "Nên kiêng cho bệnh (mã BL...)", "ds"], ["ghi_chu", "Ghi chú", "doan"],
         ["nguon_sach", "Nguồn sách", "chuoi"], ["trang", "Trang", "so"],
+    ],
+    kien_thuc: [
+        ["ten", "Chủ đề", "chuoi"], ["chuong", "Chương", "chuoi"],
+        ["noi_dung", "Nội dung tóm tắt", "doan"], ["tu_khoa", "Từ khóa", "ds"],
+        ["lien_ket_thuoc_id", "Mã thuốc liên quan (TD...)", "ds"],
+        ["nguon_sach", "Nguồn sách", "chuoi"], ["trang", "Trang bắt đầu", "so"],
+        ["trang_den", "Trang kết thúc", "so"],
     ],
 };
 

@@ -107,7 +107,7 @@ def chunk_benh(b: Dict[str, Any], thuoc_theo_id: Dict[str, Dict[str, Any]] = Non
     return '. '.join(p for p in phan if p)
 
 
-TIEN_TO_VECTOR = {"benh": "disease", "thuoc": "herb", "mon_an": "food"}
+TIEN_TO_VECTOR = {"benh": "disease", "thuoc": "herb", "mon_an": "food", "kien_thuc": "knowledge"}
 
 
 def vector_id(loai: str, id_: str) -> str:
@@ -125,13 +125,39 @@ def tao_chunk(loai: str, record: Dict[str, Any], thuoc_theo_id=None, mon_an=None
     if loai == 'benh':
         text = chunk_benh(record, thuoc_theo_id, mon_an)
     elif loai == 'thuoc':
-        text = ' '.join(str(record.get(k) or '') for k in
-                        ('ten', 'ten_khoa_hoc', 'ten_han_viet', 'tac_dung', 'cach_dung', 'lieu_luong', 'luu_y'))
+        def noi(x):
+            return ', '.join(str(i) for i in x) if isinstance(x, list) else str(x or '')
+        phan = [
+            f"Thuốc: {record.get('ten', '')}",
+            f"Tên khác: {noi(record.get('ten_khac'))}",
+            f"Tên khoa học: {record.get('ten_khoa_hoc', '')}",
+            f"Tên Hán Việt: {record.get('ten_han_viet', '')}",
+            f"Nhóm: {record.get('nhom', '')}",
+            f"Bộ phận dùng: {record.get('bo_phan_dung', '')}",
+            f"Tính: {record.get('tinh', '')}",
+            f"Vị: {record.get('vi', '')}",
+            f"Quy kinh: {noi(record.get('quy_kinh'))}",
+            f"Tác dụng: {record.get('tac_dung', '')}",
+            f"Chủ trị: {record.get('chu_tri', '')}",
+            f"Cách dùng: {record.get('cach_dung', '')}",
+            f"Liều lượng: {record.get('lieu_luong', '')}",
+            f"Chế biến: {record.get('che_bien', '')}",
+            f"Lưu ý: {record.get('luu_y', '')}",
+        ]
+        text = '. '.join(p for p in phan if not p.endswith(': '))
+    elif loai == 'kien_thuc':
+        tu_khoa = record.get('tu_khoa') or []
+        text = '. '.join(p for p in (
+            f"Kiến thức: {record.get('ten', '')}",
+            f"Chương: {record.get('chuong', '')}",
+            str(record.get('noi_dung') or ''),
+            f"Từ khóa: {', '.join(str(x) for x in tu_khoa)}" if tu_khoa else '',
+        ) if p and not p.endswith(': '))
     else:
         text = ' '.join(str(record.get(k) or '') for k in ('ten', 'ghi_chu'))
 
     metadata = {
-        'type': {'benh': 'disease', 'thuoc': 'herb', 'mon_an': 'food'}[loai],
+        'type': TIEN_TO_VECTOR[loai],
         'verification_status': du_lieu.trang_thai(record),
         'nguon_sach': record.get('nguon_sach') or '',
         'id': record.get('id') or '',
@@ -195,7 +221,7 @@ def ingest_all() -> int:
 def _ingest_all() -> int:
     thuoc_theo_id, mon_an = _ngu_canh()
     con_lai = set()
-    for loai in ('benh', 'thuoc', 'mon_an'):
+    for loai in ('benh', 'thuoc', 'mon_an', 'kien_thuc'):
         ds = du_lieu.lay_danh_sach(loai)
         print(f"Đang xử lý {len(ds)} bản ghi loại {loai}")
         for record in ds:

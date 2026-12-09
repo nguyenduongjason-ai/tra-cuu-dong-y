@@ -3,7 +3,7 @@ Task 22D: khoá cache gắn với dấu vân tay nội dung dữ liệu.
 
 Quy tắc:
 - Khoá cache = phiên bản cache + câu hỏi đã chuẩn hoá + chế độ + SHA-256 nội dung
-  3 file JSON dữ liệu (cùng câu, chế độ hoặc dữ liệu khác -> khoá khác). Khoá được
+  các file JSON dữ liệu (cùng câu, chế độ hoặc dữ liệu khác -> khoá khác). Khoá được
   tính trước khi bắt đầu trả lời và dùng đúng khoá đó khi ghi, nên câu trả lời tính
   từ dữ liệu cũ không đọc được sau khi dữ liệu đã đổi, kể cả khi tiến trình ingest
   riêng xoá cache trong lúc câu đang được trả lời. Không đọc được file JSON thì
@@ -40,7 +40,7 @@ from backend.schemas import AskResponse
 THOI_HAN_CACHE = timedelta(days=7)
 SO_DONG_TOI_DA = 2000
 PHIEN_BAN_CACHE = "22d"
-FILE_DU_LIEU = ("benh_ly.json", "thao_duoc.json", "thuc_an.json")
+FILE_DU_LIEU = ("benh_ly.json", "thao_duoc.json", "thuc_an.json", "kien_thuc.json")
 
 _khoa = threading.Lock()
 _the_he = 0
@@ -60,7 +60,7 @@ def chuan_hoa_che_do(che_do: str) -> str:
 
 
 def dau_van_tay_du_lieu() -> Optional[str]:
-    """SHA-256 nội dung 3 file JSON trong DONG_Y_DATA_DIR; None nếu không đọc được."""
+    """SHA-256 nội dung các file JSON trong DONG_Y_DATA_DIR; None nếu không đọc được."""
     thu_muc = os.environ.get("DONG_Y_DATA_DIR", "data")
     bam = hashlib.sha256()
     try:

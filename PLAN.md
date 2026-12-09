@@ -22,7 +22,7 @@
 
 ### Nơi lưu dữ liệu (đã chốt ở Task 19)
 
-- **JSON trong `data/` là nguồn gốc duy nhất** của bệnh / thuốc / món ăn (`benh_ly.json`, `thao_duoc.json`, `thuc_an.json`). Mọi thay đổi nội dung và trạng thái duyệt đều ghi vào JSON trước.
+- **JSON trong `data/` là nguồn gốc duy nhất** của bệnh / thuốc / món ăn / kiến thức nền (`benh_ly.json`, `thao_duoc.json`, `thuc_an.json`, `kien_thuc.json`). Mọi thay đổi nội dung và trạng thái duyệt đều ghi vào JSON trước.
 - **Vector (ChromaDB `data/vector_db/`) chỉ là bản dựng lại từ JSON**, không sửa tay. Sau mỗi thao tác duyệt/sửa, backend dựng lại chunk liên quan; lỗi thì gỡ chunk đó và báo, chạy lại `python -m backend.ingest` để dựng toàn bộ.
 - **SQLite (`data/app.db`) chỉ giữ** người dùng, vai trò, nhật ký thao tác (`audit_log`) — KHÔNG giữ nội dung y học. Ngoại lệ: cache câu trả lời (`AnswerCache`, Task 22A) lưu câu trả lời đã có nguồn sách, không gắn người hỏi, tự xoá khi dữ liệu đã duyệt đổi. Bảng lịch sử hỏi đáp (`History`) mới có model, **chưa được ghi hay đọc**; lịch sử làm ở một task riêng.
 - Mọi thao tác ghi JSON + vector chạy trong một khoá chung (`du_lieu.khoa_thao_tac()`, có khoá file), kể cả khi chạy `python -m backend.ingest` ở tiến trình khác.
@@ -55,7 +55,8 @@
 | 20C | Admin lọc trạng thái, mở lại bản đã duyệt / từ chối để sửa, chữ tối thiểu 18px | ✅ Xong |
 | 20D | Log tiếng Việt UTF-8 trên Windows; thuốc / món ăn mất `verified` thì bệnh đã duyệt liên quan về chờ duyệt | ✅ Xong |
 | 20E | Chỉ hạ bệnh khi thuốc mất `verified`; món ăn không làm bệnh về chờ duyệt | ✅ Xong |
-| 21 | Nhập dữ liệu thật từ sách | ⛔ Bị chặn (xem Task 21) |
+| 21A | Mở rộng schema thuốc + loại kiến thức nền `kien_thuc` | ✅ Xong |
+| 21 | Nhập dữ liệu thật từ sách | ⏳ Chờ trích xuất theo nhóm + thầy thuốc duyệt (xem Task 21) |
 | 22A | Cache câu trả lời (khoá = câu hỏi chuẩn hoá giữ dấu + chế độ), xoá khi dữ liệu đổi | ✅ Xong |
 | 22B | Hàng đợi gọi model: tối đa 50 câu chờ, 1–2 luồng, `GET /api/ask/{ma}` lấy kết quả | ✅ Xong |
 | 22C | Trang hỏi đáp hiện vị trí / thời gian chờ, tự lấy kết quả; tài liệu | ✅ Xong |

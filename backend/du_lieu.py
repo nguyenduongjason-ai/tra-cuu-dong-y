@@ -1,6 +1,7 @@
 """Kho dữ liệu đông y: file JSON trong data/ là NGUỒN GỐC (source of truth).
 
-- Đọc / ghi benh_ly.json, thao_duoc.json, thuc_an.json, giữ nguyên cấu trúc
+- Đọc / ghi benh_ly.json, thao_duoc.json, thuc_an.json, kien_thuc.json (Task 21A),
+  giữ nguyên cấu trúc
   bọc ngoài ({"disease_database": {"records": [...]}}...).
 - Ghi nguyên tử: ghi ra file tạm cùng thư mục rồi os.replace, không bao giờ để
   file JSON dở dang khi mất điện / lỗi giữa chừng.
@@ -28,6 +29,7 @@ LOAI = {
     "benh": ("benh_ly.json", "disease_database"),
     "thuoc": ("thao_duoc.json", "herb_database"),
     "mon_an": ("thuc_an.json", "food_database"),
+    "kien_thuc": ("kien_thuc.json", "knowledge_database"),
 }
 
 TRANG_THAI_HOP_LE = ("pending", "verified", "rejected")
@@ -42,13 +44,19 @@ TRUONG_DUOC_SUA = {
         "nguon_sach": str, "trang": int,
     },
     "thuoc": {
-        "ten": str, "ten_khoa_hoc": str, "ten_han_viet": str, "tac_dung": str,
-        "cach_dung": str, "lieu_luong": str, "luu_y": str,
-        "nguon_sach": str, "trang": int,
+        "ten": str, "ten_khac": list, "ten_khoa_hoc": str, "ten_han_viet": str,
+        "nhom": str, "bo_phan_dung": str, "tinh": str, "vi": str, "quy_kinh": list,
+        "tac_dung": str, "chu_tri": str, "cach_dung": str, "lieu_luong": str,
+        "che_bien": str, "luu_y": str,
+        "nguon_sach": str, "trang": int, "trang_den": int,
     },
     "mon_an": {
         "ten": str, "nen_an_cho_benh_id": list, "nen_kieng_cho_benh_id": list,
         "ghi_chu": str, "nguon_sach": str, "trang": int,
+    },
+    "kien_thuc": {
+        "ten": str, "chuong": str, "noi_dung": str, "tu_khoa": list,
+        "lien_ket_thuoc_id": list, "nguon_sach": str, "trang": int, "trang_den": int,
     },
 }
 
@@ -266,6 +274,11 @@ def loi_khi_duyet(loai: str, record: Dict[str, Any]) -> List[str]:
     trang = record.get("trang")
     if isinstance(trang, bool) or not isinstance(trang, int) or trang <= 0:
         loi.append("Thiếu số trang (phải là số nguyên lớn hơn 0)")
+    trang_den = record.get("trang_den")
+    if trang_den not in (None, 0) and (isinstance(trang_den, bool)
+                                       or not isinstance(trang_den, int)
+                                       or (isinstance(trang, int) and trang_den < trang)):
+        loi.append("Trang kết thúc phải là số nguyên không nhỏ hơn trang bắt đầu")
     if loai == "benh":
         lien_ket = record.get("bai_thuoc_id") or []
         if not isinstance(lien_ket, list) or not all(isinstance(m, str) for m in lien_ket):
@@ -436,7 +449,7 @@ def sua_noi_dung(loai: str, id_: str, thay_doi: Dict[str, Any], nguoi_sua_id: Op
 
 def benh_lien_quan(loai: str, id_: str) -> List[str]:
     """Id các bệnh có đoạn văn chứa nội dung của thuốc / món ăn này."""
-    if loai == "benh":
+    if loai in ("benh", "kien_thuc"):
         return []
     with khoa_thao_tac():
         if loai == "thuoc":
