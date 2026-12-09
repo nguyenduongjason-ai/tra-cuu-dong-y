@@ -1,0 +1,60 @@
+[
+  {
+    "viewport": "375x812",
+    "screenshot": "F:\\AI\\thu-cline\\tra-cuu-dong-y\\plans\\reports\\preview-tra-cuu-dong-y\\375x812.png",
+    "outline": [
+      "main.container \"Tra cứu Đông y Tra cứu kho sách Tên vị t\" @ x16 y24 343x808",
+      "  section.lookup-panel.catalog-panel \"Tra cứu kho sách Tên vị  @ x16 y82 343x220",
+      "    form#bookSearchForm.form-group \"Tên vị thuốc, bài thuốc, sác @ x33 y147 309x138",
+      "      div.catalog-search-row \"Tìm trong kho sách\" @ x33 y181 309x104",
+      "  section.lookup-panel \"Hỏi đáp Đông y Người dân Người lớn tuổ @ x16 y318 343x416",
+      "    div.mode-selector \"Người dân Người lớn tuổi Học làm Đông y\" @ x33 y380 309x60",
+      "    textarea#questionInput @ x33 y488 309x98",
+      "    div.button-group \"🎤 Bật micro 🔇 Đọc: Tắt Gửi câu hỏi\" @ x33 y605 309x112",
+      "      button#micBtn.mic-btn \"🎤 Bật micro\" @ x33 y605 309x56",
+      "  details.lookup-panel.account-panel \"Tài khoản\" @ x16 y750 343x82",
+      "    summary \"Tài khoản\" @ x33 y767 309x48",
+      "    div#loginSection.login-section @ x33 y815 309x267",
+      "      div.form-group @ x33 y860 309x222"
+    ],
+    "findings": [],
+    "height": 880
+  },
+  {
+    "viewport": "768x1024",
+    "screenshot": "F:\\AI\\thu-cline\\tra-cuu-dong-y\\plans\\reports\\preview-tra-cuu-dong-y\\768x1024.png",
+    "outline": [
+      "main.container \"Tra cứu Đông y Tra cứu kho sách Tên vị t\" @ x16 y24 736x735",
+      "  h1 \"Tra cứu Đông y\" @ x16 y24 736x43",
+      "  section.lookup-panel.catalog-panel \"Tra cứu kho sách Tên vị  @ x16 y91 736x178",
+      "    form#bookSearchForm.form-group \"Tên vị thuốc, bài thuốc, sác @ x40 y163 688x82",
+      "      div.catalog-search-row \"Tìm trong kho sách\" @ x40 y197 688x48",
+      "  section.lookup-panel \"Hỏi đáp Đông y Người dân Người lớn tuổ @ x16 y285 736x362",
+      "    div.mode-selector \"Người dân Người lớn tuổi Học làm Đông y\" @ x40 y354 688x48",
+      "    textarea#questionInput @ x40 y450 688x98",
+      "    div.button-group \"🎤 Bật micro 🔇 Đọc: Tắt Gửi câu hỏi\" @ x40 y567 688x56",
+      "  details.lookup-panel.account-panel \"Tài khoản\" @ x16 y663 736x96",
+      "    summary \"Tài khoản\" @ x40 y687 688x48",
+      "    div#loginSection.login-section @ x40 y735 688x267",
+      "      div.form-group @ x40 y780 688x222"
+    ],
+    "findings": [],
+    "height": 1024
+  },
+  {
+    "viewport": "1440x900",
+    "screenshot": "F:\\AI\\thu-cline\\tra-cuu-dong-y\\plans\\reports\\preview-tra-cuu-dong-y\\1440x900.png",
+    "outline": [
+      "main.container \"Tra cứu Đông y Tra cứu kho sách Tên vị t\" @ x336 y24 768x743",
+      "  section.lookup-panel.catalog-panel \"Tra cứu kho sách Tên vị  @ x336 y93 768x180",
+      "    form#bookSearchForm.form-group \"Tên vị thuốc, bài thuốc, sác @ x361 y166 718x82",
+      "  section.lookup-panel \"Hỏi đáp Đông y Người dân Người lớn tuổ @ x336 y289 768x364",
+      "    textarea#questionInput @ x361 y455 718x98",
+      "  details.lookup-panel.account-panel \"Tài khoản\" @ x336 y669 768x98",
+      "    div#loginSection.login-section @ x361 y742 718x267",
+      "      div.form-group @ x361 y787 718x222"
+    ],
+    "findings": [],
+    "height": 900
+  }
+]
