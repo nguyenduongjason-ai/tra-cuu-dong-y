@@ -97,8 +97,8 @@ def test_kien_thuc_pending_khong_tra_loi_verified_thi_tra_duoc(kho_21a):
 
 
 def test_du_lieu_mau_khong_doi_trang_thai(kho):
-    # kien_thuc mẫu rỗng; ingest toàn bộ vẫn 9 chunk như trước Task 21A
+    # kien_thuc mẫu rỗng; ingest toàn bộ 21 chunk (2 bệnh + 14 thuốc + 5 món)
     assert du_lieu.lay_danh_sach("kien_thuc") == []
-    assert ingest.ingest_all() == 9
+    assert ingest.ingest_all() == 21
     for loai in ("benh", "thuoc", "mon_an"):
         assert all(du_lieu.trang_thai(r) == "pending" for r in du_lieu.lay_danh_sach(loai))

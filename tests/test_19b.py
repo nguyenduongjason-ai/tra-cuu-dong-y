@@ -34,7 +34,7 @@ def doc(thu_muc, ten):
 def test_doc_du_lieu_va_id_mon_an(kho):
     # id món ăn cố định trong file (19D), không gán theo vị trí
     assert [b["id"] for b in du_lieu.lay_danh_sach("benh")] == ["BL001", "BL002"]
-    assert [t["id"] for t in du_lieu.lay_danh_sach("thuoc")] == ["TD001", "TD002"]
+    assert [t["id"] for t in du_lieu.lay_danh_sach("thuoc")] == ["TD%03d" % i for i in range(1, 15)]
     assert [m["id"] for m in du_lieu.lay_danh_sach("mon_an")] == ["TA001", "TA002", "TA003", "TA004", "TA005"]
     assert du_lieu.lay_ban_ghi("mon_an", "TA003")["ten"] == "Lê"
     with pytest.raises(KhongTimThay):
@@ -51,11 +51,11 @@ def test_ban_sao_khong_anh_huong_file(kho):
 
 def test_ds_cho_duyet(kho_duyet_duoc):
     ds = du_lieu.ds_cho_duyet()
-    assert len(ds) == 9  # 2 bệnh + 2 thuốc + 5 món (món thiếu trạng thái = pending)
+    assert len(ds) == 21  # 2 bệnh + 14 thuốc (2 mẫu + 12 nhóm giải biểu cay ấm) + 5 món
     assert {d["loai"] for d in ds} == {"benh", "thuoc", "mon_an"}
     du_lieu.cap_nhat_trang_thai("thuoc", "TD001", "verified")
     du_lieu.cap_nhat_trang_thai("thuoc", "TD002", "rejected")
-    assert len(du_lieu.ds_cho_duyet()) == 7
+    assert len(du_lieu.ds_cho_duyet()) == 19
 
 
 def test_trung_id_bi_bao_loi(kho):
@@ -161,12 +161,12 @@ def test_ghi_dong_thoi_khong_mat_thay_doi(kho):
 # ---------- Đồng bộ vector ----------
 
 def test_ingest_all_chay_lai_khong_nhan_doi(kho):
-    assert ingest.ingest_all() == 9
+    assert ingest.ingest_all() == 21
     vector_store.add_chunk("food_0", "chunk cũ", {"verification_status": "pending", "nguon_sach": ""},
                            embeddings=[0.0] * 16)
-    assert ingest.ingest_all() == 9
+    assert ingest.ingest_all() == 21
     ids = vector_store.tat_ca_id()
-    assert len(ids) == 9 and "food_0" not in ids
+    assert len(ids) == 21 and "food_0" not in ids
     assert "food_TA003" in ids
 
 

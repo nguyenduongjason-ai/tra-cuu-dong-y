@@ -58,7 +58,7 @@ def test_du_lieu_mau_id_co_dinh_va_chua_duyet():
     mon = doc("thuc_an.json", "food_database")
     assert [m["id"] for m in mon] == ["TA001", "TA002", "TA003", "TA004", "TA005"]
     assert all(m["verification_status"] == "pending" and m["nguon_sach"] == "" and m["trang"] == 0 for m in mon)
-    assert all(t["trang"] == 0 for t in doc("thao_duoc.json", "herb_database"))
+    assert all(t["trang"] == 0 for t in doc("thao_duoc.json", "herb_database")[:2])  # 2 thuốc mẫu
     tat_ca = mon + doc("thao_duoc.json", "herb_database") + doc("benh_ly.json", "disease_database")
     assert not any(r.get("verification_status") == "verified" for r in tat_ca)
 

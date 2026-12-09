@@ -86,7 +86,7 @@ def test_cho_duyet_401_403_200(client, kho_co_vector):
         h, _ = tai_khoan(client, role)
         r = client.get("/api/admin/cho-duyet", headers=h)
         assert r.status_code == 200
-        assert r.json()["so_luong"] == 10  # 3 bệnh + 2 thuốc + 5 món
+        assert r.json()["so_luong"] == 22  # 3 bệnh + 14 thuốc + 5 món
         assert any(b["id"] == "TD001" and b["noi_dung"]["lieu_luong"] for b in r.json()["ban_ghi"])
 
 

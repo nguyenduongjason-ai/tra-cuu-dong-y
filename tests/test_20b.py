@@ -213,7 +213,7 @@ def test_loc_ban_ghi_theo_trang_thai(client, kho_co_vector):
             return {(b["loai"], b["id"]): b for b in r.json()["ban_ghi"]}
 
         tat_ca, cho, da_duyet, tu_choi = lay("tat_ca"), lay("pending"), lay("verified"), lay("rejected")
-        assert len(tat_ca) == 10  # 3 bệnh + 2 thuốc + 5 món
+        assert len(tat_ca) == 22  # 3 bệnh + 14 thuốc + 5 món
         assert set(da_duyet) == {("thuoc", "TD001")}
         assert set(tu_choi) == {("mon_an", "TA003")}
         assert set(cho) == set(tat_ca) - set(da_duyet) - set(tu_choi)
@@ -225,7 +225,7 @@ def test_loc_ban_ghi_theo_trang_thai(client, kho_co_vector):
 
     # cho-duyet giữ nguyên để tương thích, nay kèm phiên bản
     r = client.get("/api/admin/cho-duyet", headers=h_ad)
-    assert r.status_code == 200 and r.json()["so_luong"] == 8
+    assert r.status_code == 200 and r.json()["so_luong"] == 20
     assert all("phien_ban" in b for b in r.json()["ban_ghi"])
 
 
