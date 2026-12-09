@@ -72,6 +72,15 @@ def _chi_giu_bai_thuoc_mau(p) -> None:
     _json.dump(goc, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 
+def _chi_giu_benh_mau(p) -> None:
+    """Bệnh chép từ sách (id BLN...) cũng bỏ khỏi bản sao test, như vị thuốc và bài thuốc."""
+    import json as _json
+    goc = _json.load(open(p, encoding="utf-8"))
+    ds = goc["disease_database"]["records"]
+    goc["disease_database"]["records"] = [b for b in ds if not str(b.get("id", "")).startswith("BLN")]
+    _json.dump(goc, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+
 @pytest.fixture
 def kho(tmp_path, monkeypatch):
     """Chép 4 file JSON mẫu sang thư mục tạm, vector cũng ở thư mục tạm."""
@@ -82,6 +91,7 @@ def kho(tmp_path, monkeypatch):
         shutil.copy(os.path.join(DATA_THAT, f), thu_muc / f)
     _chi_giu_thuoc_mau(thu_muc / "thao_duoc.json")
     _chi_giu_bai_thuoc_mau(thu_muc / "bai_thuoc.json")
+    _chi_giu_benh_mau(thu_muc / "benh_ly.json")
     monkeypatch.setenv("DONG_Y_DATA_DIR", str(thu_muc))
     monkeypatch.setenv("DONG_Y_VECTOR_DIR", str(tmp_path / "vec"))
     vector_store.dat_lai_ket_noi()
