@@ -4,19 +4,75 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tra cứu Đông y</title>
+    <link rel="icon" href="icon-192.png" type="image/png">
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <div class="container">
+<body class="lookup-page">
+    <main class="container">
         <h1>Tra cứu Đông y</h1>
-        
-        <!-- Chế độ -->
-        <div class="mode-selector">
-            <button class="mode-btn" data-mode="nguoi_dan">Người dân</button>
-            <button class="mode-btn" data-mode="nguoi_lon_tuoi">Người lớn tuổi</button>
-            <button class="mode-btn" data-mode="hoc_lam_dong_y">Học làm Đông y</button>
-        </div>
+
+        <nav class="library-nav" aria-label="Danh mục Nam dược">
+            <button type="button" data-section="bai_thuoc" aria-controls="libraryPanel" aria-pressed="true">Bài thuốc</button>
+            <button type="button" data-section="mon_an" aria-controls="libraryPanel" aria-pressed="false">Bữa ăn hằng ngày</button>
+            <button type="button" data-section="thuoc" aria-controls="libraryPanel" aria-pressed="false">Cây &amp; vị thuốc</button>
+            <button type="button" data-section="kho-sach" aria-controls="bookPanel" aria-pressed="false">Kho sách</button>
+            <button type="button" data-section="hoi-dap" aria-controls="chatPanel" aria-pressed="false">Hỏi đáp</button>
+        </nav>
+
+        <section id="libraryPanel" class="lookup-panel catalog-panel" aria-labelledby="libraryTitle">
+            <h2 id="libraryTitle">Bài thuốc</h2>
+            <form id="libraryForm" class="form-group">
+                <label id="libraryLabel" for="libraryQuery">Tìm theo tên bài thuốc</label>
+                <div class="catalog-search-row">
+                    <input id="libraryQuery" type="search" maxlength="160">
+                    <button type="submit" class="send-btn">Tìm</button>
+                </div>
+            </form>
+            <p id="libraryStatus" class="library-status" role="status"></p>
+            <ul id="libraryResults" class="catalog-results" role="list"></ul>
+            <div id="libraryPages" class="library-pages" hidden>
+                <button id="libraryPrev" class="send-btn" type="button">Trang trước</button>
+                <button id="libraryNext" class="send-btn" type="button">Trang sau</button>
+            </div>
+        </section>
+
+        <section id="bookPanel" class="lookup-panel catalog-panel" aria-labelledby="bookSearchTitle" hidden>
+            <h2 id="bookSearchTitle">Tra cứu kho sách</h2>
+            <form id="bookSearchForm" class="form-group">
+                <label for="bookSearchInput">Tên vị thuốc, bài thuốc, sách hoặc số trang</label>
+                <div class="catalog-search-row">
+                    <input id="bookSearchInput" type="search" required maxlength="160" placeholder="Ví dụ: Quán chúng">
+                    <button type="submit" class="send-btn">Tìm trong kho sách</button>
+                </div>
+            </form>
+            <p id="bookSearchStatus" role="status"></p>
+            <ul id="bookSearchResults" class="catalog-results" role="list"></ul>
+        </section>
+
+        <section id="chatPanel" class="lookup-panel chat-panel" aria-labelledby="questionTitle" hidden>
+            <h2 id="questionTitle">Hỏi đáp Đông y</h2>
+            <div class="mode-selector" role="group" aria-label="Chế độ trả lời">
+                <button class="mode-btn" data-mode="nguoi_dan">Người dân</button>
+                <button class="mode-btn" data-mode="nguoi_lon_tuoi">Người lớn tuổi</button>
+                <button class="mode-btn" data-mode="hoc_lam_dong_y">Học làm Đông y</button>
+            </div>
+            <div id="answerContainer" class="chat-thread answer-container" role="log"
+                 aria-label="Hội thoại" aria-relevant="additions text" tabindex="0"></div>
+            <form id="chatComposer" class="chat-composer">
+                <label for="questionInput">Câu hỏi của bạn</label>
+                <textarea id="questionInput" placeholder="Nhập câu hỏi…" rows="2" required></textarea>
+                <div class="button-group">
+                    <button id="micBtn" class="mic-btn" type="button" aria-describedby="micStatus">🎤 Bật micro</button>
+                    <button id="docBtn" class="send-btn" type="button">🔇 Đọc: Tắt</button>
+                    <button id="sendBtn" class="send-btn" type="submit">Gửi câu hỏi</button>
+                </div>
+                <p id="micStatus" class="mic-status" role="status"></p>
+            </form>
+        </section>
+
+        <details class="lookup-panel account-panel">
+            <summary>Tài khoản</summary>
 
         <!-- Đăng nhập -->
         <div id="loginSection" class="login-section">
@@ -56,28 +112,14 @@
                 <input type="text" id="profilePhone" placeholder="Số điện thoại" readonly>
                 <input type="text" id="profileAddress" placeholder="Địa chỉ (ví dụ: số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành)">
                 <button id="updateProfileBtn" class="send-btn">Cập nhật hồ sơ</button>
-                <button id="logoutBtn" class="send-btn" style="background-color: #f44336;">Đăng xuất</button>
+                <button id="logoutBtn" class="send-btn">Đăng xuất</button>
             </div>
         </div>
         
         <!-- Thông báo xác thực -->
-        <div id="authMessage" class="auth-message"></div>
-
-        <!-- Ô hỏi -->
-        <div class="question-area">
-            <textarea id="questionInput" placeholder="Nhập câu hỏi của bạn..." rows="3"></textarea>
-            <div class="button-group">
-                <button id="micBtn" class="mic-btn">🎤</button>
-                <button id="docBtn" class="send-btn">🔇 Đọc: Tắt</button>
-                <button id="sendBtn" class="send-btn">➤ Gửi</button>
-            </div>
-        </div>
-
-        <!-- Khung trả lời -->
-        <div id="answerContainer" class="answer-container">
-            <!-- Câu trả lời sẽ được hiển thị ở đây -->
-        </div>
-    </div>
+        <div id="authMessage" class="auth-message" role="status"></div>
+        </details>
+    </main>
 
     <script src="app.js"></script>
 </body>

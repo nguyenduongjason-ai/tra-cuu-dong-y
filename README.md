@@ -143,7 +143,21 @@ python -m http.server 3000
 - Trang hỏi đáp: <http://localhost:3000/index.html>
 - Trang thầy thuốc duyệt: <http://localhost:3000/admin.html> (đăng nhập ở trang hỏi đáp trước)
 
-Frontend gọi API ở `http://localhost:8000`, nên hiện chỉ dùng được trên chính máy chủ. Muốn cho điện thoại khác dùng phải làm Task 24 (frontend và API cùng một địa chỉ, chạy HTTPS để mic hoạt động).
+Khi chạy frontend riêng trong môi trường phát triển, frontend gọi API ở `http://localhost:8000`. Bản thử trên máy ảo dùng cùng địa chỉ HTTPS cho giao diện và API.
+
+### Bản thử trên máy ảo Linux
+
+Bản thử nằm trong `~/apps/tra-cuu-dong-y` trên máy ảo `toa-nha-vm`, từ bản Git `7208514`. Hai tệp JavaScript trong bản triển khai gọi API cùng địa chỉ với trang web. Dịch vụ `tra-cuu-dong-y` phục vụ giao diện và API tại `127.0.0.1:18420`, còn Ollama dùng `127.0.0.1:11434` với model `qwen3:8b`. Kho dữ liệu ban đầu giữ trạng thái chờ duyệt.
+
+Chạy `sudo systemctl start tra-cuu-dong-y-tunnel` để cấp URL HTTPS tạm thời. Xem URL mới nhất bằng `sudo journalctl -u tra-cuu-dong-y-tunnel -n 40 --no-pager`. URL có thể đổi khi dịch vụ tunnel khởi động lại. Để thu hồi quyền truy cập từ Internet, chạy `sudo systemctl stop tra-cuu-dong-y-tunnel` trên máy ảo.
+
+Khi cập nhật backend, chỉ khởi động lại `tra-cuu-dong-y.service`. Tunnel dùng `Wants=tra-cuu-dong-y.service` để giữ tiến trình và hostname hiện tại qua các lần khởi động lại app. Quick Tunnel vẫn có thể cấp hostname khác nếu chính tunnel hoặc VM khởi động lại.
+
+Mục **Tra cứu kho sách** mở cho mọi người. Có thể tìm theo tên vị thuốc, bài thuốc, tên sách hoặc nhập số trang. Bấm tên kết quả để xem sách và trang. Khi tìm được nguồn đã duyệt phù hợp, Ollama trả lời dựa trên nguồn đó. Khi thiếu nguồn, Ollama chọn một câu hỏi làm rõ từ danh sách định sẵn. Cảnh báo cấp cứu vẫn được xử lý trước bước tìm nguồn và gọi model.
+
+Khi thiếu đoạn đã duyệt phù hợp, Hỏi đáp cũng có thể gợi ý tối đa ba trang PDF khớp từ khóa từ hai bộ OCR, *Dược học cổ truyền* và *Nam dược thần hiệu*. Các gợi ý hiện nhãn **OCR chưa thẩm định**. PDF và văn bản OCR giữ trong `reference-library/` trên VM, ngoài thư mục web. Chạy `python -m backend.ocr_library reference-library` trong môi trường Python của app để dựng lại chỉ mục từ các tệp OCR theo trang.
+
+Trang chính ưu tiên tra cứu trên điện thoại. Ô tìm sách nằm đầu trang, còn nút micro hiện nhãn theo trạng thái ghi âm. Whisper lọc đoạn không có lời nói. Bản chép lời được điền vào ô nhập để người dùng sửa trước khi bấm **Gửi câu hỏi**. Khi cập nhật riêng giao diện, dịch vụ đọc trực tiếp tệp trong `frontend/` trên VM. Sao lưu các tệp sắp thay, giữ cấu hình API cùng địa chỉ trong `app.js`, rồi kiểm tra HTML và tài nguyên mới qua link HTTPS hiện hành. Để quay lại giao diện trước bản `53fd964ede90`, dùng bản sao tại `~/apps/tra-cuu-dong-y/previous-frontend.XIxtvQ`.
 
 ### 3. Cấp vai trò thầy thuốc
 
@@ -180,6 +194,10 @@ Test dùng thư mục dữ liệu, DB và vector tạm, không đụng `data/` t
 - Task 22–24: hàng đợi + cache, quyên góp, triển khai — chưa làm
 
 ## Dữ liệu hiện có
+
+Chi tiết **Bài thuốc** có mục **Nội dung trong sách**. Bản ghi đã duyệt hiển thị phần chép trong kho theo từng trường có sẵn. Với bản ghi chờ duyệt, người đọc vẫn xem được thông tin thư mục và số trang để đối chiếu.
+
+Menu trang chính gồm **Bài thuốc**, **Bữa ăn hằng ngày**, **Cây & vị thuốc**, **Kho sách** và **Hỏi đáp**. Ba mục đầu đọc danh mục từ kho JSON, có tìm kiếm theo tên và phân trang. Bấm vào tên mỗi mục để xem thông tin thư mục có sẵn, như tên khác, mục trong sách, nguồn và trang. Chi tiết bài thuốc hiện tên các vị đã được liên kết trong kho. Chi tiết vị thuốc hiện tối đa tám tên bài có liên kết. Luồng tra cứu kho sách, hỏi đáp và micro nằm trong hai mục tương ứng.
 
 - Bệnh lý: Mất ngủ (BL001), Cảm lạnh (BL002)
 - Thảo dược: Bạc Hà (TD001), Đương Quy (TD002)
