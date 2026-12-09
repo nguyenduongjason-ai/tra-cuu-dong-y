@@ -59,6 +59,7 @@
 | 22A | Cache câu trả lời (khoá = câu hỏi chuẩn hoá giữ dấu + chế độ), xoá khi dữ liệu đổi | ✅ Xong |
 | 22B | Hàng đợi gọi model: tối đa 50 câu chờ, 1–2 luồng, `GET /api/ask/{ma}` lấy kết quả | ✅ Xong |
 | 22C | Trang hỏi đáp hiện vị trí / thời gian chờ, tự lấy kết quả; tài liệu | ✅ Xong |
+| 22D | Khoá cache gắn dấu vân tay SHA-256 nội dung 3 file JSON; 503 kèm `Retry-After: 30`; job xong/lỗi xoá câu hỏi gốc; không cache câu `can_hoi_them` | ✅ Xong |
 | 23–24 | Quyên góp, triển khai | ⏳ Chưa làm |
 
 Kiểm thử: `python -m pytest tests` (dùng dữ liệu tạm, không đụng `data/` thật).
@@ -230,7 +231,7 @@ Kiểm thử: `python -m pytest tests` (dùng dữ liệu tạm, không đụng 
 - **⛔ Đang bị chặn.** Chỉ bắt đầu khi có đủ 3 thứ: (1) sách nguồn do chủ dự án cung cấp (bản giấy chụp/scan hoặc file), (2) danh sách 50 bệnh / 50 thuốc đã được chủ dự án chốt, (3) một thầy thuốc thật nhận làm người duyệt (tài khoản `bac_si`).
 - **Cách làm khi được mở:** chia thành nhiều đợt nhỏ, mỗi đợt khoảng 5 bản ghi, mỗi đợt 1 commit. Nội dung chép từ sách người dùng đưa, ghi đúng `nguon_sach` + `trang`; KHÔNG tự bịa tên khoa học, liều lượng, bài thuốc, tên sách hay số trang. Bản ghi mới luôn `pending`; chỉ thầy thuốc duyệt trên `admin.html` mới thành `verified`. Thuốc phải được nhập và duyệt trước bệnh dùng nó. Việc chép lặp lại này hợp giao cho Cline, người kiểm tra đối chiếu lại với trang sách trước khi commit.
 
-#### Task 22 — Hàng đợi và cache cho trên 50 người cùng lúc ✅ (đã tách thành 22A cache / 22B hàng đợi / 22C giao diện + tài liệu)
+#### Task 22 — Hàng đợi và cache cho trên 50 người cùng lúc ✅ (đã tách thành 22A cache / 22B hàng đợi / 22C giao diện + tài liệu / 22D khoá cache gắn dấu vân tay dữ liệu)
 
 > Đã làm khác bản thiết kế ở 3 điểm: (1) chuẩn hoá câu hỏi GIỮ dấu tiếng Việt ("ba" / "bà" khác nhau); (2) hàng đợi dùng thread thay cho `asyncio.Queue` vì `ask_rag` là hàm chặn; (3) câu chưa có trong cache trả mã yêu cầu ngay, kết quả lấy bằng `GET /api/ask/{ma}`. Chi tiết ở README, mục "Cache và hàng đợi".
 

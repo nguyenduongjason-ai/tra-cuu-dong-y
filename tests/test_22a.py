@@ -192,3 +192,62 @@ def test_gioi_han_so_dong(monkeypatch):
     assert so_dong_cache() == 3
     assert queue_cache.lay_cache("câu 4", "nguoi_dan") is not None
     assert queue_cache.lay_cache("câu 0", "nguoi_dan") is None
+
+
+# ---------- Task 22D: khoá gắn với nội dung dữ liệu ----------
+
+def _kq_co_nguon(can_hoi_them=False):
+    return rag.AskResponse(cau_tra_loi="Theo sách.", nguon=["Tên sách: A"],
+                           can_hoi_them=can_hoi_them, canh_bao_cap_cuu=False)
+
+
+def _doi_du_lieu(kho):
+    p = kho / "benh_ly.json"
+    p.write_text(p.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+
+
+def test_doi_json_thi_khong_dung_cache_cu(kho):
+    assert queue_cache.ghi_cache("mất ngủ", "nguoi_dan", _kq_co_nguon(), queue_cache.the_he())
+    assert queue_cache.lay_cache("mất ngủ", "nguoi_dan") is not None
+    _doi_du_lieu(kho)
+    assert queue_cache.lay_cache("mất ngủ", "nguoi_dan") is None
+
+
+def test_ghi_bang_khoa_cu_sau_khi_doi_json_thi_khong_doc_duoc(kho):
+    khoa_cu = queue_cache.tao_khoa("mất ngủ", "nguoi_dan")  # tính trước khi trả lời
+    _doi_du_lieu(kho)  # JSON đổi trong lúc model đang trả lời
+    assert queue_cache.ghi_cache("mất ngủ", "nguoi_dan", _kq_co_nguon(),
+                                 queue_cache.the_he(), khoa=khoa_cu)
+    assert so_dong_cache() == 1  # ghi dưới khoá cũ...
+    assert queue_cache.lay_cache("mất ngủ", "nguoi_dan") is None  # ...nên không đọc được
+
+
+def test_ingest_tien_trinh_khac_xoa_cache_truc_tiep(kho):
+    """Ingest ở tiến trình riêng xoá cache trong CSDL, thế hệ ở máy chủ không đổi.
+
+    Câu trả lời tính từ dữ liệu cũ vẫn không được dùng lại nhờ dấu vân tay dữ liệu.
+    """
+    khoa_cu = queue_cache.tao_khoa("mất ngủ", "nguoi_dan")
+    _doi_du_lieu(kho)
+    db = SessionLocal()  # mô phỏng tiến trình khác: xoá thẳng, không qua xoa_cache()
+    db.query(AnswerCache).delete(synchronize_session=False)
+    db.commit()
+    db.close()
+    assert queue_cache.ghi_cache("mất ngủ", "nguoi_dan", _kq_co_nguon(),
+                                 queue_cache.the_he(), khoa=khoa_cu)
+    assert queue_cache.lay_cache("mất ngủ", "nguoi_dan") is None
+
+
+def test_thieu_file_json_thi_khong_dung_cache(kho):
+    assert queue_cache.ghi_cache("mất ngủ", "nguoi_dan", _kq_co_nguon(), queue_cache.the_he())
+    (kho / "thuc_an.json").unlink()
+    assert queue_cache.tao_khoa("mất ngủ", "nguoi_dan") is None
+    assert queue_cache.lay_cache("mất ngủ", "nguoi_dan") is None
+    assert queue_cache.ghi_cache("mất ngủ", "nguoi_dan", _kq_co_nguon(),
+                                 queue_cache.the_he()) is False
+
+
+def test_khong_luu_cau_can_hoi_them(kho):
+    assert queue_cache.ghi_cache("mất ngủ", "nguoi_dan", _kq_co_nguon(can_hoi_them=True),
+                                 queue_cache.the_he()) is False
+    assert so_dong_cache() == 0

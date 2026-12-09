@@ -132,12 +132,12 @@ Model chạy trên một GPU nên mỗi lúc chỉ trả lời được 1–2 c�
 2. **Câu đã có trong cache** (cùng câu hỏi + cùng chế độ): trả ngay, `tu_cache: true`, không gọi model.
 3. **Câu còn lại** xếp hàng: trả ngay `trang_thai: "dang_cho"` (hoặc `"dang_xu_ly"`), `ma_yeu_cau`, `vi_tri` (1 = người tiếp theo, 0 = đang được trả lời) và `thoi_gian_cho_uoc_tinh_giay`. Gọi `GET /api/ask/{ma_yeu_cau}` (trang hỏi đáp tự gọi mỗi 2 giây) tới khi `trang_thai` là `"xong"` (có câu trả lời) hoặc `"loi"`. Kết quả giữ 10 phút; quá hạn hoặc mã lạ trả 404.
 
-Câu hỏi rỗng hoặc dài quá 1000 ký tự trả 400. Có quá 50 câu đang chờ thì trả 503 "Đang có quá nhiều người hỏi cùng lúc". Cùng câu + cùng chế độ đang chờ thì dùng chung một yêu cầu (model chỉ trả lời một lần).
+Câu hỏi rỗng hoặc dài quá 1000 ký tự trả 400. Có quá 50 câu đang chờ thì trả 503 "Đang có quá nhiều người hỏi cùng lúc" kèm header `Retry-After: 30`. Cùng câu + cùng chế độ đang chờ thì dùng chung một yêu cầu (model chỉ trả lời một lần).
 
 Quy tắc cache:
 
-- Khoá = câu hỏi đã chuẩn hoá (chữ thường, bỏ dấu câu, gộp khoảng trắng, **giữ dấu tiếng Việt**) + chế độ. Không bỏ dấu tiếng Việt vì "ba" / "bà" / "bá" là các chữ khác nhau.
-- Chỉ lưu câu trả lời có nguồn sách. Không lưu cảnh báo cấp cứu, câu "chưa tìm thấy trong sách" hay "máy chủ đang bận".
+- Khoá = phiên bản cache + câu hỏi đã chuẩn hoá (chữ thường, bỏ dấu câu, gộp khoảng trắng, **giữ dấu tiếng Việt**) + chế độ + dấu vân tay SHA-256 nội dung 3 file JSON dữ liệu (`benh_ly.json`, `thao_duoc.json`, `thuc_an.json` trong `DONG_Y_DATA_DIR`). Không bỏ dấu tiếng Việt vì "ba" / "bà" / "bá" là các chữ khác nhau. Khoá được tính trước khi bắt đầu trả lời và dùng đúng khoá đó khi ghi, nên dữ liệu đổi trong lúc model đang trả lời (kể cả ingest chạy ở tiến trình riêng) thì câu trả lời cũ không được dùng lại. Không đọc được file JSON thì không dùng cache.
+- Chỉ lưu câu trả lời có nguồn sách và không cần hỏi thêm. Không lưu cảnh báo cấp cứu, câu "chưa tìm thấy trong sách" hay "máy chủ đang bận".
 - Duyệt / từ chối / sửa (trang admin), chạy `python -m backend.ingest` và khởi động lại máy chủ đều xoá toàn bộ cache. Câu trả lời bắt đầu tính trước lúc xoá mà xong sau lúc xoá sẽ không được lưu. Xoá cache lỗi thì cache tạm tắt cho tới lần xoá thành công.
 - Cache hết hạn sau 7 ngày, giữ tối đa 2000 câu.
 
@@ -189,7 +189,7 @@ Test dùng thư mục dữ liệu, DB và vector tạm, không đụng `data/` t
 - Task 20D: log tiếng Việt UTF-8 trên Windows; thuốc / món ăn mất `verified` thì bệnh đã duyệt liên quan về chờ duyệt — xong
 - Task 20E: chỉ hạ bệnh khi thuốc mất `verified`; món ăn không làm bệnh về chờ duyệt — xong
 - Task 21: nhập 50 bệnh / 50 thuốc từ sách — **bị chặn**, chờ sách nguồn, danh sách đã chốt và thầy thuốc duyệt
-- Task 22A / 22B / 22C: cache câu trả lời, hàng đợi gọi model, giao diện chờ — xong
+- Task 22A / 22B / 22C / 22D: cache câu trả lời (khoá gắn với dấu vân tay dữ liệu), hàng đợi gọi model, giao diện chờ — xong
 - Task 23–24: quyên góp, triển khai — chưa làm
 
 ## Dữ liệu hiện có

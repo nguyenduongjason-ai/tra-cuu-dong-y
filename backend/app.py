@@ -90,7 +90,8 @@ def ask_endpoint(request: AskRequest):
     try:
         return _tu_hang_doi(queue_cache.hang_doi.gui(cau_hoi, request.che_do))
     except queue_cache.HangDoiDay:
-        raise HTTPException(status_code=503, detail=CAU_HANG_DOI_DAY)
+        raise HTTPException(status_code=503, detail=CAU_HANG_DOI_DAY,
+                            headers={"Retry-After": "30"})
 
 
 @app.get("/api/ask/{ma_yeu_cau}", response_model=AskResponse)

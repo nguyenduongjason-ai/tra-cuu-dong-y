@@ -1,7 +1,13 @@
 """Task 22A: cache câu trả lời (bảng answer_cache trong SQLite). Task 22B: hàng đợi (cuối file).
+Task 22D: khoá cache gắn với dấu vân tay nội dung dữ liệu.
 
 Quy tắc:
-- Khoá cache = câu hỏi đã chuẩn hoá + chế độ (cùng câu, chế độ khác -> khoá khác).
+- Khoá cache = phiên bản cache + câu hỏi đã chuẩn hoá + chế độ + SHA-256 nội dung
+  3 file JSON dữ liệu (cùng câu, chế độ hoặc dữ liệu khác -> khoá khác). Khoá được
+  tính trước khi bắt đầu trả lời và dùng đúng khoá đó khi ghi, nên câu trả lời tính
+  từ dữ liệu cũ không đọc được sau khi dữ liệu đã đổi, kể cả khi tiến trình ingest
+  riêng xoá cache trong lúc câu đang được trả lời. Không đọc được file JSON thì
+  không dùng cache.
   Chuẩn hoá: Unicode NFC, chữ thường, bỏ dấu câu, gộp khoảng trắng. GIỮ dấu tiếng
   Việt: "ba" / "bà" / "bá" là các chữ khác nhau, bỏ dấu dễ trả nhầm câu trả lời
   của câu khác.
@@ -19,6 +25,7 @@ Quy tắc:
 """
 import hashlib
 import json
+import os
 import re
 import threading
 import unicodedata
@@ -32,6 +39,8 @@ from backend.schemas import AskResponse
 
 THOI_HAN_CACHE = timedelta(days=7)
 SO_DONG_TOI_DA = 2000
+PHIEN_BAN_CACHE = "22d"
+FILE_DU_LIEU = ("benh_ly.json", "thao_duoc.json", "thuc_an.json")
 
 _khoa = threading.Lock()
 _the_he = 0
@@ -50,8 +59,34 @@ def chuan_hoa_che_do(che_do: str) -> str:
     return che_do if che_do in PROMPT_THEO_CHE_DO else "nguoi_dan"
 
 
-def tao_khoa(cau_hoi: str, che_do: str) -> str:
-    tho = chuan_hoa_cau_hoi(cau_hoi) + "|" + chuan_hoa_che_do(che_do)
+def dau_van_tay_du_lieu() -> Optional[str]:
+    """SHA-256 nội dung 3 file JSON trong DONG_Y_DATA_DIR; None nếu không đọc được."""
+    thu_muc = os.environ.get("DONG_Y_DATA_DIR", "data")
+    bam = hashlib.sha256()
+    try:
+        for ten in FILE_DU_LIEU:
+            bam.update(ten.encode("utf-8") + b"\0")
+            with open(os.path.join(thu_muc, ten), "rb") as f:
+                for doan in iter(lambda: f.read(1024 * 1024), b""):
+                    bam.update(doan)
+            bam.update(b"\0")
+    except OSError as e:
+        print(f"[cache] Không đọc được dữ liệu để tính khoá cache: {e}")
+        return None
+    return bam.hexdigest()
+
+
+def tao_khoa(cau_hoi: str, che_do: str) -> Optional[str]:
+    """Khoá cache theo câu hỏi, chế độ và nội dung dữ liệu hiện tại.
+
+    Trả None khi không đọc được dữ liệu: lúc đó không đọc/ghi cache, để không
+    trả câu trả lời tính từ dữ liệu cũ.
+    """
+    van_tay = dau_van_tay_du_lieu()
+    if van_tay is None:
+        return None
+    tho = "|".join((PHIEN_BAN_CACHE, chuan_hoa_cau_hoi(cau_hoi),
+                    chuan_hoa_che_do(che_do), van_tay))
     return hashlib.sha256(tho.encode("utf-8")).hexdigest()
 
 
@@ -61,14 +96,21 @@ def the_he() -> int:
 
 
 def nen_luu(kq: AskResponse) -> bool:
-    return bool(kq.nguon) and not kq.canh_bao_cap_cuu and bool(kq.cau_tra_loi)
+    return (bool(kq.nguon) and not kq.canh_bao_cap_cuu
+            and not kq.can_hoi_them and bool(kq.cau_tra_loi))
 
 
-def lay_cache(cau_hoi: str, che_do: str) -> Optional[AskResponse]:
-    """Câu trả lời đã lưu (còn hạn) hoặc None."""
+def lay_cache(cau_hoi: str, che_do: str, khoa: Optional[str] = None) -> Optional[AskResponse]:
+    """Câu trả lời đã lưu (còn hạn) hoặc None.
+
+    Truyền khoa đã tính trước khi bắt đầu trả lời để đọc/ghi cùng một khoá.
+    """
     if _tat:
         return None
-    khoa = tao_khoa(cau_hoi, che_do)
+    if khoa is None:
+        khoa = tao_khoa(cau_hoi, che_do)
+    if khoa is None:
+        return None
     db = SessionLocal()
     try:
         dong = db.get(AnswerCache, khoa)
@@ -87,11 +129,19 @@ def lay_cache(cau_hoi: str, che_do: str) -> Optional[AskResponse]:
         db.close()
 
 
-def ghi_cache(cau_hoi: str, che_do: str, kq: AskResponse, the_he_luc_bat_dau: int) -> bool:
-    """Lưu câu trả lời. Bỏ qua nếu không nên lưu hoặc dữ liệu đã đổi từ lúc bắt đầu."""
+def ghi_cache(cau_hoi: str, che_do: str, kq: AskResponse, the_he_luc_bat_dau: int,
+              khoa: Optional[str] = None) -> bool:
+    """Lưu câu trả lời. Bỏ qua nếu không nên lưu hoặc dữ liệu đã đổi từ lúc bắt đầu.
+
+    Truyền khoa đã tính trước khi bắt đầu trả lời: nếu JSON đổi trong lúc model
+    đang trả lời, câu trả lời chỉ ghi dưới khoá cũ nên lần hỏi sau không đọc được.
+    """
     if not nen_luu(kq):
         return False
-    khoa = tao_khoa(cau_hoi, che_do)
+    if khoa is None:
+        khoa = tao_khoa(cau_hoi, che_do)
+    if khoa is None:
+        return False
     noi_dung = json.dumps(kq.model_dump(include={"cau_tra_loi", "nguon", "can_hoi_them", "canh_bao_cap_cuu"}),
                           ensure_ascii=False)
     with _khoa:  # so thế hệ và ghi liền một khối với xoa_cache
@@ -145,7 +195,6 @@ def xoa_cache() -> None:
 # - Kết quả giữ GIU_KET_QUA rồi bỏ. Chỉ chạy 1 tiến trình máy chủ (uvicorn 1 worker).
 
 import math  # noqa: E402
-import os  # noqa: E402
 import secrets  # noqa: E402
 import time  # noqa: E402
 from collections import deque  # noqa: E402
@@ -184,7 +233,9 @@ class HangDoi:
     # ---------- phía người hỏi ----------
 
     def gui(self, cau_hoi: str, che_do: str) -> Dict[str, Any]:
-        khoa = tao_khoa(cau_hoi, che_do)
+        # Không tính được khoá (dữ liệu không đọc được) thì không gộp câu trùng:
+        # mỗi câu một yêu cầu riêng, và _tra_loi sẽ không dùng cache.
+        khoa = tao_khoa(cau_hoi, che_do) or f"khong-cache:{secrets.token_urlsafe(16)}"
         with self._cv:
             if self._dung:
                 raise HangDoiDay()
@@ -227,6 +278,9 @@ class HangDoi:
         """Bỏ các câu đang chờ và cho luồng xử lý thoát (câu đang chạy dở vẫn chạy xong)."""
         with self._cv:
             self._dung = True
+            for ma in self._cho:
+                self._yc[ma]["cau_hoi"] = ""  # không giữ câu hỏi gốc của câu bị bỏ
+                self._theo_khoa.pop(self._yc[ma]["khoa"], None)
             self._cho.clear()
             self._cv.notify_all()
 
@@ -258,6 +312,7 @@ class HangDoi:
             trang_thai, ket_qua = self._tra_loi(yc["cau_hoi"], yc["che_do"])
             with self._cv:
                 yc["trang_thai"], yc["ket_qua"], yc["luc_xong"] = trang_thai, ket_qua, time.monotonic()
+                yc["cau_hoi"] = ""  # xong/lỗi thì không giữ câu hỏi gốc, chỉ giữ kết quả
                 self._theo_khoa.pop(yc["khoa"], None)
                 self._thoi_gian_tb = 0.7 * self._thoi_gian_tb + 0.3 * (time.monotonic() - bat_dau)
 
@@ -265,12 +320,13 @@ class HangDoi:
     def _tra_loi(cau_hoi: str, che_do: str):
         from backend import rag  # gọi qua module để dễ thay bằng hàm giả khi test
         try:
-            da_luu = lay_cache(cau_hoi, che_do)
+            khoa = tao_khoa(cau_hoi, che_do)  # tính TRƯỚC khi trả lời (Task 22D)
+            da_luu = lay_cache(cau_hoi, che_do, khoa=khoa)
             if da_luu is not None:
                 return "xong", da_luu.model_copy(update={"tu_cache": True})
             g = the_he()
             kq = rag.ask_rag(cau_hoi, che_do)
-            ghi_cache(cau_hoi, che_do, kq, g)
+            ghi_cache(cau_hoi, che_do, kq, g, khoa=khoa)
             return "xong", kq
         except Exception as e:  # không để một câu lỗi làm chết luồng xử lý
             print(f"[hang_doi] Lỗi khi trả lời: {e!r}")

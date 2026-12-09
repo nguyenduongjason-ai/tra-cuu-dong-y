@@ -139,6 +139,7 @@ def test_hang_doi_day_tra_503(client, model, monkeypatch):
     assert gui(client, "câu 2").status_code == 200
     r = gui(client, "câu 3")
     assert r.status_code == 503 and "quá nhiều người" in r.json()["detail"]
+    assert r.headers.get("retry-after") == "30"  # Task 22D
     # cấp cứu vẫn trả ngay dù hàng đợi đầy
     cc = gui(client, "đau ngực khó thở")
     assert cc.status_code == 200 and cc.json()["canh_bao_cap_cuu"] is True and "115" in cc.json()["cau_tra_loi"]
@@ -193,3 +194,15 @@ def test_tra_loi_xong_duoc_luu_cache(client, model, hd):
     hoi(client, "mất ngủ")
     lan2 = gui(client, "mất ngủ").json()
     assert lan2["trang_thai"] == "xong" and lan2["tu_cache"] is True and len(model.da_hoi) == 1
+
+
+def test_job_xong_hoac_loi_khong_giu_cau_hoi_goc(client, model, hd, monkeypatch):
+    kq = hoi(client, "mất ngủ")
+    assert hd._yc[kq["ma_yeu_cau"]]["cau_hoi"] == ""
+
+    def tim(q, k=5, chi_verified=True):
+        raise RuntimeError("kho vector hỏng")
+    monkeypatch.setattr(rag, "search", tim)
+    loi = hoi(client, "câu gây lỗi")
+    assert loi["trang_thai"] == "loi"
+    assert hd._yc[loi["ma_yeu_cau"]]["cau_hoi"] == ""
