@@ -96,7 +96,7 @@ def rag_gia(monkeypatch):
     monkeypatch.setattr(rag, "search", lambda q, k=5, chi_verified=True: DOAN_SACH)
 
     def dat_tra_loi(text):
-        monkeypatch.setattr(rag, "chat_ollama", lambda prompt: text)
+        monkeypatch.setattr(rag, "chat_ollama", lambda prompt, **k: text)
     return dat_tra_loi
 
 

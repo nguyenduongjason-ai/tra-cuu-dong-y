@@ -1,11 +1,25 @@
+import re
 import unicodedata
 
 # Danh sách tạm, CHỜ THẦY THUỐC DUYỆT và bổ sung.
+# Báo nhầm cấp cứu an toàn hơn bỏ sót, nên danh sách thiên về bắt rộng.
 RED_FLAGS = [
     "đau ngực", "khó thở", "chảy máu nhiều", "ngất", "liệt", "đau bụng dữ dội",
     "co giật", "nôn ra máu", "ho ra máu", "đi ngoài ra máu", "méo miệng",
     "yếu nửa người", "nói khó", "lơ mơ", "bất tỉnh", "đau đầu dữ dội",
     "ngộ độc", "uống nhầm thuốc",
+    # Cách nói khẩu ngữ (thêm 10/12/2026, chờ thầy thuốc duyệt)
+    "thở không nổi", "thở không được", "không thở được", "ngưng thở", "tức ngực",
+    "hôn mê", "đột quỵ", "tai biến mạch máu não", "nhồi máu", "ngã quỵ",
+    "nói ngọng", "nhìn đôi", "tê nửa người", "sốt cao co giật",
+]
+
+# Cụm từ thường ngày có chữ trùng dấu hiệu nguy hiểm ("mãnh liệt" có "liệt"),
+# bỏ khỏi câu trước khi so để không báo nhầm.
+CUM_VO_HAI = [
+    "mãnh liệt", "nhiệt liệt", "quyết liệt", "kịch liệt", "ác liệt", "khốc liệt",
+    "oanh liệt", "thống liệt", "liệt kê", "liệt sĩ", "liệt sỹ", "ngất ngưởng", "ngất trời",
+    "thơm ngát", "ngan ngát", "xanh ngắt",
 ]
 
 def bo_dau(s: str) -> str:
@@ -39,9 +53,13 @@ def kiem_tra_cap_cuu(cau_hoi: str) -> bool:
     Returns:
         bool: True nếu có chứa từ khóa nguy hiểm
     """
-    cau_hoi_clean = bo_dau(cau_hoi)
-    for flag in RED_FLAGS:
-        flag_clean = bo_dau(flag)
-        if flag_clean in cau_hoi_clean:
-            return True
-    return False
+    cau = f" {_chuan_hoa(cau_hoi)} "
+    for cum in CUM_VO_HAI:
+        cau = cau.replace(f" {_chuan_hoa(cum)} ", " | ")
+    # So nguyên từ: "liệt" không khớp bên trong một từ khác.
+    return any(f" {_chuan_hoa(flag)} " in cau for flag in RED_FLAGS)
+
+
+def _chuan_hoa(s: str) -> str:
+    """Bỏ dấu, chữ thường, mọi ký tự không phải chữ/số thành một khoảng trắng."""
+    return " ".join(re.sub(r"[^0-9a-z]+", " ", bo_dau(s)).split())

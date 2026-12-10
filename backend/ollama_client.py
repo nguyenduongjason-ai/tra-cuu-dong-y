@@ -5,7 +5,8 @@ import json
 # Thời gian chờ tối đa một câu trả lời (giây), tránh treo vô hạn
 OLLAMA_TIMEOUT = 120
 
-def chat_ollama(prompt: str, model: str = "qwen3:8b", *, num_predict: int | None = None, timeout: int = OLLAMA_TIMEOUT) -> str:
+def chat_ollama(prompt: str, model: str = "qwen3:8b", *, system: str | None = None,
+                num_predict: int | None = None, timeout: int = OLLAMA_TIMEOUT) -> str:
     """
     Gọi Ollama API để trả lời câu hỏi
     
@@ -25,12 +26,9 @@ def chat_ollama(prompt: str, model: str = "qwen3:8b", *, num_predict: int | None
     
     payload = {
         "model": model,
-        "messages": [
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ],
+        # Chỉ dẫn nằm ở vai system; dữ liệu người dùng nằm ở vai user.
+        "messages": ([{"role": "system", "content": system}] if system else [])
+                    + [{"role": "user", "content": prompt}],
         "stream": False,
         # Tắt chế độ "suy nghĩ" của qwen3 để trả lời nhanh hơn nhiều
         "think": False,
