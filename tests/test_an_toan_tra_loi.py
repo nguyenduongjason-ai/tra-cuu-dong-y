@@ -26,6 +26,7 @@ _dem = itertools.count(1)
 @pytest.mark.parametrize("cau", [
     "thở không nổi", "tho khong noi", "tôi bị liệt chân", "con tôi co giật!", "Khó thở quá",
     "ngất xỉu", "cảm giác tức ngực", "bố tôi bị đột quỵ", "đau ngực,khó chịu", "bị liệt, mãnh liệt",
+    "khóthở", "kh\u200bo tho", "ｋｈｏ ｔｈｏ", "nôn máu", "Bố tôi bị liệt, kê thêm triệu chứng",
 ])
 def test_cap_cuu_bat_duoc(cau):
     assert kiem_tra_cap_cuu(cau) is True
@@ -48,6 +49,7 @@ DOAN_SACH = [{"id": "BL001", "text": "Mất ngủ: dùng lá vông.", "distance"
 @pytest.fixture
 def goi_model(monkeypatch):
     monkeypatch.setattr(rag, "search", lambda q, k=5, chi_verified=True: DOAN_SACH)
+    monkeypatch.setattr(rag, "con_nguyen_ven", lambda chunks: True)
     da_goi = {}
 
     def gia(prompt, **k):
@@ -75,6 +77,22 @@ def test_che_do_hoc_khong_doi_lieu_khi_sach_khong_ghi(goi_model):
 def test_chua_tim_thay_thi_khong_gan_nguon(goi_model):
     goi_model["tra_loi"] = rag.CAU_CHUA_TIM_THAY
     kq = rag.ask_rag("giá vàng hôm nay", "nguoi_dan")
+    assert kq.nguon == []
+    assert kq.can_hoi_them is True
+
+
+def test_chua_tim_thay_bo_phan_model_viet_them(goi_model):
+    goi_model["tra_loi"] = "Tôi chưa tìm thấy trong sách. Nhưng bạn cứ uống 10 lạng lá vông."
+    kq = rag.ask_rag("mất ngủ uống bao nhiêu", "hoc_lam_dong_y")
+    assert "10 lạng" not in kq.cau_tra_loi
+    assert kq.cau_tra_loi == rag.CAU_CHUA_TIM_THAY
+    assert kq.nguon == []
+
+
+def test_doan_sach_bi_thu_hoi_trong_luc_tra_loi(goi_model, monkeypatch):
+    monkeypatch.setattr(rag, "con_nguyen_ven", lambda chunks: False)
+    kq = rag.ask_rag("mất ngủ", "nguoi_dan")
+    assert "lá vông" not in kq.cau_tra_loi
     assert kq.nguon == []
     assert kq.can_hoi_them is True
 
@@ -153,3 +171,31 @@ def test_ghi_json_loi_thi_dung_lai_vector_theo_json(client, thuoc_da_duyet, monk
     # JSON vẫn verified, nên vector được dựng lại đúng như JSON
     assert du_lieu.lay_ban_ghi("thuoc", "TD001")["verification_status"] == "verified"
     assert vector_store.lay_chunk(vid)["metadata"]["verification_status"] == "verified"
+
+
+def test_con_nguyen_ven_theo_kho_vector(thuoc_da_duyet):
+    _, vid = thuoc_da_duyet
+    c = vector_store.lay_chunk(vid)
+    assert vector_store.con_nguyen_ven([c]) is True
+    assert vector_store.con_nguyen_ven([{**c, "text": c["text"] + " (bản cũ)"}]) is False
+    vector_store.xoa_chunk([vid])
+    assert vector_store.con_nguyen_ven([c]) is False
+
+
+def test_tu_choi_mon_an_xoa_ca_chunk_benh_ghep_mon(client, kho_duyet_duoc, monkeypatch):
+    from backend import admin
+    ingest.ingest_all()
+    h = bac_si(client)
+    r = client.post("/api/admin/duyet/mon_an/TA003",
+                    json={"phien_ban_du_kien": pb("mon_an", "TA003"), "trang_thai": "verified"}, headers=h)
+    assert r.status_code == 200, r.text
+    benh = du_lieu.benh_lien_quan("mon_an", "TA003")
+    assert benh, "món thử phải gắn với ít nhất một bệnh"
+    da_xoa = []
+    goc_xoa = admin.xoa_chunk
+    monkeypatch.setattr(admin, "xoa_chunk", lambda ids: (da_xoa.extend(ids), goc_xoa(ids)))
+    r = client.post("/api/admin/duyet/mon_an/TA003",
+                    json={"phien_ban_du_kien": pb("mon_an", "TA003"), "trang_thai": "rejected"}, headers=h)
+    assert r.status_code == 200, r.text
+    assert ingest.vector_id("mon_an", "TA003") in da_xoa
+    assert all(ingest.vector_id("benh", b) in da_xoa for b in benh)

@@ -89,17 +89,19 @@ def _dong_bo_vector(loai: str, id_: str, ban_truoc: Dict[str, Any]) -> Dict[str,
         }
 
 
-def _go_vector_truoc(loai: str, id_: str, hien_tai: Dict[str, Any], trang_thai_moi: str,
-                     du_kien_ha: List[Dict[str, Any]]) -> None:
+def _go_vector_truoc(loai: str, id_: str, hien_tai: Dict[str, Any], trang_thai_moi: str) -> None:
     """Bản ghi đang verified sắp mất duyệt: xoá chunk TRƯỚC khi ghi JSON.
 
     Tìm kiếm không giữ khoá dữ liệu, nên nếu ghi JSON trước rồi mới dựng vector thì
     một câu hỏi chen vào giữa vẫn nhận đoạn vừa bị thu hồi. Xoá trước thì khoảng hở
-    đó không còn; ghi JSON lỗi thì gọi _dong_bo_vector để dựng lại theo JSON.
+    đó không còn. Xoá cả chunk các bệnh có ghép nội dung thuốc / món ăn này (kể cả
+    bệnh bị hạ); _dong_bo_vector dựng lại chúng theo JSON ngay sau khi ghi.
+    Ghi JSON lỗi thì nhánh lỗi gọi _dong_bo_vector để dựng lại theo JSON hiện có.
     """
     if du_lieu.trang_thai(hien_tai) != "verified" or trang_thai_moi == "verified":
         return
-    xoa_chunk([ingest.vector_id(loai, id_)] + [ingest.vector_id("benh", b["id"]) for b in du_kien_ha])
+    benh = list(du_lieu.benh_lien_quan(loai, id_))
+    xoa_chunk([ingest.vector_id(loai, id_)] + [ingest.vector_id("benh", b) for b in dict.fromkeys(benh)])
 
 
 def _mo_audit(db: Session, user: User, hanh_dong: str, loai: str, id_: str, chi_tiet: Dict[str, Any]) -> AuditLog:
@@ -176,7 +178,7 @@ def duyet(loai: str, id_: str, body: DuyetRequest, user: User = Depends(chi_bac_
             "ghi_chu": body.ghi_chu or "",
         })
         try:
-            _go_vector_truoc(loai, id_, hien_tai, body.trang_thai, du_kien_ha)
+            _go_vector_truoc(loai, id_, hien_tai, body.trang_thai)
             truoc, sau, benh_bi_ha = du_lieu.cap_nhat_trang_thai(loai, id_, body.trang_thai,
                                                     nguoi_duyet_id=user.id, ghi_chu=body.ghi_chu,
                                                     phien_ban_du_kien=body.phien_ban_du_kien)
@@ -220,7 +222,7 @@ def sua(loai: str, id_: str, body: SuaRequest, user: User = Depends(chi_bac_si),
             "ghi_chu": body.ghi_chu or "",
         })
         try:
-            _go_vector_truoc(loai, id_, hien_tai, "pending", du_kien_ha)
+            _go_vector_truoc(loai, id_, hien_tai, "pending")
             truoc, sau, benh_bi_ha = du_lieu.sua_noi_dung(loai, id_, body.thay_doi, nguoi_sua_id=user.id,
                                                phien_ban_du_kien=body.phien_ban_du_kien)
         except Exception as e:

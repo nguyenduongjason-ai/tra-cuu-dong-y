@@ -94,6 +94,7 @@ DOAN_SACH = [{"id": "BL001", "text": "Mất ngủ: dùng lá vông.", "distance"
 @pytest.fixture
 def rag_gia(monkeypatch):
     monkeypatch.setattr(rag, "search", lambda q, k=5, chi_verified=True: DOAN_SACH)
+    monkeypatch.setattr(rag, "con_nguyen_ven", lambda chunks: True)
 
     def dat_tra_loi(text):
         monkeypatch.setattr(rag, "chat_ollama", lambda prompt, **k: text)

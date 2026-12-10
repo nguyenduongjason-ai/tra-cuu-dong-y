@@ -11,7 +11,7 @@ RED_FLAGS = [
     # Cách nói khẩu ngữ (thêm 10/12/2026, chờ thầy thuốc duyệt)
     "thở không nổi", "thở không được", "không thở được", "ngưng thở", "tức ngực",
     "hôn mê", "đột quỵ", "tai biến mạch máu não", "nhồi máu", "ngã quỵ",
-    "nói ngọng", "nhìn đôi", "tê nửa người", "sốt cao co giật",
+    "nói ngọng", "nhìn đôi", "tê nửa người", "sốt cao co giật", "nôn máu", "ói ra máu",
 ]
 
 # Cụm từ thường ngày có chữ trùng dấu hiệu nguy hiểm ("mãnh liệt" có "liệt"),
@@ -57,9 +57,20 @@ def kiem_tra_cap_cuu(cau_hoi: str) -> bool:
     for cum in CUM_VO_HAI:
         cau = cau.replace(f" {_chuan_hoa(cum)} ", " | ")
     # So nguyên từ: "liệt" không khớp bên trong một từ khác.
-    return any(f" {_chuan_hoa(flag)} " in cau for flag in RED_FLAGS)
+    if any(f" {_chuan_hoa(flag)} " in cau for flag in RED_FLAGS):
+        return True
+    # Cụm nhiều chữ viết liền ("khóthở"): so sau khi bỏ hết khoảng trắng.
+    lien = re.sub(r"[^0-9a-z]", "", cau)
+    return any(re.sub(r"[^0-9a-z]", "", _chuan_hoa(f)) in lien for f in RED_FLAGS if " " in f)
 
 
 def _chuan_hoa(s: str) -> str:
-    """Bỏ dấu, chữ thường, mọi ký tự không phải chữ/số thành một khoảng trắng."""
-    return " ".join(re.sub(r"[^0-9a-z]+", " ", bo_dau(s)).split())
+    """NFKC (chữ toàn độ -> thường), bỏ ký tự vô hình, bỏ dấu, chữ thường.
+
+    Dấu câu thành " | " để cụm vô hại không nối qua ranh giới mệnh đề
+    ("bị liệt, kê thêm" không thành "liệt kê"). Khoảng trắng thường thành một dấu cách.
+    """
+    s = "".join(c for c in unicodedata.normalize("NFKC", s) if unicodedata.category(c) != "Cf")
+    s = bo_dau(s)
+    s = re.sub(r"[^0-9a-z\s]+", " | ", s)
+    return " ".join(re.sub(r"[^0-9a-z|]+", " ", s).split())

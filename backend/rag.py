@@ -1,7 +1,7 @@
 import json
 
 from backend.schemas import AskResponse
-from backend.vector_store import search
+from backend.vector_store import con_nguyen_ven, search
 from backend.ollama_client import chat_ollama
 from backend.ocr_library import tim_trang_tham_khao
 from backend.prompts import PROMPT_THEO_CHE_DO
@@ -144,10 +144,20 @@ Câu hỏi của người dùng (JSON): {json.dumps(cau_hoi[:2000], ensure_ascii
             canh_bao_cap_cuu=False,
         )
 
-    # Model báo sách không trả lời được: không gắn nguồn, mời hỏi rõ hơn.
+    # Thầy thuốc thu hồi / sửa đoạn sách trong lúc model đang trả lời: bỏ câu trả lời.
+    if not con_nguyen_ven(lien_quan):
+        return AskResponse(
+            cau_tra_loi="Tài liệu vừa được thầy thuốc cập nhật. Bạn vui lòng hỏi lại.",
+            nguon=[],
+            can_hoi_them=True,
+            canh_bao_cap_cuu=False,
+        )
+
+    # Model báo sách không trả lời được: trả câu cố định (không giữ phần model tự viết
+    # thêm), không gắn nguồn, mời hỏi rõ hơn.
     if "chua tim thay trong sach" in bo_dau(response_text):
         return AskResponse(
-            cau_tra_loi=gan_disclaimer(response_text, che_do),
+            cau_tra_loi=gan_disclaimer(CAU_CHUA_TIM_THAY, che_do),
             nguon=[],
             can_hoi_them=True,
             canh_bao_cap_cuu=False,

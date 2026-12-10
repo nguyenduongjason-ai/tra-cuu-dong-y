@@ -61,6 +61,16 @@ def xoa_chunk(ids: List[str]) -> None:
         lay_collection().delete(ids=list(ids))
 
 
+def con_nguyen_ven(chunks: List[Dict[str, Any]]) -> bool:
+    """Các chunk vừa tìm vẫn còn, vẫn verified và chữ không đổi (chưa bị thu hồi / sửa)."""
+    if not chunks:
+        return True
+    kq = lay_collection().get(ids=[c['id'] for c in chunks], include=['metadatas', 'documents'])
+    hien_tai = {i: (m.get('verification_status'), d)
+                for i, m, d in zip(kq['ids'], kq['metadatas'], kq['documents'])}
+    return all(hien_tai.get(c['id']) == ('verified', c['text']) for c in chunks)
+
+
 def lay_chunk(id: str) -> Optional[Dict[str, Any]]:
     """Đọc một chunk theo id (dùng khi kiểm tra / test). Không có thì None."""
     kq = lay_collection().get(ids=[id], include=['metadatas', 'documents'])
