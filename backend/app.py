@@ -109,7 +109,8 @@ def danh_muc_nam_duoc(
             continue
         ten_khoa_hoc = record.get("ten_khoa_hoc") or "" if loai == "thuoc" else ""
         ten_khac = record.get("ten_han_viet") or "" if loai == "thuoc" else ""
-        if query not in _chuan_hoa_tim_sach(f"{ten} {ten_khoa_hoc} {ten_khac}"):
+        rau = record.get("rau") or "" if loai == "mon_an" else ""
+        if query not in _chuan_hoa_tim_sach(f"{ten} {ten_khoa_hoc} {ten_khac} {rau}"):
             continue
         trang = record.get("trang")
         ket_qua.append({
@@ -130,6 +131,16 @@ def danh_muc_nam_duoc(
                 "cach_dung": record.get("cach_dung") or "",
                 "luu_y": record.get("luu_y") or "",
             }
+        if loai == "mon_an":
+            ket_qua[-1]["rau"] = rau
+            ket_qua[-1]["nguon_url"] = [u for u in record.get("nguon_url") or [] if du_lieu.la_url_hop_le(u)]
+            if trang_thai == "verified":
+                ket_qua[-1]["noi_dung_sach"] = {
+                    "nguyen_lieu": record.get("nguyen_lieu") or [],
+                    "cach_lam": record.get("cach_lam") or "",
+                    "ho_tro": record.get("ho_tro") or [],
+                    "luu_y": record.get("luu_y") or "",
+                }
         if loai == "thuoc" and trang_thai == "verified":
             ket_qua[-1]["noi_dung_sach"] = {
                 "tac_dung": record.get("tac_dung") or "",

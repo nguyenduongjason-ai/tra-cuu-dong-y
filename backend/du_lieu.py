@@ -18,6 +18,7 @@ import json
 import os
 import tempfile
 import threading
+from urllib.parse import urlparse
 import time
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -60,9 +61,13 @@ TRUONG_DUOC_SUA = {
         "cach_dung": str, "lieu_luong": str, "luu_y": str,
         "nguon_sach": str, "trang": int,
     },
+    # Món ăn có thể lấy từ nguồn web (báo, bệnh viện): khi đó trang = 0 và
+    # nguon_url là danh sách link http(s) của trang chứa thông tin.
     "mon_an": {
         "ten": str, "nen_an_cho_benh_id": list, "nen_kieng_cho_benh_id": list,
-        "ghi_chu": str, "nguon_sach": str, "trang": int,
+        "ghi_chu": str, "rau": str, "nguyen_lieu": list, "cach_lam": str,
+        "ho_tro": list, "luu_y": str, "nguon_url": list,
+        "nguon_sach": str, "trang": int,
     },
     "bai_thuoc": {
         "ten": str, "benh_id": str, "muc_benh": str, "chu_tri": str,
@@ -267,6 +272,18 @@ def _chuoi_co_noi_dung(x: Any) -> bool:
     return isinstance(x, str) and bool(x.strip())
 
 
+def la_url_hop_le(x: Any) -> bool:
+    """Link nguồn chỉ nhận http/https có tên miền, không khoảng trắng."""
+    if not isinstance(x, str) or any(c.isspace() for c in x):
+        return False
+    try:
+        phan = urlparse(x)
+        phan.port  # cổng sai dạng (chữ, quá lớn) ném ValueError
+    except ValueError:  # ví dụ "https://[::1" thiếu ngoặc đóng
+        return False
+    return phan.scheme in ("http", "https") and bool(phan.hostname)
+
+
 def loi_khi_duyet(loai: str, record: Dict[str, Any]) -> List[str]:
     """Các lý do KHÔNG được duyệt bản ghi này (rỗng = được duyệt).
 
@@ -283,7 +300,13 @@ def loi_khi_duyet(loai: str, record: Dict[str, Any]) -> List[str]:
     if not _chuoi_co_noi_dung(record.get("nguon_sach")):
         loi.append("Thiếu nguồn sách")
     trang = record.get("trang")
-    if isinstance(trang, bool) or not isinstance(trang, int) or trang <= 0:
+    co_trang = not isinstance(trang, bool) and isinstance(trang, int) and trang > 0
+    if loai == "mon_an" and not co_trang:
+        # Món ăn từ nguồn web: thay số trang bằng link nguồn hợp lệ.
+        url = record.get("nguon_url")
+        if not (isinstance(url, list) and url and all(la_url_hop_le(u) for u in url)):
+            loi.append("Thiếu số trang hoặc link nguồn (nguon_url là danh sách link http/https)")
+    elif not co_trang:
         loi.append("Thiếu số trang (phải là số nguyên lớn hơn 0)")
     if loai == "benh":
         lien_ket = record.get("bai_thuoc_id") or []
@@ -450,6 +473,9 @@ def kiem_tra_thay_doi(loai: str, thay_doi: Dict[str, Any]) -> Dict[str, Any]:
     if la:
         raise LoiDuLieu(f"Không được sửa các trường: {', '.join(la)}")
     sach = {k: _kiem_tra_gia_tri(k, cho_phep[k], v) for k, v in thay_doi.items()}
+    url_sai = [u for u in sach.get("nguon_url", []) if not la_url_hop_le(u)]
+    if url_sai:
+        raise LoiDuLieu(f"nguon_url có link không hợp lệ (chỉ nhận http/https): {', '.join(url_sai[:3])}")
     if "ten" in sach and not sach["ten"]:
         raise LoiDuLieu("Tên không được để trống")
     return sach

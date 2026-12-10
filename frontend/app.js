@@ -42,12 +42,15 @@ function taoMucDanhMuc(record) {
         sourceTag.textContent = 'Từ sách';
         title.append(' ', sourceTag);
     }
+    const laNguonWeb = Array.isArray(record.nguon_url) && record.nguon_url.length > 0 && !record.trang;
     const fields = [
         ['Tên khác', record.ten_khac],
         ['Tên khoa học', record.ten_khoa_hoc],
+        ['Rau chính', record.rau],
         ['Mục trong sách', record.muc_sach],
-        ['Nguồn sách', record.nguon_sach],
+        [laNguonWeb ? 'Nguồn' : 'Nguồn sách', record.nguon_sach],
         ['Trang', record.trang],
+        ['Link nguồn', laNguonWeb ? record.nguon_url : '', 'url'],
         ['Vị có tên trong danh mục', record.vi_lien_ket?.length ? record.vi_lien_ket : '', 'thuoc'],
         ['Bài thuốc liên quan', record.bai_lien_ket?.length ? record.bai_lien_ket : '', 'bai_thuoc'],
     ].filter(([, value]) => value);
@@ -59,7 +62,20 @@ function taoMucDanhMuc(record) {
             const term = document.createElement('dt');
             term.textContent = label;
             const description = document.createElement('dd');
-            if (loaiLienKet) {
+            if (loaiLienKet === 'url') {
+                for (const url of value) {
+                    let phan;
+                    try { phan = new URL(url); } catch { continue; } // link lỗi: bỏ qua, không làm hỏng cả danh sách
+                    if (phan.protocol !== 'http:' && phan.protocol !== 'https:') continue;
+                    if (description.childNodes.length) description.append(document.createElement('br'));
+                    const a = document.createElement('a');
+                    a.href = phan.href;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.textContent = phan.hostname;
+                    description.append(a);
+                }
+            } else if (loaiLienKet) {
                 value.forEach((ten, i) => {
                     if (i) description.append(' · ');
                     description.append(taoLienKet(ten, loaiLienKet));
@@ -78,11 +94,13 @@ function taoMucDanhMuc(record) {
         note.textContent = `Đang hiện ${record.bai_lien_ket.length} trong ${record.tong_bai_lien_ket} bài có liên kết.`;
         body.append(note);
     }
-    if ((record.muc_sach !== undefined && record.vi_lien_ket) || (record.bai_lien_ket && record.noi_dung_sach)) {
+    const laMonAn = record.rau !== undefined;
+    if ((record.muc_sach !== undefined && record.vi_lien_ket) || (record.bai_lien_ket && record.noi_dung_sach)
+        || (laMonAn && (record.noi_dung_sach || laNguonWeb))) {
         const excerpt = document.createElement('section');
         excerpt.className = 'catalog-excerpt';
         const heading = document.createElement('h3');
-        heading.textContent = 'Nội dung trong sách';
+        heading.textContent = laNguonWeb ? 'Nội dung từ nguồn' : 'Nội dung trong sách';
         excerpt.append(heading);
         const content = record.noi_dung_sach;
         if (content) {
@@ -93,7 +111,10 @@ function taoMucDanhMuc(record) {
                 ['Thành phần theo sách', content.thanh_phan?.join('\n')],
                 ['Cách dùng theo sách', content.cach_dung],
                 ['Liều lượng theo sách', content.lieu_luong],
-                ['Lưu ý trong sách', content.luu_y],
+                ['Hỗ trợ', content.ho_tro?.join(', ')],
+                ['Nguyên liệu', content.nguyen_lieu?.join('\n')],
+                ['Cách làm', content.cach_lam],
+                [laNguonWeb ? 'Lưu ý' : 'Lưu ý trong sách', content.luu_y],
             ]) {
                 if (!value) continue;
                 const term = document.createElement('dt');
@@ -105,7 +126,9 @@ function taoMucDanhMuc(record) {
             excerpt.append(list);
         } else {
             const note = document.createElement('p');
-            note.textContent = 'Tên mục và số trang ở trên giúp bạn đối chiếu sách gốc. Phần trích chi tiết sẽ hiện sau khi được duyệt.';
+            note.textContent = laNguonWeb
+                ? 'Bấm link nguồn ở trên để đọc bài gốc. Nguyên liệu, cách làm và lưu ý sẽ hiện sau khi thầy thuốc duyệt.'
+                : 'Tên mục và số trang ở trên giúp bạn đối chiếu sách gốc. Phần trích chi tiết sẽ hiện sau khi được duyệt.';
             excerpt.append(note);
         }
         body.append(excerpt);

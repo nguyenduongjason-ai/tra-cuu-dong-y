@@ -26,7 +26,11 @@ const TRUONG_SUA = {
     mon_an: [
         ["ten", "Tên món", "chuoi"], ["nen_an_cho_benh_id", "Nên ăn cho bệnh (mã BL...)", "ds"],
         ["nen_kieng_cho_benh_id", "Nên kiêng cho bệnh (mã BL...)", "ds"], ["ghi_chu", "Ghi chú", "doan"],
-        ["nguon_sach", "Nguồn sách", "chuoi"], ["trang", "Trang", "so"],
+        ["rau", "Rau chính", "chuoi"], ["nguyen_lieu", "Nguyên liệu (mỗi thứ một dòng)", "ds"],
+        ["cach_lam", "Cách làm", "doan"], ["ho_tro", "Hỗ trợ (mỗi chứng một dòng)", "ds"],
+        ["luu_y", "Lưu ý", "doan"],
+        ["nguon_sach", "Nguồn sách / trang web", "chuoi"], ["trang", "Trang (0 nếu là nguồn web)", "so"],
+        ["nguon_url", "Link nguồn web (mỗi link một dòng)", "ds"],
     ],
     bai_thuoc: [
         ["ten", "Tên bài thuốc", "chuoi"], ["benh_id", "Mã bệnh (BL...)", "chuoi"],

@@ -81,6 +81,15 @@ def _chi_giu_benh_mau(p) -> None:
     _json.dump(goc, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 
+def _chi_giu_mon_an_mau(p) -> None:
+    """Món ăn lấy từ nguồn web (id TAR...) cũng bỏ khỏi bản sao test."""
+    import json as _json
+    goc = _json.load(open(p, encoding="utf-8"))
+    ds = goc["food_database"]["records"]
+    goc["food_database"]["records"] = [m for m in ds if not str(m.get("id", "")).startswith("TAR")]
+    _json.dump(goc, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+
 @pytest.fixture
 def kho(tmp_path, monkeypatch):
     """Chép 4 file JSON mẫu sang thư mục tạm, vector cũng ở thư mục tạm."""
@@ -92,6 +101,7 @@ def kho(tmp_path, monkeypatch):
     _chi_giu_thuoc_mau(thu_muc / "thao_duoc.json")
     _chi_giu_bai_thuoc_mau(thu_muc / "bai_thuoc.json")
     _chi_giu_benh_mau(thu_muc / "benh_ly.json")
+    _chi_giu_mon_an_mau(thu_muc / "thuc_an.json")
     monkeypatch.setenv("DONG_Y_DATA_DIR", str(thu_muc))
     monkeypatch.setenv("DONG_Y_VECTOR_DIR", str(tmp_path / "vec"))
     vector_store.dat_lai_ket_noi()

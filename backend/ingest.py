@@ -128,6 +128,24 @@ def chunk_bai_thuoc(bt: Dict[str, Any]) -> str:
     return '. '.join(p for p in phan if p)
 
 
+def chunk_mon_an(m: Dict[str, Any]) -> str:
+    """Đoạn văn của một món ăn. Lưu ý luôn đi cùng món để câu trả lời không bỏ sót.
+    Không đưa mã nội bộ (nen_an_cho_benh_id...) hay link vào đoạn văn."""
+    def noi(x, sep=', '):
+        return sep.join(str(i) for i in x) if isinstance(x, list) else str(x or '')
+
+    phan = [
+        f"Món ăn: {m.get('ten', '')}",
+        f"Rau chính: {m.get('rau', '')}" if m.get('rau') else '',
+        f"Hỗ trợ: {noi(m.get('ho_tro'))}" if m.get('ho_tro') else '',
+        f"Nguyên liệu: {noi(m.get('nguyen_lieu'))}" if m.get('nguyen_lieu') else '',
+        f"Cách làm: {m.get('cach_lam', '')}" if m.get('cach_lam') else '',
+        f"Lưu ý: {m.get('luu_y', '')}" if m.get('luu_y') else '',
+        str(m.get('ghi_chu') or ''),
+    ]
+    return '. '.join(p for p in phan if p)
+
+
 def vector_id(loai: str, id_: str) -> str:
     return f"{TIEN_TO_VECTOR[loai]}_{id_}"
 
@@ -148,7 +166,7 @@ def tao_chunk(loai: str, record: Dict[str, Any], thuoc_theo_id=None, mon_an=None
         text = ' '.join(str(record.get(k) or '') for k in
                         ('ten', 'ten_khoa_hoc', 'ten_han_viet', 'tac_dung', 'cach_dung', 'lieu_luong', 'luu_y'))
     else:
-        text = ' '.join(str(record.get(k) or '') for k in ('ten', 'ghi_chu'))
+        text = chunk_mon_an(record)
 
     metadata = {
         'type': TIEN_TO_VECTOR[loai],
@@ -158,6 +176,8 @@ def tao_chunk(loai: str, record: Dict[str, Any], thuoc_theo_id=None, mon_an=None
         'ten': record.get('ten') or '',
         # ChromaDB chỉ nhận str/int/float/bool, không nhận None
         'trang': int(record.get('trang') or 0),
+        # Nguồn web (món ăn): ChromaDB không nhận list nên nối bằng khoảng trắng
+        'nguon_url': ' '.join(u for u in (record.get('nguon_url') or []) if du_lieu.la_url_hop_le(u)),
     }
     return vector_id(loai, record['id']), text, metadata
 

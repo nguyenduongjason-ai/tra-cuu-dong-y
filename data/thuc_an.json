@@ -4,7 +4,9 @@
       {
         "id": "TA001",
         "ten": "Rau má",
-        "nen_an_cho_benh_id": ["BL002"],
+        "nen_an_cho_benh_id": [
+          "BL002"
+        ],
         "nen_kieng_cho_benh_id": [],
         "ghi_chu": "Giải cảm, thanh nhiệt",
         "nguon_sach": "",
@@ -15,7 +17,9 @@
       {
         "id": "TA002",
         "ten": "Gừng",
-        "nen_an_cho_benh_id": ["BL002"],
+        "nen_an_cho_benh_id": [
+          "BL002"
+        ],
         "nen_kieng_cho_benh_id": [],
         "ghi_chu": "Giải cảm, tăng cường sức đề kháng",
         "nguon_sach": "",
@@ -26,7 +30,9 @@
       {
         "id": "TA003",
         "ten": "Lê",
-        "nen_an_cho_benh_id": ["BL001"],
+        "nen_an_cho_benh_id": [
+          "BL001"
+        ],
         "nen_kieng_cho_benh_id": [],
         "ghi_chu": "Thanh nhiệt, an thần",
         "nguon_sach": "",
@@ -37,7 +43,9 @@
       {
         "id": "TA004",
         "ten": "Đỗ Phụ",
-        "nen_an_cho_benh_id": ["BL001"],
+        "nen_an_cho_benh_id": [
+          "BL001"
+        ],
         "nen_kieng_cho_benh_id": [],
         "ghi_chu": "Bổ huyết, an thần",
         "nguon_sach": "",
@@ -49,10 +57,1204 @@
         "id": "TA005",
         "ten": "Cà chua",
         "nen_an_cho_benh_id": [],
-        "nen_kieng_cho_benh_id": ["BL002"],
+        "nen_kieng_cho_benh_id": [
+          "BL002"
+        ],
         "ghi_chu": "Giải độc, kháng viêm",
         "nguon_sach": "",
         "trang": 0,
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0101",
+        "ten": "Canh rau má nấu thịt nạc băm hoặc tôm",
+        "rau": "Rau má",
+        "nguyen_lieu": [
+          "rau má",
+          "thịt nạc băm hoặc tôm"
+        ],
+        "cach_lam": "Nấu sôi nước với thịt hoặc tôm, cho rau má vào, tắt bếp ngay khi nước sôi lại.",
+        "ho_tro": [
+          "giải nhiệt mùa hè",
+          "rôm sảy, mụn nhọt, ngứa da",
+          "táo bón, nóng bụng"
+        ],
+        "luu_y": "- Phụ nữ có thai hoặc đang định có thai không nên dùng (Vinmec); SKĐS khuyên nên hạn chế vì tính hàn có thể ảnh hưởng tử cung.\n- Người đái tháo đường và người đang dùng thuốc chống trầm cảm không nên dùng.\n- Người có tiền sử tổn thương da do ung thư không nên ăn.\n- Người đang tiêu chảy hoặc bụng yếu không nên uống nước rau má nguyên chất.\n- Liều tham khảo khoảng 30–40 g rau tươi mỗi ngày; không dùng liên tục quá 6 tuần nếu không có chỉ định (Vinmec gợi ý uống không quá 1 tháng rồi nghỉ nửa tháng). Lạm dụng có thể hại gan, thận.\n- Có thể gây dị ứng (đỏ da, ngứa, phát ban), đau bụng, buồn nôn.\n- Không nên uống buổi tối vì tác dụng lợi tiểu có thể gây mất ngủ; rau mọc sát đất nên phải rửa và ngâm kỹ.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/giai-nhiet-thanh-loc-co-the-voi-rau-ma-169260416142715009.htm",
+          "https://www.vinmec.com/vie/bai-viet/rau-ma-co-thanh-nhiet-giai-doc-vi",
+          "https://suckhoedoisong.vn/rau-ma-co-tac-dung-gi-169240429091107607.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0102",
+        "ten": "Nước ép rau má (thêm vài lát gừng)",
+        "rau": "Rau má",
+        "nguyen_lieu": [
+          "rau má tươi",
+          "nước lọc",
+          "muối hoặc đường phèn",
+          "gừng tươi"
+        ],
+        "cach_lam": "Rửa sạch, ngâm nước muối loãng khoảng 10 phút, xay với ít nước, lọc bỏ bã; thêm gừng để bớt tính hàn.",
+        "ho_tro": [
+          "giải nhiệt, thanh lọc cơ thể",
+          "say nắng, kiệt sức do nóng"
+        ],
+        "luu_y": "- Phụ nữ có thai hoặc đang định có thai không nên dùng (Vinmec); SKĐS khuyên nên hạn chế vì tính hàn có thể ảnh hưởng tử cung.\n- Người đái tháo đường và người đang dùng thuốc chống trầm cảm không nên dùng.\n- Người có tiền sử tổn thương da do ung thư không nên ăn.\n- Người đang tiêu chảy hoặc bụng yếu không nên uống nước rau má nguyên chất.\n- Liều tham khảo khoảng 30–40 g rau tươi mỗi ngày; không dùng liên tục quá 6 tuần nếu không có chỉ định (Vinmec gợi ý uống không quá 1 tháng rồi nghỉ nửa tháng). Lạm dụng có thể hại gan, thận.\n- Có thể gây dị ứng (đỏ da, ngứa, phát ban), đau bụng, buồn nôn.\n- Không nên uống buổi tối vì tác dụng lợi tiểu có thể gây mất ngủ; rau mọc sát đất nên phải rửa và ngâm kỹ.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/giai-nhiet-thanh-loc-co-the-voi-rau-ma-169260416142715009.htm",
+          "https://www.vinmec.com/vie/bai-viet/rau-ma-co-thanh-nhiet-giai-doc-vi",
+          "https://suckhoedoisong.vn/rau-ma-co-tac-dung-gi-169240429091107607.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0103",
+        "ten": "Nước rau má mật ong",
+        "rau": "Rau má",
+        "nguyen_lieu": [
+          "rau má tươi",
+          "mật ong"
+        ],
+        "cach_lam": "Đun sôi rau má tươi, lọc lấy nước, thêm mật ong, uống buổi sáng.",
+        "ho_tro": [
+          "loét dạ dày",
+          "nhiễm trùng đường tiết niệu"
+        ],
+        "luu_y": "- Phụ nữ có thai hoặc đang định có thai không nên dùng (Vinmec); SKĐS khuyên nên hạn chế vì tính hàn có thể ảnh hưởng tử cung.\n- Người đái tháo đường và người đang dùng thuốc chống trầm cảm không nên dùng.\n- Người có tiền sử tổn thương da do ung thư không nên ăn.\n- Người đang tiêu chảy hoặc bụng yếu không nên uống nước rau má nguyên chất.\n- Liều tham khảo khoảng 30–40 g rau tươi mỗi ngày; không dùng liên tục quá 6 tuần nếu không có chỉ định (Vinmec gợi ý uống không quá 1 tháng rồi nghỉ nửa tháng). Lạm dụng có thể hại gan, thận.\n- Có thể gây dị ứng (đỏ da, ngứa, phát ban), đau bụng, buồn nôn.\n- Không nên uống buổi tối vì tác dụng lợi tiểu có thể gây mất ngủ; rau mọc sát đất nên phải rửa và ngâm kỹ.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/rau-ma-co-tac-dung-gi-169240429091107607.htm",
+          "https://www.vinmec.com/vie/bai-viet/rau-ma-co-thanh-nhiet-giai-doc-vi",
+          "https://suckhoedoisong.vn/giai-nhiet-thanh-loc-co-the-voi-rau-ma-169260416142715009.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0201",
+        "ten": "Trứng gà khuấy nước diếp cá",
+        "rau": "Diếp cá",
+        "nguyen_lieu": [
+          "diếp cá tươi 30 g",
+          "1 quả trứng gà"
+        ],
+        "cach_lam": "Ngâm diếp cá với nước trong nồi đất 1 giờ, đun sôi 1–2 phút, bỏ bã lấy nước, đập trứng vào trộn đều; ăn mỗi ngày 1 lần trong 2–3 tuần.",
+        "ho_tro": [
+          "ho có đờm",
+          "ho ra máu",
+          "lao phổi (hỗ trợ)"
+        ],
+        "luu_y": "- Người thể tạng hư hàn cần kiêng; dùng quá nhiều có thể hao tổn dương khí, sinh khí suyễn.\n- Người lạnh bụng, hay tiêu chảy, hội chứng ruột kích thích thể tiêu chảy, tỳ vị hư hàn không nên dùng nhiều hoặc kéo dài.\n- Phụ nữ mang thai hỏi bác sĩ trước khi dùng thường xuyên.\n- Có tính hàn; ăn lượng lớn hoặc lạm dụng có thể ảnh hưởng sức khỏe, dùng thường xuyên nên hỏi bác sĩ.\n- Rửa kỹ vì rau ăn sống dễ mang ký sinh trùng, vi khuẩn. Trĩ chảy máu nhiều, đau dữ dội, sa nghẹt hoặc nhiễm trùng phải đi khám, diếp cá không thay điều trị.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/tac-dung-chua-benh-cua-rau-diep-ca-169260108204243842.htm",
+          "https://suckhoedoisong.vn/diep-ca-vi-thuoc-dan-gian-ho-tro-dieu-tri-benh-tri-169260703103038642.htm",
+          "https://www.vinmec.com/vie/bai-viet/rau-diep-ca-co-tac-dung-gi-vi"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0202",
+        "ten": "Canh diếp cá nấu phổi lợn",
+        "rau": "Diếp cá",
+        "nguyen_lieu": [
+          "diếp cá tươi 60 g",
+          "1 bộ phổi lợn"
+        ],
+        "cach_lam": "Nấu canh, ăn phổi và uống nước, cách 2–3 ngày ăn một lần.",
+        "ho_tro": [
+          "ho",
+          "lao phổi (hỗ trợ)"
+        ],
+        "luu_y": "- Người thể tạng hư hàn cần kiêng; dùng quá nhiều có thể hao tổn dương khí, sinh khí suyễn.\n- Người lạnh bụng, hay tiêu chảy, hội chứng ruột kích thích thể tiêu chảy, tỳ vị hư hàn không nên dùng nhiều hoặc kéo dài.\n- Phụ nữ mang thai hỏi bác sĩ trước khi dùng thường xuyên.\n- Có tính hàn; ăn lượng lớn hoặc lạm dụng có thể ảnh hưởng sức khỏe, dùng thường xuyên nên hỏi bác sĩ.\n- Rửa kỹ vì rau ăn sống dễ mang ký sinh trùng, vi khuẩn. Trĩ chảy máu nhiều, đau dữ dội, sa nghẹt hoặc nhiễm trùng phải đi khám, diếp cá không thay điều trị.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/tac-dung-chua-benh-cua-rau-diep-ca-169260108204243842.htm",
+          "https://suckhoedoisong.vn/diep-ca-vi-thuoc-dan-gian-ho-tro-dieu-tri-benh-tri-169260703103038642.htm",
+          "https://www.vinmec.com/vie/bai-viet/rau-diep-ca-co-tac-dung-gi-vi"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0203",
+        "ten": "Diếp cá ăn sống",
+        "rau": "Diếp cá",
+        "nguyen_lieu": [
+          "diếp cá tươi 50–100 g/ngày"
+        ],
+        "cach_lam": "Rửa kỹ, ăn sống kèm bữa ăn.",
+        "ho_tro": [
+          "táo bón do nhiệt",
+          "trĩ (hỗ trợ giảm triệu chứng)"
+        ],
+        "luu_y": "- Người thể tạng hư hàn cần kiêng; dùng quá nhiều có thể hao tổn dương khí, sinh khí suyễn.\n- Người lạnh bụng, hay tiêu chảy, hội chứng ruột kích thích thể tiêu chảy, tỳ vị hư hàn không nên dùng nhiều hoặc kéo dài.\n- Phụ nữ mang thai hỏi bác sĩ trước khi dùng thường xuyên.\n- Có tính hàn; ăn lượng lớn hoặc lạm dụng có thể ảnh hưởng sức khỏe, dùng thường xuyên nên hỏi bác sĩ.\n- Rửa kỹ vì rau ăn sống dễ mang ký sinh trùng, vi khuẩn. Trĩ chảy máu nhiều, đau dữ dội, sa nghẹt hoặc nhiễm trùng phải đi khám, diếp cá không thay điều trị.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/diep-ca-vi-thuoc-dan-gian-ho-tro-dieu-tri-benh-tri-169260703103038642.htm",
+          "https://suckhoedoisong.vn/tac-dung-chua-benh-cua-rau-diep-ca-169260108204243842.htm",
+          "https://www.vinmec.com/vie/bai-viet/rau-diep-ca-co-tac-dung-gi-vi"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0301",
+        "ten": "Canh cua rau ngót",
+        "rau": "Rau ngót",
+        "nguyen_lieu": [
+          "cua đồng 100 g",
+          "rau ngót 100 g",
+          "gừng tươi 10 g",
+          "hành khô",
+          "gia vị"
+        ],
+        "cach_lam": "Nấu canh cua với rau ngót, thêm gừng, hành.",
+        "ho_tro": [
+          "táo bón do nội nhiệt",
+          "người ăn kém, mệt mỏi khó lên cân",
+          "tiểu buốt",
+          "ra mồ hôi trộm",
+          "phụ nữ sau sinh ít sữa"
+        ],
+        "luu_y": "- Thai phụ không nên ăn trong 3 tháng đầu; sau đó chỉ khoảng 2–3 bữa/tuần, tuyệt đối không ăn sống hay uống nước ép/sinh tố rau ngót (có papaverin, có thể gây co thắt tử cung).\n- Thai phụ có tiền sử sảy thai liên tiếp, đẻ non hoặc thụ tinh trong ống nghiệm nên hạn chế.\n- Vinmec cho rằng chưa có nghiên cứu chứng minh tác hại của rau ngót lên thai kỳ (cảnh báo papaverin chỉ là kinh nghiệm), nhưng vẫn khuyên ăn vừa phải khoảng 30 g/ngày, nấu chín, hạn chế trong 3 tháng đầu; người có tiền sử sinh non, sảy thai, mang thai nhờ hỗ trợ sinh sản nên tránh 3 tháng đầu.\n- Uống nước ép rau ngót sống (khoảng 150 g) kéo dài được ghi nhận gây khó ngủ, ăn kém, khó thở (báo cáo ở Đài Loan); đun sôi giảm tác dụng phụ.\n- Người bệnh thận hoặc gout nên lưu ý vì rau có purin; người huyết áp thấp cân nhắc vì rau có thể làm giảm huyết áp.\n- Lá dày mềm hoặc xoăn bất thường có thể còn dư thuốc bảo vệ thực vật; ngâm nước muối 15–20 phút trước khi nấu.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/mon-an-tri-benh-tu-rau-ngot-169210822122553396.htm",
+          "https://suckhoedoisong.vn/rau-ngot-thuc-pham-bo-duong-neu-biet-cach-an-neu-khong-co-the-gay-xay-thai-169136074.htm",
+          "https://suckhoedoisong.vn/rau-ngot-tot-va-khong-tot-cho-nhung-ai-169240822101059448.htm",
+          "https://www.vinmec.com/vie/bai-viet/giai-dap-thac-mac-ve-rau-ngot-trong-thai-ky-vi"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0302",
+        "ten": "Canh rau ngót tủy xương lợn",
+        "rau": "Rau ngót",
+        "nguyen_lieu": [
+          "rau ngót 50 g",
+          "tủy xương lợn 50–80 g"
+        ],
+        "cach_lam": "Nấu canh ăn.",
+        "ho_tro": [
+          "nhức trong xương"
+        ],
+        "luu_y": "- Thai phụ không nên ăn trong 3 tháng đầu; sau đó chỉ khoảng 2–3 bữa/tuần, tuyệt đối không ăn sống hay uống nước ép/sinh tố rau ngót (có papaverin, có thể gây co thắt tử cung).\n- Thai phụ có tiền sử sảy thai liên tiếp, đẻ non hoặc thụ tinh trong ống nghiệm nên hạn chế.\n- Vinmec cho rằng chưa có nghiên cứu chứng minh tác hại của rau ngót lên thai kỳ (cảnh báo papaverin chỉ là kinh nghiệm), nhưng vẫn khuyên ăn vừa phải khoảng 30 g/ngày, nấu chín, hạn chế trong 3 tháng đầu; người có tiền sử sinh non, sảy thai, mang thai nhờ hỗ trợ sinh sản nên tránh 3 tháng đầu.\n- Uống nước ép rau ngót sống (khoảng 150 g) kéo dài được ghi nhận gây khó ngủ, ăn kém, khó thở (báo cáo ở Đài Loan); đun sôi giảm tác dụng phụ.\n- Người bệnh thận hoặc gout nên lưu ý vì rau có purin; người huyết áp thấp cân nhắc vì rau có thể làm giảm huyết áp.\n- Lá dày mềm hoặc xoăn bất thường có thể còn dư thuốc bảo vệ thực vật; ngâm nước muối 15–20 phút trước khi nấu.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/mon-an-tri-benh-tu-rau-ngot-169210822122553396.htm",
+          "https://suckhoedoisong.vn/rau-ngot-thuc-pham-bo-duong-neu-biet-cach-an-neu-khong-co-the-gay-xay-thai-169136074.htm",
+          "https://suckhoedoisong.vn/rau-ngot-tot-va-khong-tot-cho-nhung-ai-169240822101059448.htm",
+          "https://www.vinmec.com/vie/bai-viet/giai-dap-thac-mac-ve-rau-ngot-trong-thai-ky-vi"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0303",
+        "ten": "Canh rau ngót thịt lợn nạc (thêm gừng)",
+        "rau": "Rau ngót",
+        "nguyen_lieu": [
+          "rau ngót",
+          "thịt lợn nạc hoặc giò sống",
+          "vài lát gừng"
+        ],
+        "cach_lam": "Nấu canh; thêm gừng để giảm tính hàn.",
+        "ho_tro": [
+          "bồi dưỡng phụ nữ sau sinh"
+        ],
+        "luu_y": "- Thai phụ không nên ăn trong 3 tháng đầu; sau đó chỉ khoảng 2–3 bữa/tuần, tuyệt đối không ăn sống hay uống nước ép/sinh tố rau ngót (có papaverin, có thể gây co thắt tử cung).\n- Thai phụ có tiền sử sảy thai liên tiếp, đẻ non hoặc thụ tinh trong ống nghiệm nên hạn chế.\n- Vinmec cho rằng chưa có nghiên cứu chứng minh tác hại của rau ngót lên thai kỳ (cảnh báo papaverin chỉ là kinh nghiệm), nhưng vẫn khuyên ăn vừa phải khoảng 30 g/ngày, nấu chín, hạn chế trong 3 tháng đầu; người có tiền sử sinh non, sảy thai, mang thai nhờ hỗ trợ sinh sản nên tránh 3 tháng đầu.\n- Uống nước ép rau ngót sống (khoảng 150 g) kéo dài được ghi nhận gây khó ngủ, ăn kém, khó thở (báo cáo ở Đài Loan); đun sôi giảm tác dụng phụ.\n- Người bệnh thận hoặc gout nên lưu ý vì rau có purin; người huyết áp thấp cân nhắc vì rau có thể làm giảm huyết áp.\n- Lá dày mềm hoặc xoăn bất thường có thể còn dư thuốc bảo vệ thực vật; ngâm nước muối 15–20 phút trước khi nấu.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/mon-an-tri-benh-tu-rau-ngot-169210822122553396.htm",
+          "https://suckhoedoisong.vn/rau-ngot-thuc-pham-bo-duong-neu-biet-cach-an-neu-khong-co-the-gay-xay-thai-169136074.htm",
+          "https://suckhoedoisong.vn/rau-ngot-tot-va-khong-tot-cho-nhung-ai-169240822101059448.htm",
+          "https://www.vinmec.com/vie/bai-viet/giai-dap-thac-mac-ve-rau-ngot-trong-thai-ky-vi"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0401",
+        "ten": "Canh mồng tơi nấu cua đồng",
+        "rau": "Mồng tơi",
+        "nguyen_lieu": [
+          "mồng tơi thái nhỏ",
+          "cua đồng giã lọc bỏ bã"
+        ],
+        "cach_lam": "Nấu canh mồng tơi với nước cua đồng đã lọc.",
+        "ho_tro": [
+          "nóng trong người",
+          "thanh lọc cơ thể mùa hè"
+        ],
+        "luu_y": "- Người sỏi thận hoặc gout không nên ăn vì rau có acid oxalic và purin.\n- Người hàn thấp (lạnh tay chân, sợ lạnh, phân lỏng), người tiêu chảy, viêm loét đại tràng hoặc dạ dày thể hàn thấp, bệnh khớp do hàn không nên ăn.\n- Không ăn sống; không để canh qua đêm vì nitrat có thể chuyển thành nitrit; nên nấu kỹ để giảm tính lạnh.\n- [Nguồn yếu, cần thầy thuốc xem] Kỵ ăn cùng thịt bò (giảm tác dụng nhuận tràng, gây đầy bụng) – kiêng kỵ theo quan niệm dân gian, chỉ một bài nêu, chưa có cơ sở khoa học trong nguồn.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế)",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/bai-thuoc-hieu-qua-tu-rau-mong-toi-chua-9-benh-hay-gap-16978018.htm",
+          "https://suckhoedoisong.vn/rau-mong-toi-mat-bo-nhung-4-nhom-nguoi-nay-khong-nen-an-169230603122107857.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0402",
+        "ten": "Canh mồng tơi, rau đay, khoai sọ",
+        "rau": "Mồng tơi",
+        "nguyen_lieu": [
+          "mồng tơi 50 g",
+          "rau đay 50 g",
+          "1–2 củ khoai sọ thái nhỏ"
+        ],
+        "cach_lam": "Nấu canh ăn hằng ngày.",
+        "ho_tro": [
+          "táo bón"
+        ],
+        "luu_y": "- Người sỏi thận hoặc gout không nên ăn vì rau có acid oxalic và purin.\n- Người hàn thấp (lạnh tay chân, sợ lạnh, phân lỏng), người tiêu chảy, viêm loét đại tràng hoặc dạ dày thể hàn thấp, bệnh khớp do hàn không nên ăn.\n- Không ăn sống; không để canh qua đêm vì nitrat có thể chuyển thành nitrit; nên nấu kỹ để giảm tính lạnh.\n- [Nguồn yếu, cần thầy thuốc xem] Kỵ ăn cùng thịt bò (giảm tác dụng nhuận tràng, gây đầy bụng) – kiêng kỵ theo quan niệm dân gian, chỉ một bài nêu, chưa có cơ sở khoa học trong nguồn.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế)",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/rau-mong-toi-mat-bo-nhung-4-nhom-nguoi-nay-khong-nen-an-169230603122107857.htm",
+          "https://suckhoedoisong.vn/bai-thuoc-hieu-qua-tu-rau-mong-toi-chua-9-benh-hay-gap-16978018.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0403",
+        "ten": "Gà ác hầm lá mồng tơi, đậu đen",
+        "rau": "Mồng tơi",
+        "nguyen_lieu": [
+          "gà ác",
+          "lá mồng tơi",
+          "đậu đen"
+        ],
+        "cach_lam": "Ninh nhừ, ăn nóng cả nước và cái, 1–2 lần/tuần.",
+        "ho_tro": [
+          "khí hư suy nhược (đoản hơi, ăn kém, mệt, gầy sút)"
+        ],
+        "luu_y": "- Người sỏi thận hoặc gout không nên ăn vì rau có acid oxalic và purin.\n- Người hàn thấp (lạnh tay chân, sợ lạnh, phân lỏng), người tiêu chảy, viêm loét đại tràng hoặc dạ dày thể hàn thấp, bệnh khớp do hàn không nên ăn.\n- Không ăn sống; không để canh qua đêm vì nitrat có thể chuyển thành nitrit; nên nấu kỹ để giảm tính lạnh.\n- [Nguồn yếu, cần thầy thuốc xem] Kỵ ăn cùng thịt bò (giảm tác dụng nhuận tràng, gây đầy bụng) – kiêng kỵ theo quan niệm dân gian, chỉ một bài nêu, chưa có cơ sở khoa học trong nguồn.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế)",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/rau-mong-toi-mat-bo-nhung-4-nhom-nguoi-nay-khong-nen-an-169230603122107857.htm",
+          "https://suckhoedoisong.vn/bai-thuoc-hieu-qua-tu-rau-mong-toi-chua-9-benh-hay-gap-16978018.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0501",
+        "ten": "Rau muống luộc",
+        "rau": "Rau muống",
+        "nguyen_lieu": [
+          "rau muống",
+          "muối",
+          "tương hoặc nước mắm chanh ớt"
+        ],
+        "cach_lam": "Luộc trong nước sôi có ít muối, vớt ráo, chấm tương hoặc nước mắm; nước luộc uống được.",
+        "ho_tro": [
+          "thanh nhiệt mùa hè",
+          "táo bón",
+          "tiểu đục"
+        ],
+        "luu_y": "- Người đang uống thuốc Đông y không nên ăn nhiều rau muống vì có thể làm giảm tác dụng thuốc.\n- Người viêm đau khớp, gout, viêm tiết niệu hoặc thận do sỏi, huyết áp cao nên hạn chế.\n- Người suy nhược nặng, hư hàn; người huyết áp thấp hoặc nhịp tim chậm nên thận trọng.\n- Người có vết thương hở hoặc mụn nhọt đang lành nên tránh vì dân gian cho rằng gây sẹo lồi (chưa rõ bằng chứng khoa học).\n- Không ăn sống hoặc chưa chín (rau muống chẻ, nộm) vì nguy cơ sán lá ruột lớn; rau trồng ở nước ô nhiễm có thể nhiễm kim loại nặng. Vinmec gợi ý không quá khoảng 300 g/ngày.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/rau-muong-loi-tieu-tien-nhuan-trang-169220718234955997.htm",
+          "https://suckhoedoisong.vn/nhung-luu-y-khi-an-rau-muong-169198319.htm",
+          "https://suckhoedoisong.vn/nhung-ai-nen-va-khong-nen-an-rau-muong-16985830.htm",
+          "https://www.vinmec.com/vie/bai-viet/rau-muong-co-tac-dung-gi-vi"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0502",
+        "ten": "Rau muống luộc chấm/trộn giấm",
+        "rau": "Rau muống",
+        "nguyen_lieu": [
+          "rau muống",
+          "ít giấm"
+        ],
+        "cach_lam": "Luộc rau muống, ăn với ít giấm, dùng thường xuyên.",
+        "ho_tro": [
+          "đau đầu do huyết áp cao (hỗ trợ)"
+        ],
+        "luu_y": "- Người đang uống thuốc Đông y không nên ăn nhiều rau muống vì có thể làm giảm tác dụng thuốc.\n- Người viêm đau khớp, gout, viêm tiết niệu hoặc thận do sỏi, huyết áp cao nên hạn chế.\n- Người suy nhược nặng, hư hàn; người huyết áp thấp hoặc nhịp tim chậm nên thận trọng.\n- Người có vết thương hở hoặc mụn nhọt đang lành nên tránh vì dân gian cho rằng gây sẹo lồi (chưa rõ bằng chứng khoa học).\n- Không ăn sống hoặc chưa chín (rau muống chẻ, nộm) vì nguy cơ sán lá ruột lớn; rau trồng ở nước ô nhiễm có thể nhiễm kim loại nặng. Vinmec gợi ý không quá khoảng 300 g/ngày.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/rau-muong-loi-tieu-tien-nhuan-trang-169220718234955997.htm",
+          "https://suckhoedoisong.vn/nhung-luu-y-khi-an-rau-muong-169198319.htm",
+          "https://suckhoedoisong.vn/nhung-ai-nen-va-khong-nen-an-rau-muong-16985830.htm",
+          "https://www.vinmec.com/vie/bai-viet/rau-muong-co-tac-dung-gi-vi"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0503",
+        "ten": "Canh rau muống nấu hành",
+        "rau": "Rau muống",
+        "nguyen_lieu": [
+          "rau muống 100 g",
+          "hành tươi 50 g"
+        ],
+        "cach_lam": "Nấu canh ăn hằng ngày.",
+        "ho_tro": [
+          "nhiệt miệng, viêm môi do thiếu vitamin B2"
+        ],
+        "luu_y": "- Người đang uống thuốc Đông y không nên ăn nhiều rau muống vì có thể làm giảm tác dụng thuốc.\n- Người viêm đau khớp, gout, viêm tiết niệu hoặc thận do sỏi, huyết áp cao nên hạn chế.\n- Người suy nhược nặng, hư hàn; người huyết áp thấp hoặc nhịp tim chậm nên thận trọng.\n- Người có vết thương hở hoặc mụn nhọt đang lành nên tránh vì dân gian cho rằng gây sẹo lồi (chưa rõ bằng chứng khoa học).\n- Không ăn sống hoặc chưa chín (rau muống chẻ, nộm) vì nguy cơ sán lá ruột lớn; rau trồng ở nước ô nhiễm có thể nhiễm kim loại nặng. Vinmec gợi ý không quá khoảng 300 g/ngày.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/rau-muong-loi-tieu-tien-nhuan-trang-169220718234955997.htm",
+          "https://suckhoedoisong.vn/nhung-luu-y-khi-an-rau-muong-169198319.htm",
+          "https://suckhoedoisong.vn/nhung-ai-nen-va-khong-nen-an-rau-muong-16985830.htm",
+          "https://www.vinmec.com/vie/bai-viet/rau-muong-co-tac-dung-gi-vi"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0601",
+        "ten": "Cháo rau sam",
+        "rau": "Rau sam",
+        "nguyen_lieu": [
+          "rau sam tươi 100–200 g",
+          "gạo tẻ 90 g",
+          "gia vị"
+        ],
+        "cach_lam": "Nấu cháo gạo với rau sam, nêm gia vị, ăn lúc đói.",
+        "ho_tro": [
+          "lỵ xuất huyết"
+        ],
+        "luu_y": "- Phụ nữ có thai và đang cho con bú không nên dùng (tính mát, nguy cơ sảy thai).\n- Người hư hàn tiêu chảy không dùng; người tiêu chảy cấp nặng tránh dùng.\n- Người có tiền sử sỏi thận nên tránh vì rau chứa oxalat và nitrat; hàm lượng calci oxalat/nitrat thay đổi theo đất trồng.\n- Liều tham khảo 50–100 g tươi/ngày (Vinmec); dùng làm thuốc 60–200 g tươi hoặc 15–40 g khô (SKĐS). Không dùng rễ.\n- [Nguồn yếu, cần thầy thuốc xem] Không ăn cùng ba ba, rùa hoặc trứng vịt lộn (theo Vinmec có thể gây ngộ độc) – kiêng kỵ dân gian, chỉ một nguồn nêu.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/rau-sam-tri-ly-soi-tiet-nieu-169185656.htm",
+          "https://www.vinmec.com/vie/bai-viet/cay-rau-sam-co-tac-dung-gi-vi"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0602",
+        "ten": "Rau sam xào",
+        "rau": "Rau sam",
+        "nguyen_lieu": [
+          "rau sam 250 g",
+          "dầu thực vật",
+          "gia vị"
+        ],
+        "cach_lam": "Xào chín.",
+        "ho_tro": [
+          "hội chứng lỵ"
+        ],
+        "luu_y": "- Phụ nữ có thai và đang cho con bú không nên dùng (tính mát, nguy cơ sảy thai).\n- Người hư hàn tiêu chảy không dùng; người tiêu chảy cấp nặng tránh dùng.\n- Người có tiền sử sỏi thận nên tránh vì rau chứa oxalat và nitrat; hàm lượng calci oxalat/nitrat thay đổi theo đất trồng.\n- Liều tham khảo 50–100 g tươi/ngày (Vinmec); dùng làm thuốc 60–200 g tươi hoặc 15–40 g khô (SKĐS). Không dùng rễ.\n- [Nguồn yếu, cần thầy thuốc xem] Không ăn cùng ba ba, rùa hoặc trứng vịt lộn (theo Vinmec có thể gây ngộ độc) – kiêng kỵ dân gian, chỉ một nguồn nêu.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/rau-sam-tri-ly-soi-tiet-nieu-169185656.htm",
+          "https://www.vinmec.com/vie/bai-viet/cay-rau-sam-co-tac-dung-gi-vi"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0701",
+        "ten": "Cháo rau dền tía (Tử hiện chúc)",
+        "rau": "Rau dền",
+        "nguyen_lieu": [
+          "rau dền tía",
+          "gạo lứt (bài khác dùng gạo nếp 50 g, lá dền 50 g)"
+        ],
+        "cach_lam": "Nấu rau dền lấy nước, dùng nước đó nấu cháo.",
+        "ho_tro": [
+          "kiết lỵ ở phụ nữ sau sinh",
+          "viêm ruột, kiết lỵ ở người cao tuổi",
+          "nóng trong, táo bón, háo khát"
+        ],
+        "luu_y": "- Người cơ địa hàn, tiêu chảy mạn tính hoặc hay đi ngoài lỏng nên tránh vì rau tính hàn.\n- Phụ nữ có thai và người hư hàn tiêu chảy dùng hạn chế.\n- Người sỏi thận, viêm khớp dạng thấp, gout nên hạn chế vì acid oxalic có thể tạo sỏi và cản hấp thu canxi, kẽm.\n- Người đái tháo đường có biến chứng suy thận đang phải hạn chế đạm nên hạn chế vì rau dền giàu đạm.\n- [Nguồn yếu, cần thầy thuốc xem] Không dùng chung với thịt ba ba hoặc mai ba ba (miết giáp) – kiêng kỵ theo Đông y.\n- Dền voi chứa alcaloid có độc tính, chỉ dùng ngoài.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế)",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/rau-den-mon-an-vi-thuoc-thanh-nhiet-mat-gan-169144730.htm",
+          "https://suckhoedoisong.vn/rau-den-mon-ngon-thuoc-quy-169117831.htm",
+          "https://suckhoedoisong.vn/rau-den-sieu-protein-nhung-ai-khong-nen-an-169240414232902279.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0702",
+        "ten": "Canh rau tập tàng (có dền cơm)",
+        "rau": "Rau dền",
+        "nguyen_lieu": [
+          "dền cơm",
+          "rau dệu",
+          "mảnh cộng hoặc rau đay",
+          "tôm hoặc nước cua"
+        ],
+        "cach_lam": "Nấu canh với tôm hoặc nước cua.",
+        "ho_tro": [
+          "mát gan, thanh nhiệt",
+          "kích thích tiêu hóa"
+        ],
+        "luu_y": "- Người cơ địa hàn, tiêu chảy mạn tính hoặc hay đi ngoài lỏng nên tránh vì rau tính hàn.\n- Phụ nữ có thai và người hư hàn tiêu chảy dùng hạn chế.\n- Người sỏi thận, viêm khớp dạng thấp, gout nên hạn chế vì acid oxalic có thể tạo sỏi và cản hấp thu canxi, kẽm.\n- Người đái tháo đường có biến chứng suy thận đang phải hạn chế đạm nên hạn chế vì rau dền giàu đạm.\n- [Nguồn yếu, cần thầy thuốc xem] Không dùng chung với thịt ba ba hoặc mai ba ba (miết giáp) – kiêng kỵ theo Đông y.\n- Dền voi chứa alcaloid có độc tính, chỉ dùng ngoài.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế)",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/rau-den-mon-an-vi-thuoc-thanh-nhiet-mat-gan-169144730.htm",
+          "https://suckhoedoisong.vn/rau-den-sieu-protein-nhung-ai-khong-nen-an-169240414232902279.htm",
+          "https://suckhoedoisong.vn/rau-den-mon-ngon-thuoc-quy-169117831.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0703",
+        "ten": "Rau dền tía luộc hoặc nấu canh",
+        "rau": "Rau dền",
+        "nguyen_lieu": [
+          "rau dền tía"
+        ],
+        "cach_lam": "Luộc hoặc nấu canh dùng hằng ngày.",
+        "ho_tro": [
+          "làm mát cơ thể",
+          "chống táo bón"
+        ],
+        "luu_y": "- Người cơ địa hàn, tiêu chảy mạn tính hoặc hay đi ngoài lỏng nên tránh vì rau tính hàn.\n- Phụ nữ có thai và người hư hàn tiêu chảy dùng hạn chế.\n- Người sỏi thận, viêm khớp dạng thấp, gout nên hạn chế vì acid oxalic có thể tạo sỏi và cản hấp thu canxi, kẽm.\n- Người đái tháo đường có biến chứng suy thận đang phải hạn chế đạm nên hạn chế vì rau dền giàu đạm.\n- [Nguồn yếu, cần thầy thuốc xem] Không dùng chung với thịt ba ba hoặc mai ba ba (miết giáp) – kiêng kỵ theo Đông y.\n- Dền voi chứa alcaloid có độc tính, chỉ dùng ngoài.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế)",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/rau-den-mon-ngon-thuoc-quy-169117831.htm",
+          "https://suckhoedoisong.vn/rau-den-sieu-protein-nhung-ai-khong-nen-an-169240414232902279.htm",
+          "https://suckhoedoisong.vn/rau-den-mon-an-vi-thuoc-thanh-nhiet-mat-gan-169144730.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0801",
+        "ten": "Trứng gà rán/hấp ngải cứu",
+        "rau": "Ngải cứu",
+        "nguyen_lieu": [
+          "trứng gà 2 quả",
+          "ngải cứu non 200 g",
+          "dầu ăn",
+          "gia vị"
+        ],
+        "cach_lam": "Đánh trứng với ngải thái nhỏ, rán hoặc hấp trong lá chuối, ăn nóng 1 lần/ngày trong 10 ngày.",
+        "ho_tro": [
+          "đau đầu"
+        ],
+        "luu_y": "- Không nên dùng cho thai phụ 3 tháng đầu, người viêm gan hoặc xơ gan nặng, người rối loạn đường ruột cấp tính.\n- Không dùng thường xuyên vì chất alpha-thujone có thể kích thích não bộ quá mức; không tự kết hợp với nghệ khi chưa có chỉ định.\n- Dùng lâu dài có thể gây nóng trong, mất ngủ, hồi hộp, mụn nhọt; mỗi lần chỉ khoảng 3–5 ngọn (9–15 g tươi), tránh quá liều.\n- Người sỏi thận, xơ vữa động mạch vành nên hạn chế món trứng ngải cứu.\n- Mẹ bầu 3 tháng đầu tốt nhất không ăn (thujone có thể gây co bóp tử cung; chuột mang thai bị sảy thai trong thí nghiệm). Từ tháng thứ 4 chỉ ăn khi bác sĩ đồng ý, 1–2 lần/tháng, mỗi lần 3–5 ngọn.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Medlatec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/6-mon-an-bai-thuoc-tu-ngai-cuu-tot-cho-phu-nu-169240108110046382.htm",
+          "https://suckhoedoisong.vn/cach-dung-ngai-cuu-trong-cham-soc-suc-khoe-169241223112335554.htm",
+          "https://medlatec.vn/tin-tuc/tam-su-chuyen-mang-thai-bau-3-thang-dau-co-duoc-an-ngai-cuu-khong-s74-n29903"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0802",
+        "ten": "Canh thịt thăn nấu ngải cứu",
+        "rau": "Ngải cứu",
+        "nguyen_lieu": [
+          "ngải cứu tươi 100 g",
+          "thịt thăn lợn 100 g"
+        ],
+        "cach_lam": "Xào thịt, thêm nước đun sôi, cho ngải vào nấu khoảng 5 phút; dùng 2 ngày liền.",
+        "ho_tro": [
+          "đau bụng do lạnh"
+        ],
+        "luu_y": "- Không nên dùng cho thai phụ 3 tháng đầu, người viêm gan hoặc xơ gan nặng, người rối loạn đường ruột cấp tính.\n- Không dùng thường xuyên vì chất alpha-thujone có thể kích thích não bộ quá mức; không tự kết hợp với nghệ khi chưa có chỉ định.\n- Dùng lâu dài có thể gây nóng trong, mất ngủ, hồi hộp, mụn nhọt; mỗi lần chỉ khoảng 3–5 ngọn (9–15 g tươi), tránh quá liều.\n- Người sỏi thận, xơ vữa động mạch vành nên hạn chế món trứng ngải cứu.\n- Mẹ bầu 3 tháng đầu tốt nhất không ăn (thujone có thể gây co bóp tử cung; chuột mang thai bị sảy thai trong thí nghiệm). Từ tháng thứ 4 chỉ ăn khi bác sĩ đồng ý, 1–2 lần/tháng, mỗi lần 3–5 ngọn.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Medlatec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/6-mon-an-bai-thuoc-tu-ngai-cuu-tot-cho-phu-nu-169240108110046382.htm",
+          "https://suckhoedoisong.vn/cach-dung-ngai-cuu-trong-cham-soc-suc-khoe-169241223112335554.htm",
+          "https://medlatec.vn/tin-tuc/tam-su-chuyen-mang-thai-bau-3-thang-dau-co-duoc-an-ngai-cuu-khong-s74-n29903"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0803",
+        "ten": "Sườn lợn ninh ngải cứu",
+        "rau": "Ngải cứu",
+        "nguyen_lieu": [
+          "ngải cứu 300 g",
+          "sườn lợn 500 g"
+        ],
+        "cach_lam": "Ninh sườn nhừ, cho ngải vào nấu thêm khoảng 10 phút, ăn nóng.",
+        "ho_tro": [
+          "kinh nguyệt không đều",
+          "bế kinh"
+        ],
+        "luu_y": "- Không nên dùng cho thai phụ 3 tháng đầu, người viêm gan hoặc xơ gan nặng, người rối loạn đường ruột cấp tính.\n- Không dùng thường xuyên vì chất alpha-thujone có thể kích thích não bộ quá mức; không tự kết hợp với nghệ khi chưa có chỉ định.\n- Dùng lâu dài có thể gây nóng trong, mất ngủ, hồi hộp, mụn nhọt; mỗi lần chỉ khoảng 3–5 ngọn (9–15 g tươi), tránh quá liều.\n- Người sỏi thận, xơ vữa động mạch vành nên hạn chế món trứng ngải cứu.\n- Mẹ bầu 3 tháng đầu tốt nhất không ăn (thujone có thể gây co bóp tử cung; chuột mang thai bị sảy thai trong thí nghiệm). Từ tháng thứ 4 chỉ ăn khi bác sĩ đồng ý, 1–2 lần/tháng, mỗi lần 3–5 ngọn.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Medlatec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/6-mon-an-bai-thuoc-tu-ngai-cuu-tot-cho-phu-nu-169240108110046382.htm",
+          "https://suckhoedoisong.vn/cach-dung-ngai-cuu-trong-cham-soc-suc-khoe-169241223112335554.htm",
+          "https://medlatec.vn/tin-tuc/tam-su-chuyen-mang-thai-bau-3-thang-dau-co-duoc-an-ngai-cuu-khong-s74-n29903"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0901",
+        "ten": "Cháo tía tô bạc hà",
+        "rau": "Tía tô",
+        "nguyen_lieu": [
+          "lá tía tô tươi 20 g",
+          "lá bạc hà tươi 8 g",
+          "gừng tươi 3 lát",
+          "gạo tẻ 40–60 g"
+        ],
+        "cach_lam": "Nấu cháo chín, cho tía tô, bạc hà thái nhỏ và gừng vào đun sôi lại, ăn nóng.",
+        "ho_tro": [
+          "cảm cúm",
+          "ho tức ngực"
+        ],
+        "luu_y": "- Người âm hư hỏa vượng không nên ăn (tính ấm, vị cay làm khô khát, táo bón).\n- Người tự ra mồ hôi (tự hãn) không nên dùng vì tía tô phát hãn, dễ mất nước, kiệt sức.\n- Phụ nữ có thai cần thận trọng, tránh chiết xuất đậm đặc dùng lâu; theo Đông y chỉ dùng khi khí trệ, khí nghịch.\n- Người sắp phẫu thuật hoặc có rối loạn đông máu cần thận trọng (ức chế kết tập tiểu cầu nhẹ, tăng nguy cơ chảy máu); ngừng ít nhất 2 tuần trước mổ.\n- Đang dùng thuốc an thần, thuốc ngủ (benzodiazepin) hoặc chống trầm cảm: có thể tăng buồn ngủ quá mức.\n- Người dị ứng họ Hoa môi (húng quế, bạc hà, kinh giới...) có nguy cơ dị ứng chéo.\n- [Nguồn yếu, cần thầy thuốc xem] Không ăn cá chép cùng tía tô (kiêng kỵ dân gian, chỉ một bài nêu).",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế)",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/cay-tia-to-rau-gia-vi-lam-thuoc-169220720223200478.htm",
+          "https://suckhoedoisong.vn/6-nhom-nguoi-khong-nen-an-la-tia-to-169260420121056961.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0902",
+        "ten": "Cháo hạt tía tô",
+        "rau": "Tía tô",
+        "nguyen_lieu": [
+          "hạt tía tô 50 g",
+          "gạo tẻ"
+        ],
+        "cach_lam": "Sao hạt, tán bột, đổ nước gạn lấy nước cốt nấu cháo với gạo, ăn lúc đói.",
+        "ho_tro": [
+          "hen suyễn (hỗ trợ)"
+        ],
+        "luu_y": "- Người âm hư hỏa vượng không nên ăn (tính ấm, vị cay làm khô khát, táo bón).\n- Người tự ra mồ hôi (tự hãn) không nên dùng vì tía tô phát hãn, dễ mất nước, kiệt sức.\n- Phụ nữ có thai cần thận trọng, tránh chiết xuất đậm đặc dùng lâu; theo Đông y chỉ dùng khi khí trệ, khí nghịch.\n- Người sắp phẫu thuật hoặc có rối loạn đông máu cần thận trọng (ức chế kết tập tiểu cầu nhẹ, tăng nguy cơ chảy máu); ngừng ít nhất 2 tuần trước mổ.\n- Đang dùng thuốc an thần, thuốc ngủ (benzodiazepin) hoặc chống trầm cảm: có thể tăng buồn ngủ quá mức.\n- Người dị ứng họ Hoa môi (húng quế, bạc hà, kinh giới...) có nguy cơ dị ứng chéo.\n- [Nguồn yếu, cần thầy thuốc xem] Không ăn cá chép cùng tía tô (kiêng kỵ dân gian, chỉ một bài nêu).",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế)",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/cay-tia-to-rau-gia-vi-lam-thuoc-169220720223200478.htm",
+          "https://suckhoedoisong.vn/6-nhom-nguoi-khong-nen-an-la-tia-to-169260420121056961.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR0903",
+        "ten": "Nước lá tía tô",
+        "rau": "Tía tô",
+        "nguyen_lieu": [
+          "lá tía tô tươi 15–20 g",
+          "nước 300 ml"
+        ],
+        "cach_lam": "Nấu lá với nước, uống khi còn ấm.",
+        "ho_tro": [
+          "cảm lạnh"
+        ],
+        "luu_y": "- Người âm hư hỏa vượng không nên ăn (tính ấm, vị cay làm khô khát, táo bón).\n- Người tự ra mồ hôi (tự hãn) không nên dùng vì tía tô phát hãn, dễ mất nước, kiệt sức.\n- Phụ nữ có thai cần thận trọng, tránh chiết xuất đậm đặc dùng lâu; theo Đông y chỉ dùng khi khí trệ, khí nghịch.\n- Người sắp phẫu thuật hoặc có rối loạn đông máu cần thận trọng (ức chế kết tập tiểu cầu nhẹ, tăng nguy cơ chảy máu); ngừng ít nhất 2 tuần trước mổ.\n- Đang dùng thuốc an thần, thuốc ngủ (benzodiazepin) hoặc chống trầm cảm: có thể tăng buồn ngủ quá mức.\n- Người dị ứng họ Hoa môi (húng quế, bạc hà, kinh giới...) có nguy cơ dị ứng chéo.\n- [Nguồn yếu, cần thầy thuốc xem] Không ăn cá chép cùng tía tô (kiêng kỵ dân gian, chỉ một bài nêu).",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế)",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/mon-an-bai-thuoc-phong-va-tri-cam-lanh-169241209104042492.htm",
+          "https://suckhoedoisong.vn/6-nhom-nguoi-khong-nen-an-la-tia-to-169260420121056961.htm",
+          "https://suckhoedoisong.vn/cay-tia-to-rau-gia-vi-lam-thuoc-169220720223200478.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR1001",
+        "ten": "Nước kinh giới, tía tô, gừng (uống giải cảm)",
+        "rau": "Kinh giới",
+        "nguyen_lieu": [
+          "lá kinh giới tươi 20 g",
+          "tía tô 10 g",
+          "gừng 3 lát",
+          "nước 500 ml"
+        ],
+        "cach_lam": "Đun sôi khoảng 10 phút, uống ấm rồi đắp chăn cho ra mồ hôi.",
+        "ho_tro": [
+          "cảm lạnh, sốt, nhức đầu"
+        ],
+        "luu_y": "- Cấm dùng cho người biểu chứng dương hư, ra mồ hôi không do ngoại cảm, nhức đầu do âm hư hỏa vượng.\n- Không dùng khi sởi đã mọc toàn phát và giai đoạn hồi phục; không dùng cho người nhọt chảy mủ, người ra mồ hôi nhiều hoặc nóng trong.\n- Phụ nữ có thai thận trọng với nước kinh giới đậm đặc; người có vết thương hở, đại phẫu hoặc rối loạn đông máu cần thận trọng.\n- Chỉ uống theo đợt 3–7 ngày khi có triệu chứng; không uống lúc đói, không để qua đêm. Liều 5–10 g khô hoặc 15–30 g tươi/ngày.\n- [Nguồn yếu, cần thầy thuốc xem] Không ăn chung với cua biển, thịt lừa, cá lóc (kiêng kỵ dân gian, chỉ một nguồn nêu).",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Medlatec; Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://medlatec.vn/tin-tuc/uong-nuoc-rau-kinh-gioi-co-tac-dung-gi-voi-suc-khoe-va-luu-y-khi-dung",
+          "https://suckhoedoisong.vn/rau-kinh-gioi-giup-chua-nhieu-benh-169104328.htm",
+          "https://www.vinmec.com/vie/bai-viet/rau-kinh-gioi-co-tac-dung-gi-vi"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR1002",
+        "ten": "Nước kinh giới với gừng nướng",
+        "rau": "Kinh giới",
+        "nguyen_lieu": [
+          "lá kinh giới 20 g",
+          "gừng nướng 12 g"
+        ],
+        "cach_lam": "Sắc với 300 ml nước còn khoảng 150 ml, uống ấm sau ăn.",
+        "ho_tro": [
+          "đầy bụng, tiêu chảy nhẹ do lạnh"
+        ],
+        "luu_y": "- Cấm dùng cho người biểu chứng dương hư, ra mồ hôi không do ngoại cảm, nhức đầu do âm hư hỏa vượng.\n- Không dùng khi sởi đã mọc toàn phát và giai đoạn hồi phục; không dùng cho người nhọt chảy mủ, người ra mồ hôi nhiều hoặc nóng trong.\n- Phụ nữ có thai thận trọng với nước kinh giới đậm đặc; người có vết thương hở, đại phẫu hoặc rối loạn đông máu cần thận trọng.\n- Chỉ uống theo đợt 3–7 ngày khi có triệu chứng; không uống lúc đói, không để qua đêm. Liều 5–10 g khô hoặc 15–30 g tươi/ngày.\n- [Nguồn yếu, cần thầy thuốc xem] Không ăn chung với cua biển, thịt lừa, cá lóc (kiêng kỵ dân gian, chỉ một nguồn nêu).",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Medlatec; Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://medlatec.vn/tin-tuc/uong-nuoc-rau-kinh-gioi-co-tac-dung-gi-voi-suc-khoe-va-luu-y-khi-dung",
+          "https://suckhoedoisong.vn/rau-kinh-gioi-giup-chua-nhieu-benh-169104328.htm",
+          "https://www.vinmec.com/vie/bai-viet/rau-kinh-gioi-co-tac-dung-gi-vi"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR1101",
+        "ten": "Hẹ hấp đường phèn",
+        "rau": "Hẹ",
+        "nguyen_lieu": [
+          "lá hẹ tươi 20–30 g",
+          "đường phèn 15 g",
+          "gừng 1–2 lát"
+        ],
+        "cach_lam": "Cắt hẹ khúc 2–3 cm, cho cùng đường phèn giã nhỏ và gừng vào bát, hấp cách thủy 15–20 phút, ăn cả nước lẫn cái khi ấm.",
+        "ho_tro": [
+          "ho do lạnh",
+          "đau họng"
+        ],
+        "luu_y": "- Không dùng cho người âm hư hỏa vượng, đang đau mắt đỏ hoặc bệnh mắt, viêm răng miệng, mụn nhọt sưng tấy, tiêu chảy do nhiệt.\n- Phụ nữ có thai cần hỏi thầy thuốc trước khi dùng.\n- Không ăn nhiều hẹ khi vừa uống rượu; không dùng khi vừa khỏi sốt.\n- Không ăn quá nhiều (dễ cồn cào, nóng rát cổ họng, khó chịu tiêu hóa). Liều tham khảo: lá 20–30 g, hạt 4–12 g, rễ khô 3–9 g/ngày.\n- Trẻ nhỏ bị bệnh, hen suyễn, lỵ, ho kéo dài cần đi khám, không chỉ dựa vào bài thuốc.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế)",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/4-cach-dung-rau-he-chua-benh-169260226113204896.htm",
+          "https://suckhoedoisong.vn/cay-he-rau-gia-vi-va-mot-so-bai-thuoc-ung-dung-chua-benh-169261205213601515.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR1102",
+        "ten": "Cháo lá hẹ",
+        "rau": "Hẹ",
+        "nguyen_lieu": [
+          "lá hẹ tươi 20 g",
+          "gạo tẻ 50 g"
+        ],
+        "cach_lam": "Nấu cháo nhừ, cho hẹ thái nhỏ vào khuấy đều, nêm gia vị, ăn nóng.",
+        "ho_tro": [
+          "bồi bổ sau ốm",
+          "tỳ vị hư hàn, lạnh bụng, phân lỏng"
+        ],
+        "luu_y": "- Không dùng cho người âm hư hỏa vượng, đang đau mắt đỏ hoặc bệnh mắt, viêm răng miệng, mụn nhọt sưng tấy, tiêu chảy do nhiệt.\n- Phụ nữ có thai cần hỏi thầy thuốc trước khi dùng.\n- Không ăn nhiều hẹ khi vừa uống rượu; không dùng khi vừa khỏi sốt.\n- Không ăn quá nhiều (dễ cồn cào, nóng rát cổ họng, khó chịu tiêu hóa). Liều tham khảo: lá 20–30 g, hạt 4–12 g, rễ khô 3–9 g/ngày.\n- Trẻ nhỏ bị bệnh, hen suyễn, lỵ, ho kéo dài cần đi khám, không chỉ dựa vào bài thuốc.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế)",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/4-cach-dung-rau-he-chua-benh-169260226113204896.htm",
+          "https://suckhoedoisong.vn/cay-he-rau-gia-vi-va-mot-so-bai-thuoc-ung-dung-chua-benh-169261205213601515.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR1103",
+        "ten": "Gốc hẹ xào nhân óc chó",
+        "rau": "Hẹ",
+        "nguyen_lieu": [
+          "gốc hẹ trắng",
+          "nhân óc chó (tỉ lệ khoảng 4:1)",
+          "dầu mè"
+        ],
+        "cach_lam": "Xào với dầu mè, ăn hằng ngày trong một tháng.",
+        "ho_tro": [
+          "dương hư thận lạnh, di tinh"
+        ],
+        "luu_y": "- Không dùng cho người âm hư hỏa vượng, đang đau mắt đỏ hoặc bệnh mắt, viêm răng miệng, mụn nhọt sưng tấy, tiêu chảy do nhiệt.\n- Phụ nữ có thai cần hỏi thầy thuốc trước khi dùng.\n- Không ăn nhiều hẹ khi vừa uống rượu; không dùng khi vừa khỏi sốt.\n- Không ăn quá nhiều (dễ cồn cào, nóng rát cổ họng, khó chịu tiêu hóa). Liều tham khảo: lá 20–30 g, hạt 4–12 g, rễ khô 3–9 g/ngày.\n- Trẻ nhỏ bị bệnh, hen suyễn, lỵ, ho kéo dài cần đi khám, không chỉ dựa vào bài thuốc.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế)",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/cay-he-rau-gia-vi-va-mot-so-bai-thuoc-ung-dung-chua-benh-169261205213601515.htm",
+          "https://suckhoedoisong.vn/4-cach-dung-rau-he-chua-benh-169260226113204896.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR1201",
+        "ten": "Sữa bò sắc lá lốt",
+        "rau": "Lá lốt",
+        "nguyen_lieu": [
+          "sữa bò 200 ml",
+          "lá lốt tươi 30 g"
+        ],
+        "cach_lam": "Thái nhỏ lá lốt, sắc cùng sữa, uống khi đói.",
+        "ho_tro": [
+          "đầy trướng bụng, nhiều hơi"
+        ],
+        "luu_y": "- Người âm hư hỏa vượng và thực nhiệt không nên dùng nhiều.\n- Không phù hợp khi đang sốt, nhiệt miệng, táo bón, môi khô hoặc mụn nhọt; Vinmec khuyên không ăn quá 2 lần/tuần vì lá tính ấm.\n- Không đắp hoặc bôi lá lốt tươi trực tiếp lên hậu môn vì dễ kích ứng.\n- Liều thuốc tham khảo: lá tươi 10–20 g, cành nụ khô 2–4 g.\n- [Nguồn yếu, cần thầy thuốc xem] Phụ nữ cho con bú không nên dùng quá nhiều vì có thể làm mất sữa hoặc sữa loãng (chỉ thấy trong bản tóm tắt tìm kiếm, chưa mở toàn văn để đối chiếu).",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/mon-an-thuoc-tu-la-lot-chua-phong-thap-day-truong-bung-169183400.htm",
+          "https://www.vinmec.com/vie/bai-viet/cong-dung-chua-benh-cua-la-lot-vi",
+          "https://giadinh.suckhoedoisong.vn/nhung-dieu-can-tranh-khi-an-la-lot-chua-benh-172150922142824746.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR1202",
+        "ten": "Đầu, chân dê hầm lá lốt",
+        "rau": "Lá lốt",
+        "nguyen_lieu": [
+          "1 đầu dê",
+          "4 chân dê",
+          "lá lốt 30 g",
+          "gừng 30 g",
+          "hạt tiêu 10 g",
+          "hành trắng 50 g",
+          "đậu xị"
+        ],
+        "cach_lam": "Luộc chín đầu và chân dê, thêm các vị còn lại, hầm nhỏ lửa đến nhừ, ăn nhiều lần trong ngày.",
+        "ho_tro": [
+          "cơ thể suy nhược",
+          "tỳ vị hư hàn (đau bụng, ăn kém, phân lỏng)"
+        ],
+        "luu_y": "- Người âm hư hỏa vượng và thực nhiệt không nên dùng nhiều.\n- Không phù hợp khi đang sốt, nhiệt miệng, táo bón, môi khô hoặc mụn nhọt; Vinmec khuyên không ăn quá 2 lần/tuần vì lá tính ấm.\n- Không đắp hoặc bôi lá lốt tươi trực tiếp lên hậu môn vì dễ kích ứng.\n- Liều thuốc tham khảo: lá tươi 10–20 g, cành nụ khô 2–4 g.\n- [Nguồn yếu, cần thầy thuốc xem] Phụ nữ cho con bú không nên dùng quá nhiều vì có thể làm mất sữa hoặc sữa loãng (chỉ thấy trong bản tóm tắt tìm kiếm, chưa mở toàn văn để đối chiếu).",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/mon-an-thuoc-tu-la-lot-chua-phong-thap-day-truong-bung-169183400.htm",
+          "https://www.vinmec.com/vie/bai-viet/cong-dung-chua-benh-cua-la-lot-vi",
+          "https://giadinh.suckhoedoisong.vn/nhung-dieu-can-tranh-khi-an-la-lot-chua-benh-172150922142824746.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR1203",
+        "ten": "Lá lốt nấu canh hoặc xào thịt",
+        "rau": "Lá lốt",
+        "nguyen_lieu": [
+          "lá lốt",
+          "thịt 100 g"
+        ],
+        "cach_lam": "Nấu canh hoặc xào lá lốt với thịt, khoảng 3 lần/tuần.",
+        "ho_tro": [
+          "đau nhức xương khớp khi trời lạnh"
+        ],
+        "luu_y": "- Người âm hư hỏa vượng và thực nhiệt không nên dùng nhiều.\n- Không phù hợp khi đang sốt, nhiệt miệng, táo bón, môi khô hoặc mụn nhọt; Vinmec khuyên không ăn quá 2 lần/tuần vì lá tính ấm.\n- Không đắp hoặc bôi lá lốt tươi trực tiếp lên hậu môn vì dễ kích ứng.\n- Liều thuốc tham khảo: lá tươi 10–20 g, cành nụ khô 2–4 g.\n- [Nguồn yếu, cần thầy thuốc xem] Phụ nữ cho con bú không nên dùng quá nhiều vì có thể làm mất sữa hoặc sữa loãng (chỉ thấy trong bản tóm tắt tìm kiếm, chưa mở toàn văn để đối chiếu).",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Vinmec; Báo Sức khỏe & Đời sống (Bộ Y tế)",
+        "trang": 0,
+        "nguon_url": [
+          "https://www.vinmec.com/vie/bai-viet/cong-dung-chua-benh-cua-la-lot-vi",
+          "https://suckhoedoisong.vn/mon-an-thuoc-tu-la-lot-chua-phong-thap-day-truong-bung-169183400.htm",
+          "https://giadinh.suckhoedoisong.vn/nhung-dieu-can-tranh-khi-an-la-lot-chua-benh-172150922142824746.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR1301",
+        "ten": "Canh mướp đắng nhồi thịt",
+        "rau": "Mướp đắng (khổ qua)",
+        "nguyen_lieu": [
+          "mướp đắng 400–500 g",
+          "thịt nạc xay 150–200 g",
+          "mộc nhĩ 10 g",
+          "hành lá",
+          "gia vị"
+        ],
+        "cach_lam": "Bỏ ruột mướp, nhồi thịt trộn mộc nhĩ và gia vị, nấu canh với 1–1,2 lít nước.",
+        "ho_tro": [
+          "thanh nhiệt, giải độc",
+          "người mệt mỏi, ăn kém mùa nóng"
+        ],
+        "luu_y": "- Phụ nữ mang thai (nhất là 3 tháng đầu) và cho con bú nên tránh: có thể kích thích co bóp tử cung, nguy cơ sảy thai, sinh non.\n- Dùng chung thuốc hạ đường huyết có thể làm tăng nguy cơ hạ đường huyết; người có tiền sử hạ đường huyết cần thận trọng.\n- Người huyết áp thấp, người tỳ vị hư hàn, dương hư nên tránh hoặc hạn chế (dễ đầy hơi, tiêu chảy, đau bụng).\n- Người thiếu men G6PD nên tránh, nhất là chế phẩm có hạt hoặc cô đặc; người sắp phẫu thuật nên ngừng và báo bác sĩ.\n- Không ăn quá 300–400 g/ngày, không dùng liên tục lâu dài; không uống nước ép khi đói. Bài khác khuyên chỉ 2–3 quả/tuần.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/duoc-thien-tu-muop-dang-thanh-nhiet-giai-doc-ho-tro-kiem-soat-duong-huyet-169260505222722425.htm",
+          "https://suckhoedoisong.vn/3-nhom-nguoi-nen-tranh-an-muop-dang-vi-cang-an-cang-co-hai-169251102144725859.htm",
+          "https://www.vinmec.com/vie/bai-viet/muop-dang-co-tac-dung-gi-vi",
+          "https://suckhoedoisong.vn/muop-dang-tot-cho-suc-khoe-the-nao-169260930094745631.htm",
+          "https://suckhoedoisong.vn/muop-dang-giup-thanh-nhiet-giai-doc-169210826065821841.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR1302",
+        "ten": "Canh mướp đắng nấu tôm",
+        "rau": "Mướp đắng (khổ qua)",
+        "nguyen_lieu": [
+          "mướp đắng 300–400 g",
+          "tôm tươi 150 g",
+          "hành lá",
+          "gia vị"
+        ],
+        "cach_lam": "Giã hoặc xay tôm, nấu với 1 lít nước rồi cho mướp đắng vào.",
+        "ho_tro": [
+          "thanh nhiệt, lợi tiểu",
+          "người nóng trong"
+        ],
+        "luu_y": "- Phụ nữ mang thai (nhất là 3 tháng đầu) và cho con bú nên tránh: có thể kích thích co bóp tử cung, nguy cơ sảy thai, sinh non.\n- Dùng chung thuốc hạ đường huyết có thể làm tăng nguy cơ hạ đường huyết; người có tiền sử hạ đường huyết cần thận trọng.\n- Người huyết áp thấp, người tỳ vị hư hàn, dương hư nên tránh hoặc hạn chế (dễ đầy hơi, tiêu chảy, đau bụng).\n- Người thiếu men G6PD nên tránh, nhất là chế phẩm có hạt hoặc cô đặc; người sắp phẫu thuật nên ngừng và báo bác sĩ.\n- Không ăn quá 300–400 g/ngày, không dùng liên tục lâu dài; không uống nước ép khi đói. Bài khác khuyên chỉ 2–3 quả/tuần.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/duoc-thien-tu-muop-dang-thanh-nhiet-giai-doc-ho-tro-kiem-soat-duong-huyet-169260505222722425.htm",
+          "https://suckhoedoisong.vn/3-nhom-nguoi-nen-tranh-an-muop-dang-vi-cang-an-cang-co-hai-169251102144725859.htm",
+          "https://www.vinmec.com/vie/bai-viet/muop-dang-co-tac-dung-gi-vi",
+          "https://suckhoedoisong.vn/muop-dang-tot-cho-suc-khoe-the-nao-169260930094745631.htm",
+          "https://suckhoedoisong.vn/muop-dang-giup-thanh-nhiet-giai-doc-169210826065821841.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR1303",
+        "ten": "Trà mướp đắng",
+        "rau": "Mướp đắng (khổ qua)",
+        "nguyen_lieu": [
+          "mướp đắng khô 10–15 g",
+          "nước sôi 500–700 ml"
+        ],
+        "cach_lam": "Hãm 10–15 phút, uống trong ngày.",
+        "ho_tro": [
+          "thanh nhiệt",
+          "có thể hỗ trợ kiểm soát đường huyết"
+        ],
+        "luu_y": "- Phụ nữ mang thai (nhất là 3 tháng đầu) và cho con bú nên tránh: có thể kích thích co bóp tử cung, nguy cơ sảy thai, sinh non.\n- Dùng chung thuốc hạ đường huyết có thể làm tăng nguy cơ hạ đường huyết; người có tiền sử hạ đường huyết cần thận trọng.\n- Người huyết áp thấp, người tỳ vị hư hàn, dương hư nên tránh hoặc hạn chế (dễ đầy hơi, tiêu chảy, đau bụng).\n- Người thiếu men G6PD nên tránh, nhất là chế phẩm có hạt hoặc cô đặc; người sắp phẫu thuật nên ngừng và báo bác sĩ.\n- Không ăn quá 300–400 g/ngày, không dùng liên tục lâu dài; không uống nước ép khi đói. Bài khác khuyên chỉ 2–3 quả/tuần.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/duoc-thien-tu-muop-dang-thanh-nhiet-giai-doc-ho-tro-kiem-soat-duong-huyet-169260505222722425.htm",
+          "https://suckhoedoisong.vn/3-nhom-nguoi-nen-tranh-an-muop-dang-vi-cang-an-cang-co-hai-169251102144725859.htm",
+          "https://www.vinmec.com/vie/bai-viet/muop-dang-co-tac-dung-gi-vi",
+          "https://suckhoedoisong.vn/muop-dang-tot-cho-suc-khoe-the-nao-169260930094745631.htm",
+          "https://suckhoedoisong.vn/muop-dang-giup-thanh-nhiet-giai-doc-169210826065821841.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR1401",
+        "ten": "Canh cá diếc vỏ bí xanh",
+        "rau": "Bí đao (bí xanh)",
+        "nguyen_lieu": [
+          "1 con cá diếc",
+          "vỏ bí xanh 60 g",
+          "hạt ý dĩ 40 g"
+        ],
+        "cach_lam": "Nấu chung, ăn cả cái lẫn nước, 1 lần/ngày trong 7 ngày.",
+        "ho_tro": [
+          "thủy thũng cấp và mạn tính"
+        ],
+        "luu_y": "- Người thiếu máu, huyết áp thấp hoặc cơ địa hàn không nên dùng.\n- Không ăn sống hoặc uống nước bí sống vì tính xà phòng cao, không tốt cho tiêu hóa; người tỳ vị hư hàn nên nấu chín.\n- Người bệnh thận, phù do thận hoặc phải hạn chế nước, kali cần hỏi bác sĩ, không tự dùng bài lợi tiểu.\n- Người đái tháo đường không tự ý giảm hoặc ngừng thuốc; bí xanh không phải thuốc hạ đường huyết.\n- Phụ nữ có thai, cho con bú chỉ dùng như thực phẩm thông thường, không tự dùng liều dược liệu cao; phù thai kỳ kèm tăng huyết áp, đau đầu, nhìn mờ cần khám ngay. Không cho trẻ dưới 12 tháng dùng mật ong.\n- Nên ăn nhạt; dùng nhiều muối làm giảm tác dụng của bí đao. Liều quả tươi tham khảo 100–150 g/ngày.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế)",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/mot-so-bai-thuoc-dan-gian-chua-benh-tu-bi-xanh-169261119170259618.htm",
+          "https://suckhoedoisong.vn/bi-dao-khong-chi-mat-bo-ma-con-la-thuoc-quy-169220331115732851.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR1402",
+        "ten": "Canh bí xanh đậu đỏ",
+        "rau": "Bí đao (bí xanh)",
+        "nguyen_lieu": [
+          "bí xanh 500 g (giữ vỏ)",
+          "đậu đỏ 100 g"
+        ],
+        "cach_lam": "Ngâm đậu đỏ trước, nấu cùng bí thành canh, ăn cái và uống nước.",
+        "ho_tro": [
+          "phù nhẹ (hỗ trợ)"
+        ],
+        "luu_y": "- Người thiếu máu, huyết áp thấp hoặc cơ địa hàn không nên dùng.\n- Không ăn sống hoặc uống nước bí sống vì tính xà phòng cao, không tốt cho tiêu hóa; người tỳ vị hư hàn nên nấu chín.\n- Người bệnh thận, phù do thận hoặc phải hạn chế nước, kali cần hỏi bác sĩ, không tự dùng bài lợi tiểu.\n- Người đái tháo đường không tự ý giảm hoặc ngừng thuốc; bí xanh không phải thuốc hạ đường huyết.\n- Phụ nữ có thai, cho con bú chỉ dùng như thực phẩm thông thường, không tự dùng liều dược liệu cao; phù thai kỳ kèm tăng huyết áp, đau đầu, nhìn mờ cần khám ngay. Không cho trẻ dưới 12 tháng dùng mật ong.\n- Nên ăn nhạt; dùng nhiều muối làm giảm tác dụng của bí đao. Liều quả tươi tham khảo 100–150 g/ngày.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế)",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/mot-so-bai-thuoc-dan-gian-chua-benh-tu-bi-xanh-169261119170259618.htm",
+          "https://suckhoedoisong.vn/bi-dao-khong-chi-mat-bo-ma-con-la-thuoc-quy-169220331115732851.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR1403",
+        "ten": "Bí xanh nấu cá chép",
+        "rau": "Bí đao (bí xanh)",
+        "nguyen_lieu": [
+          "bí xanh 300–500 g",
+          "cá chép khoảng 200 g",
+          "gừng",
+          "hành",
+          "gia vị"
+        ],
+        "cach_lam": "Nấu cá chín, thêm bí và gừng, đun đến khi mềm.",
+        "ho_tro": [
+          "phù khi mang thai (theo ghi chép dân gian; phù thai kỳ cần được khám)"
+        ],
+        "luu_y": "- Người thiếu máu, huyết áp thấp hoặc cơ địa hàn không nên dùng.\n- Không ăn sống hoặc uống nước bí sống vì tính xà phòng cao, không tốt cho tiêu hóa; người tỳ vị hư hàn nên nấu chín.\n- Người bệnh thận, phù do thận hoặc phải hạn chế nước, kali cần hỏi bác sĩ, không tự dùng bài lợi tiểu.\n- Người đái tháo đường không tự ý giảm hoặc ngừng thuốc; bí xanh không phải thuốc hạ đường huyết.\n- Phụ nữ có thai, cho con bú chỉ dùng như thực phẩm thông thường, không tự dùng liều dược liệu cao; phù thai kỳ kèm tăng huyết áp, đau đầu, nhìn mờ cần khám ngay. Không cho trẻ dưới 12 tháng dùng mật ong.\n- Nên ăn nhạt; dùng nhiều muối làm giảm tác dụng của bí đao. Liều quả tươi tham khảo 100–150 g/ngày.",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế)",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/mot-so-bai-thuoc-dan-gian-chua-benh-tu-bi-xanh-169261119170259618.htm",
+          "https://suckhoedoisong.vn/bi-dao-khong-chi-mat-bo-ma-con-la-thuoc-quy-169220331115732851.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR1501",
+        "ten": "Canh rau cần nấu cá diếc",
+        "rau": "Rau cần (cần ta, cần nước)",
+        "nguyen_lieu": [
+          "rau cần ta",
+          "cá diếc",
+          "cà chua",
+          "ớt"
+        ],
+        "cach_lam": "Nấu canh cá diếc với cà chua, cho rau cần vào khi gần chín.",
+        "ho_tro": [
+          "đau đầu, chóng mặt, hoa mắt",
+          "tăng huyết áp (hỗ trợ)",
+          "khó ngủ"
+        ],
+        "luu_y": "- Không dùng để chữa bệnh cho người huyết áp thấp, người nhiễm giun sán, người vảy nến.\n- Rau trồng ở bờ ao, ruộng dễ nhiễm trứng giun sán; nếu ăn tươi phải rửa kỹ, ngâm nước muối loãng hoặc nhúng nước sôi.\n- Chiết xuất đậm đặc gây độc cấp trên động vật thí nghiệm, nên thận trọng với dạng cô đặc; hỏi bác sĩ trước khi dùng làm thuốc.\n- [Nguồn yếu, cần thầy thuốc xem] Phụ nữ đang hành kinh, người bệnh da liễu, người bụng dạ yếu nên tránh (bài báo không nêu tên chuyên gia).",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Medlatec; Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/mon-an-thuoc-tu-rau-can-169116715.htm",
+          "https://medlatec.vn/tin-tuc/rau-can-ta--mon-an-quen-thuoc-nhieu-cong-dung-khong-phai-ai-cung-biet-s51-n31728/",
+          "https://vinmec.com/en/y-hoc-co-truyen/suc-khoe-thuong-thuc/cong-dung-cua-rau-can-ta-can-nuoc",
+          "https://giadinh.suckhoedoisong.vn/mua-lanh-nguoi-hay-an-rau-can-nhat-dinh-phai-biet-dieu-nay-4-nhom-nguoi-duoc-khuyen-cao-khong-nen-an-172230113184830529.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR1502",
+        "ten": "Rau cần xào thịt bò",
+        "rau": "Rau cần (cần ta, cần nước)",
+        "nguyen_lieu": [
+          "rau cần ta 100–200 g",
+          "thịt bò 50 g",
+          "tỏi",
+          "tiêu",
+          "gia vị"
+        ],
+        "cach_lam": "Xào thịt bò với tỏi, cho rau cần vào xào chín.",
+        "ho_tro": [
+          "hư nhược",
+          "đau đầu chóng mặt",
+          "ăn ngủ kém, mệt mỏi"
+        ],
+        "luu_y": "- Không dùng để chữa bệnh cho người huyết áp thấp, người nhiễm giun sán, người vảy nến.\n- Rau trồng ở bờ ao, ruộng dễ nhiễm trứng giun sán; nếu ăn tươi phải rửa kỹ, ngâm nước muối loãng hoặc nhúng nước sôi.\n- Chiết xuất đậm đặc gây độc cấp trên động vật thí nghiệm, nên thận trọng với dạng cô đặc; hỏi bác sĩ trước khi dùng làm thuốc.\n- [Nguồn yếu, cần thầy thuốc xem] Phụ nữ đang hành kinh, người bệnh da liễu, người bụng dạ yếu nên tránh (bài báo không nêu tên chuyên gia).",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Medlatec; Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/mon-an-thuoc-tu-rau-can-169116715.htm",
+          "https://medlatec.vn/tin-tuc/rau-can-ta--mon-an-quen-thuoc-nhieu-cong-dung-khong-phai-ai-cung-biet-s51-n31728/",
+          "https://vinmec.com/en/y-hoc-co-truyen/suc-khoe-thuong-thuc/cong-dung-cua-rau-can-ta-can-nuoc",
+          "https://giadinh.suckhoedoisong.vn/mua-lanh-nguoi-hay-an-rau-can-nhat-dinh-phai-biet-dieu-nay-4-nhom-nguoi-duoc-khuyen-cao-khong-nen-an-172230113184830529.htm"
+        ],
+        "verification_status": "pending",
+        "phien_ban": 1
+      },
+      {
+        "id": "TAR1503",
+        "ten": "Rau cần xào phổi heo",
+        "rau": "Rau cần (cần ta, cần nước)",
+        "nguyen_lieu": [
+          "rau cần ta",
+          "phổi heo",
+          "thịt heo",
+          "gia vị"
+        ],
+        "cach_lam": "Xào chín cùng nhau.",
+        "ho_tro": [
+          "ho khan, ho do phế âm hư",
+          "miệng khô, sốt chiều"
+        ],
+        "luu_y": "- Không dùng để chữa bệnh cho người huyết áp thấp, người nhiễm giun sán, người vảy nến.\n- Rau trồng ở bờ ao, ruộng dễ nhiễm trứng giun sán; nếu ăn tươi phải rửa kỹ, ngâm nước muối loãng hoặc nhúng nước sôi.\n- Chiết xuất đậm đặc gây độc cấp trên động vật thí nghiệm, nên thận trọng với dạng cô đặc; hỏi bác sĩ trước khi dùng làm thuốc.\n- [Nguồn yếu, cần thầy thuốc xem] Phụ nữ đang hành kinh, người bệnh da liễu, người bụng dạ yếu nên tránh (bài báo không nêu tên chuyên gia).",
+        "nen_an_cho_benh_id": [],
+        "nen_kieng_cho_benh_id": [],
+        "ghi_chu": "",
+        "nguon_sach": "Báo Sức khỏe & Đời sống (Bộ Y tế); Medlatec; Vinmec",
+        "trang": 0,
+        "nguon_url": [
+          "https://suckhoedoisong.vn/mon-an-thuoc-tu-rau-can-169116715.htm",
+          "https://medlatec.vn/tin-tuc/rau-can-ta--mon-an-quen-thuoc-nhieu-cong-dung-khong-phai-ai-cung-biet-s51-n31728/",
+          "https://vinmec.com/en/y-hoc-co-truyen/suc-khoe-thuong-thuc/cong-dung-cua-rau-can-ta-can-nuoc",
+          "https://giadinh.suckhoedoisong.vn/mua-lanh-nguoi-hay-an-rau-can-nhat-dinh-phai-biet-dieu-nay-4-nhom-nguoi-duoc-khuyen-cao-khong-nen-an-172230113184830529.htm"
+        ],
         "verification_status": "pending",
         "phien_ban": 1
       }

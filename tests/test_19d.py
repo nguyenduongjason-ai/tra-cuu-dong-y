@@ -55,9 +55,14 @@ def kho_thu(kho_duyet_duoc):
 def test_du_lieu_mau_id_co_dinh_va_chua_duyet():
     def doc(ten, khoa):
         return json.load(open(os.path.join(ROOT, "data", ten), encoding="utf-8"))[khoa]["records"]
-    mon = doc("thuc_an.json", "food_database")
+    tat_ca_mon = doc("thuc_an.json", "food_database")
+    mon = [m for m in tat_ca_mon if not m["id"].startswith("TAR")]
     assert [m["id"] for m in mon] == ["TA001", "TA002", "TA003", "TA004", "TA005"]
     assert all(m["verification_status"] == "pending" and m["nguon_sach"] == "" and m["trang"] == 0 for m in mon)
+    # Món lấy từ nguồn web (TAR...): có nguồn và link, chưa có trang, chờ bác sĩ duyệt
+    assert all(m["nguon_sach"] and m["nguon_url"] and m["trang"] == 0 and m["verification_status"] == "pending"
+               for m in tat_ca_mon if m["id"].startswith("TAR"))
+    mon = tat_ca_mon
     thuoc = doc("thao_duoc.json", "herb_database")
     assert all(t["trang"] == 0 for t in thuoc if not t["id"].startswith("TDN"))
     # Vị chép từ sách: có nguồn và số trang in, chờ bác sĩ duyệt

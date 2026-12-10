@@ -66,7 +66,10 @@ Dữ liệu lồng một cấp, `records` nằm trong dict con. Mỗi bản ghi 
   lieu_luong, luu_y, nguon_sach, trang, verification_status, hinh}`
 - `data/thuc_an.json`: `{"food_database": {"records": [...]}}`
   Mỗi món: `{id, ten, nen_an_cho_benh_id[], nen_kieng_cho_benh_id[], ghi_chu,
-  nguon_sach, trang, verification_status}`
+  rau, nguyen_lieu[], cach_lam, ho_tro[], luu_y, nguon_sach, trang, nguon_url[], verification_status}`.
+  Món lấy từ nguồn web (id `TAR...`) để `trang = 0` và ghi link trang chứa thông tin vào `nguon_url`.
+  `luu_y` chứa mọi lưu ý của loại rau chính, để câu trả lời về món luôn kèm lưu ý.
+- `data/duoc_lieu_doc.json`: Danh mục dược liệu độc làm thuốc (TT 42/2017/TT-BYT), chưa nối vào app.
 - `data/bai_thuoc.json`: `{"prescription_database": {"records": [...]}}`
   Mỗi bài thuốc là một phương trong sách: `{id, ten, benh_id, muc_benh, chu_tri,
   thanh_phan[], vi_thuoc_id[], cach_dung, luu_y, nguon_sach, trang, verification_status}`.
@@ -80,7 +83,7 @@ bài thuốc. Bài thuốc trỏ về bệnh bằng `benh_id`.
 
 Mỗi bản ghi có `phien_ban` (số nguyên, bản ghi cũ thiếu trường coi là 1). Mỗi lần duyệt / từ chối / sửa thành công, phiên bản tăng 1. Trang admin gửi kèm phiên bản lúc mở form; nếu bản ghi đã bị người khác đổi trước đó, API trả 409 và không ghi gì. Không sửa tay `phien_ban`.
 
-Điều kiện để được duyệt (`verified`): có `ten`, `nguon_sach` không rỗng, `trang` là số nguyên > 0; bệnh thì mọi bài thuốc trong `bai_thuoc_id` phải đã `verified`; bài thuốc thì phải có `chu_tri`, `cach_dung`, ít nhất một vị trong `thanh_phan`, `benh_id` trỏ tới bệnh có thật, và mọi mã trong `vi_thuoc_id` phải có trong `thao_duoc.json` (vị chưa duyệt vẫn được, vì đoạn văn bài thuốc không ghép nội dung vị). Chỉ tài khoản vai trò `bac_si` được duyệt / từ chối / sửa; `admin` chỉ xem. `bac_si` mở lại được cả bản đã duyệt hoặc đã từ chối để sửa; sửa nội dung thì bản ghi quay về `pending`.
+Điều kiện để được duyệt (`verified`): có `ten`, `nguon_sach` không rỗng, `trang` là số nguyên > 0. Riêng món ăn được thay số trang bằng `nguon_url`, là danh sách link `http`/`https` hợp lệ; câu trả lời và danh mục khi đó hiện link thay cho trang. Bệnh thì mọi bài thuốc trong `bai_thuoc_id` phải đã `verified`; bài thuốc thì phải có `chu_tri`, `cach_dung`, ít nhất một vị trong `thanh_phan`, `benh_id` trỏ tới bệnh có thật, và mọi mã trong `vi_thuoc_id` phải có trong `thao_duoc.json` (vị chưa duyệt vẫn được, vì đoạn văn bài thuốc không ghép nội dung vị). Chỉ tài khoản vai trò `bac_si` được duyệt / từ chối / sửa; `admin` chỉ xem. `bac_si` mở lại được cả bản đã duyệt hoặc đã từ chối để sửa; sửa nội dung thì bản ghi quay về `pending`.
 
 Thuốc đang `verified` bị sửa hoặc từ chối thì mọi bệnh đang `verified` có dùng thuốc đó (qua `bai_thuoc_id`) tự về `pending`, phiên bản bệnh tăng 1, bệnh có thêm `ly_do_ve_cho_duyet`. API trả danh sách `benh_bi_ha`, trang admin hiện rõ các bệnh này. Duyệt lại thuốc không tự duyệt lại bệnh: thầy thuốc phải duyệt bệnh riêng.
 
@@ -202,6 +205,7 @@ Menu trang chính gồm **Bài thuốc**, **Bữa ăn hằng ngày**, **Cây & v
 - Bệnh lý: Mất ngủ (BL001), Cảm lạnh (BL002)
 - Thảo dược: Bạc Hà (TD001), Đương Quy (TD002)
 - Món ăn: TA001–TA005 (Rau má, Gừng, Lê, Đỗ Phụ, Cà chua)
+- Món ăn từ nguồn web: TAR0101–TAR1503, 43 món từ 15 loại rau (báo Sức khỏe & Đời sống, Vinmec, Medlatec), chờ thầy thuốc duyệt. Xem `plans/reports/261210-0906-researcher-rau-mon-an-bai-thuoc.md`.
 
 Đây chỉ là dữ liệu MẪU, tất cả đang `pending`, chưa có nguồn sách và trang thật — chưa được dùng để trả lời. Tên bài thuốc / liều lượng trong dữ liệu mẫu chưa được kiểm chứng.
 

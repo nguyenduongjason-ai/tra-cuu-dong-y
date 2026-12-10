@@ -73,9 +73,13 @@ NGUONG_KHOANG_CACH = 0.9
 
 
 def chuoi_nguon(metadata: dict) -> str:
-    """Tạo chuỗi nguồn dạng "Tên sách: X, trang Y" (bỏ trang nếu không có)."""
-    nguon = f"Tên sách: {metadata.get('nguon_sach') or 'Không rõ'}"
+    """Tạo chuỗi nguồn dạng "Tên sách: X, trang Y" (bỏ trang nếu không có).
+    Nguồn web (không có trang): "Nguồn: X, link: ..."."""
     trang = metadata.get('trang') or 0
+    url = (metadata.get('nguon_url') or '').split()
+    if not trang and url:
+        return f"Nguồn: {metadata.get('nguon_sach') or 'Không rõ'}, link: {', '.join(url)}"
+    nguon = f"Tên sách: {metadata.get('nguon_sach') or 'Không rõ'}"
     if trang:
         nguon += f", trang {trang}"
     return nguon
