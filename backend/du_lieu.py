@@ -1,4 +1,4 @@
-"""Kho dữ liệu đông y: file JSON trong data/ là NGUỒN GỐC (source of truth).
+"""Kho dữ liệu Nam Y Trúc Lâm: file JSON trong data/ là NGUỒN GỐC (source of truth).
 
 - Đọc / ghi benh_ly.json, thao_duoc.json, thuc_an.json, bai_thuoc.json, giữ nguyên cấu trúc
   bọc ngoài ({"disease_database": {"records": [...]}}...).

@@ -1,4 +1,4 @@
-# Tra cứu Đông y / Thuốc nam — AI hỏi đáp giọng nói + chữ
+# Nam Y Trúc Lâm — Tra cứu Nam dược / Thuốc nam — AI hỏi đáp giọng nói + chữ
 
 Web/app tra cứu đông y và thuốc nam: người dùng hỏi bằng giọng nói hoặc gõ chữ, hệ thống tìm trong kho sách đã được thầy thuốc duyệt rồi trả lời bằng AI, chạy local trên máy RTX 3060 12GB.
 

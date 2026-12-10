@@ -1,4 +1,4 @@
-"""Task 19C: API cho thầy thuốc / quản trị duyệt và sửa dữ liệu đông y.
+"""Task 19C: API cho thầy thuốc / quản trị duyệt và sửa dữ liệu Nam Y Trúc Lâm.
 
 Quyền:
 - GET  /api/admin/cho-duyet          : admin, bac_si (admin CHỈ xem) — giữ để tương thích
