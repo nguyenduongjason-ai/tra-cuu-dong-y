@@ -34,3 +34,6 @@ data/.tam_*
 
 # Bao cao ra soat bao mat: giu local, khong dua len repo cong khai
 plans/reports/*review-toan-bo-code*.md
+
+# Thu vien tai lieu goc (PDF, OCR): giu local
+reference-library/
