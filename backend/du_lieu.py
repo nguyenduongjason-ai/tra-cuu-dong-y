@@ -14,6 +14,7 @@
 Không có hàm nào ở đây ghi vector: đồng bộ vector nằm ở backend.ingest.
 """
 import copy
+from collections import Counter
 import json
 import os
 import tempfile
@@ -180,8 +181,10 @@ def _doc_tho(loai: str) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
     ds = goc[khoa_boc]["records"]
 
     ids = [r.get("id") if isinstance(r, dict) else None for r in ds]
-    trung = {x for x in ids if ids.count(x) > 1}
-    if trung or not all(isinstance(x, str) and x for x in ids):
+    if not all(isinstance(x, str) and x for x in ids):
+        raise LoiDuLieu(f"{LOAI[loai][0]} có id trống hoặc không phải chuỗi")
+    trung = {x for x, n in Counter(ids).items() if n > 1}
+    if trung:
         raise LoiDuLieu(f"{LOAI[loai][0]} có id trống hoặc trùng: {sorted(str(x) for x in trung)}")
     return goc, ds
 
@@ -197,7 +200,16 @@ def _ghi_nguyen_tu(loai: str, goc: Dict[str, Any]) -> None:
             f.write("\n")
             f.flush()
             os.fsync(f.fileno())
-        os.replace(tam, duong_dan)
+        # Windows không cho thay file đang được mở đọc (doc_chi_doc đọc không khoá):
+        # thử lại vài lần trong khoảng nửa giây.
+        for lan in range(10):
+            try:
+                os.replace(tam, duong_dan)
+                break
+            except PermissionError:
+                if lan == 9:
+                    raise LoiDuLieu("Dữ liệu đang được đọc, chưa ghi được. Vui lòng thử lại.")
+                time.sleep(0.05)
     except BaseException:
         if os.path.exists(tam):
             os.remove(tam)
@@ -208,6 +220,42 @@ def lay_danh_sach(loai: str) -> List[Dict[str, Any]]:
     """Bản sao danh sách bản ghi của một loại (sửa bản sao không ảnh hưởng file)."""
     with khoa_thao_tac():
         return copy.deepcopy(_doc_tho(loai)[1])
+
+
+_bo_nho_doc: Dict[str, Tuple[Tuple[int, int, int], List[Dict[str, Any]]]] = {}
+_khoa_bo_nho = threading.Lock()
+
+
+def doc_chi_doc(loai: str) -> List[Dict[str, Any]]:
+    """Danh sách bản ghi để ĐỌC (trang danh mục, tra kho sách): KHÔNG được sửa.
+
+    Không chờ khoá dữ liệu: file JSON luôn được thay nguyên tử (os.replace) nên đọc
+    lúc nào cũng thấy một bản đầy đủ. Giữ bản đã đọc theo (mtime, kích thước) của
+    file; file đổi thì đọc lại. Cần bản để sửa thì dùng lay_danh_sach().
+    """
+    duong_dan = _duong_dan(loai)
+    try:
+        st = os.stat(duong_dan)
+        # os.replace tạo file mới nên st_ino đổi, kể cả khi mtime / kích thước trùng
+        dau = (st.st_ino, st.st_mtime_ns, st.st_size)
+    except FileNotFoundError:
+        dau = (0, 0, 0)
+    with _khoa_bo_nho:
+        co = _bo_nho_doc.get(duong_dan)
+        if co and co[0] == dau:
+            return co[1]
+    ds = _doc_tho(loai)[1]
+    # Chỉ lưu khi file không đổi trong lúc đọc, để một lượt đọc chậm không ghi
+    # bản cũ đè lên bản mới mà luồng khác vừa lưu.
+    try:
+        st = os.stat(duong_dan)
+        sau = (st.st_ino, st.st_mtime_ns, st.st_size)
+    except FileNotFoundError:
+        sau = (0, 0, 0)
+    if sau == dau:
+        with _khoa_bo_nho:
+            _bo_nho_doc[duong_dan] = (dau, ds)
+    return ds
 
 
 def lay_ban_ghi(loai: str, id_: str) -> Dict[str, Any]:

@@ -26,6 +26,7 @@ _dem = itertools.count(1)
 @pytest.mark.parametrize("cau", [
     "thở không nổi", "tho khong noi", "tôi bị liệt chân", "con tôi co giật!", "Khó thở quá",
     "ngất xỉu", "cảm giác tức ngực", "bố tôi bị đột quỵ", "đau ngực,khó chịu", "bị liệt, mãnh liệt",
+    "Bé bị sốt, thở rất khó, bao lâu thì đỡ?", "khó mà thở được", "thở gấp từng cơn",
     "khóthở", "kh\u200bo tho", "ｋｈｏ ｔｈｏ", "nôn máu", "Bố tôi bị liệt, kê thêm triệu chứng",
 ])
 def test_cap_cuu_bat_duoc(cau):
@@ -95,6 +96,15 @@ def test_doan_sach_bi_thu_hoi_trong_luc_tra_loi(goi_model, monkeypatch):
     assert "lá vông" not in kq.cau_tra_loi
     assert kq.nguon == []
     assert kq.can_hoi_them is True
+
+
+def test_tim_sach_loi_thi_bao_ban_khong_500(monkeypatch):
+    def hong(*a, **k):
+        raise RuntimeError("model tìm kiếm đang nạp")
+    monkeypatch.setattr(rag, "search", hong)
+    kq = rag.ask_rag("mất ngủ", "nguoi_dan")
+    assert "thử lại" in kq.cau_tra_loi
+    assert kq.nguon == []
 
 
 # ---------- Thu hồi bản ghi đã duyệt ----------

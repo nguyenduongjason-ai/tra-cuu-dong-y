@@ -59,9 +59,18 @@ def kiem_tra_cap_cuu(cau_hoi: str) -> bool:
     # So nguyên từ: "liệt" không khớp bên trong một từ khác.
     if any(f" {_chuan_hoa(flag)} " in cau for flag in RED_FLAGS):
         return True
+    # "thở rất khó", "khó mà thở", "thở gấp": chữ "thở" đứng gần chữ báo khó thở.
+    if any(re.search(m, cau) for m in _MAU_KHO_THO):
+        return True
     # Cụm nhiều chữ viết liền ("khóthở"): so sau khi bỏ hết khoảng trắng.
     lien = re.sub(r"[^0-9a-z]", "", cau)
     return any(re.sub(r"[^0-9a-z]", "", _chuan_hoa(f)) in lien for f in RED_FLAGS if " " in f)
+
+
+_MAU_KHO_THO = (
+    r"\btho(?: [a-z]+){0,2} (kho|gap|doc|rit|khong noi|khong duoc|khong ra hoi|hut hoi)\b",
+    r"\bkho(?: [a-z]+){0,2} tho\b",
+)
 
 
 def _chuan_hoa(s: str) -> str:

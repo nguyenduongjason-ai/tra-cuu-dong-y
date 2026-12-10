@@ -148,7 +148,9 @@ python -m http.server 3000
 
 Khi giao diện chạy riêng ở cổng 3000, frontend gọi API ở cổng 8000 của cùng máy (`localhost` hoặc IP mạng nội bộ, để thử trên điện thoại cùng Wi-Fi). Ở mọi địa chỉ khác, như bản thử trên máy ảo, frontend gọi API cùng địa chỉ với giao diện, không cần sửa `app.js`.
 
-Đăng nhập sai PIN quá 10 lần cho một số điện thoại, hoặc quá 30 lần từ một địa chỉ, trong 15 phút thì bị chặn tạm (HTTP 429). Mỗi địa chỉ đăng ký tối đa 20 tài khoản trong 15 phút. Bộ đếm nằm trong bộ nhớ của tiến trình máy chủ, nên chạy một worker uvicorn. Sau tunnel trên chính máy chủ, địa chỉ gốc lấy từ header `CF-Connecting-IP` hoặc `X-Forwarded-For`.
+Để thử trên điện thoại cùng Wi-Fi, chạy máy chủ với `--host 0.0.0.0`.
+
+Đăng nhập bị chặn tạm 15 phút (HTTP 429) khi một số điện thoại sai PIN 10 lần từ cùng một địa chỉ, sai 50 lần từ mọi địa chỉ, hoặc khi một địa chỉ thử quá 30 lần. Người ngoài dò từ một máy vì vậy không khoá được tài khoản thầy thuốc. Mỗi địa chỉ đăng ký tối đa 20 tài khoản trong 15 phút. Bộ đếm nằm trong bộ nhớ của tiến trình máy chủ, nên chạy một worker uvicorn. Sau tunnel trên chính máy chủ, địa chỉ gốc lấy từ header `CF-Connecting-IP` hoặc `X-Forwarded-For`; tunnel phải ghi đè header này, không chuyển tiếp nguyên header từ trình duyệt.
 
 ### Bản thử trên máy ảo Linux
 

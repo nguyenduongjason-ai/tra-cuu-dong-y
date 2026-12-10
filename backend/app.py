@@ -27,6 +27,7 @@ from backend.database import ma_hoa_dia_chi
 from backend.admin import router as admin_router
 import os
 import unicodedata
+from functools import lru_cache
 import uuid
 from starlette.concurrency import run_in_threadpool
 
@@ -42,7 +43,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:8000", "http://localhost:3000"],
     # Giao diện chạy riêng ở cổng 3000 trong mạng nội bộ (thử trên điện thoại cùng Wi-Fi)
-    allow_origin_regex=r"http://(127\.0\.0\.1|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}):3000",
+    allow_origin_regex=r"http://(127\.0\.0\.1|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}):3000",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -52,12 +53,19 @@ app.add_middleware(
 @app.on_event("startup")
 async def startup_event():
     init_db()
+    # Nạp BGE-M3 trong luồng nền: máy chủ nhận yêu cầu ngay, câu hỏi đầu không phải chờ lâu.
+    import threading
+    from backend import embed as _embed
+    nap = getattr(_embed, "nap_truoc", None)
+    if nap:
+        threading.Thread(target=nap, daemon=True).start()
 
 @app.get("/health")
 async def health_check():
     return {"status": "ok"}
 
 
+@lru_cache(maxsize=16384)
 def _chuan_hoa_tim_sach(text: str) -> str:
     text = unicodedata.normalize("NFD", text.casefold().replace("đ", "d"))
     return "".join(char for char in text if not unicodedata.combining(char))
@@ -73,7 +81,7 @@ def tra_cuu_kho_sach(q: str = Query(min_length=1, max_length=160)):
     tim_theo_trang = query.isdecimal()
 
     for loai in ("thuoc", "bai_thuoc"):
-        for record in du_lieu.lay_danh_sach(loai):
+        for record in du_lieu.doc_chi_doc(loai):
             ten = record.get("ten")
             sach = record.get("nguon_sach")
             trang = record.get("trang")
@@ -104,7 +112,7 @@ def danh_muc_nam_duoc(
     """Duyệt tên và nguồn công khai, kể cả mục đang chờ thẩm định."""
     query = _chuan_hoa_tim_sach(q.strip())
     ket_qua = []
-    for record in du_lieu.lay_danh_sach(loai):
+    for record in du_lieu.doc_chi_doc(loai):
         ten = record.get("ten")
         trang_thai = du_lieu.trang_thai(record)
         if not ten or trang_thai == "rejected":
@@ -153,7 +161,7 @@ def danh_muc_nam_duoc(
     trang_ket_qua = ket_qua[offset:offset + limit]
     if trang_ket_qua and loai == "bai_thuoc":
         ten_vi = {
-            x["id"]: x["ten"] for x in du_lieu.lay_danh_sach("thuoc")
+            x["id"]: x["ten"] for x in du_lieu.doc_chi_doc("thuoc")
             if x.get("ten") and du_lieu.trang_thai(x) != "rejected"
         }
         for muc in trang_ket_qua:
@@ -162,7 +170,7 @@ def danh_muc_nam_duoc(
             ))
     if trang_ket_qua and loai == "thuoc":
         theo_vi = {muc["_id"]: [] for muc in trang_ket_qua}
-        for bai in du_lieu.lay_danh_sach("bai_thuoc"):
+        for bai in du_lieu.doc_chi_doc("bai_thuoc"):
             if not bai.get("ten") or du_lieu.trang_thai(bai) == "rejected":
                 continue
             for ma in set(bai.get("vi_thuoc_id") or []):
@@ -246,7 +254,7 @@ async def speech_to_text_endpoint(request: Request, file: UploadFile):
 @app.post("/api/auth/register")
 def register_endpoint(request: RegisterRequest, http: Request, db: Session = Depends(get_db)):
     """Đăng ký bằng số điện thoại + PIN 6 số. Trả token + user_id."""
-    gioi_han.kiem_tra_dang_ky(gioi_han.dia_chi(http))
+    gioi_han.giu_luot_dang_ky(gioi_han.dia_chi(http))
     if not request.phone or not request.phone.strip():
         raise HTTPException(status_code=400, detail="Số điện thoại không được để trống")
     kiem_tra_pin(request.pin)
@@ -272,13 +280,12 @@ def register_endpoint(request: RegisterRequest, http: Request, db: Session = Dep
 def login_endpoint(request: LoginRequest, http: Request, db: Session = Depends(get_db)):
     """Đăng nhập bằng số điện thoại + PIN. Sai PIN trả 401; sai quá nhiều lần trả 429."""
     phone, ip = request.phone.strip(), gioi_han.dia_chi(http)
-    gioi_han.kiem_tra_dang_nhap(phone, ip)
+    ma_luot = gioi_han.giu_luot_dang_nhap(phone, ip)
     kiem_tra_pin(request.pin)
     user = db.query(User).filter(User.phone == phone).first()
     if user is None or not verify_pin(request.pin, user.pin_hash):
-        gioi_han.ghi_dang_nhap_sai(phone, ip)
         raise HTTPException(status_code=401, detail="Số điện thoại hoặc PIN không đúng")
-    gioi_han.dang_nhap_dung(phone)
+    gioi_han.dang_nhap_dung(phone, ip, ma_luot)
     return {"token": tao_token(user.id), "user_id": user.id}
 
 # --- Task 14: hồ sơ người dùng ---

@@ -3,7 +3,7 @@ let currentMode = 'nguoi_dan'; // Mặc định là người dân
 let docThanhTieng = false; // Mặc định không đọc thành tiếng
 // Cùng origin khi giao diện và API chung một địa chỉ (máy ảo, HTTPS).
 // Chạy giao diện riêng bằng `python -m http.server 3000` thì gọi API ở cổng 8000 cùng máy.
-const API_BASE = location.port === '3000' ? `${location.protocol}//${location.hostname}:8000` : '';
+const API_BASE = location.protocol === 'http:' && location.port === '3000' ? `${location.protocol}//${location.hostname}:8000` : '';
 const CAC_CHE_DO = ['nguoi_dan', 'nguoi_lon_tuoi', 'hoc_lam_dong_y'];
 const CAU_CAP_CUU = "Đây có thể là dấu hiệu nguy hiểm. Hãy đi bệnh viện ngay hoặc gọi 115.";
 const CAU_HOI_THEM = "Bạn có thể nói rõ hơn về triệu chứng / tên bệnh / tên thuốc không?";
