@@ -3,7 +3,9 @@
 // phiên bản để backend chặn form cũ ghi đè (409).
 // AN TOÀN: mọi dữ liệu lấy từ API đều hiển thị bằng textContent, không dùng innerHTML.
 
-const API_BASE = "http://localhost:8000";
+// Cùng origin khi giao diện và API chung một địa chỉ (máy ảo, HTTPS).
+// Chạy giao diện riêng bằng `python -m http.server 3000` thì gọi API ở cổng 8000 cùng máy.
+const API_BASE = location.port === '3000' ? `${location.protocol}//${location.hostname}:8000` : '';
 
 const TEN_LOAI = { benh: "Bệnh", thuoc: "Thuốc", mon_an: "Món ăn", bai_thuoc: "Bài thuốc" };
 const TEN_TRANG_THAI = { pending: "Chờ duyệt", verified: "Đã duyệt", rejected: "Đã từ chối", tat_ca: "Tất cả trạng thái" };

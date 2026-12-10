@@ -128,3 +128,11 @@ def kho_duyet_duoc(kho):
         m["trang"] = 100 + i
     _json.dump(goc, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     return kho
+
+
+@pytest.fixture(autouse=True)
+def _xoa_gioi_han_dang_nhap():
+    """Mỗi test bắt đầu với bộ đếm đăng nhập / đăng ký trống."""
+    from backend import gioi_han
+    gioi_han.xoa_het()
+    yield

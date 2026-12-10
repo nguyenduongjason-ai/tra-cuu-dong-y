@@ -7,7 +7,7 @@ from fastapi import FastAPI, Depends, UploadFile, HTTPException, Query, Request 
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from typing import Literal
-from backend import du_lieu
+from backend import du_lieu, gioi_han
 from backend.database import init_db, engine, get_db, hash_pin, verify_pin
 from backend.models import Base, User
 from backend.schemas import AskRequest, AskResponse
@@ -41,6 +41,8 @@ app.include_router(admin_router)  # Task 19C: /api/admin/...
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:8000", "http://localhost:3000"],
+    # Giao diện chạy riêng ở cổng 3000 trong mạng nội bộ (thử trên điện thoại cùng Wi-Fi)
+    allow_origin_regex=r"http://(127\.0\.0\.1|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}):3000",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -242,8 +244,9 @@ async def speech_to_text_endpoint(request: Request, file: UploadFile):
 # --- Task 13: đăng nhập tùy chọn bằng số điện thoại + PIN ---
 
 @app.post("/api/auth/register")
-def register_endpoint(request: RegisterRequest, db: Session = Depends(get_db)):
+def register_endpoint(request: RegisterRequest, http: Request, db: Session = Depends(get_db)):
     """Đăng ký bằng số điện thoại + PIN 6 số. Trả token + user_id."""
+    gioi_han.kiem_tra_dang_ky(gioi_han.dia_chi(http))
     if not request.phone or not request.phone.strip():
         raise HTTPException(status_code=400, detail="Số điện thoại không được để trống")
     kiem_tra_pin(request.pin)
@@ -266,12 +269,16 @@ def register_endpoint(request: RegisterRequest, db: Session = Depends(get_db)):
     return {"token": tao_token(user.id), "user_id": user.id}
 
 @app.post("/api/auth/login")
-def login_endpoint(request: LoginRequest, db: Session = Depends(get_db)):
-    """Đăng nhập bằng số điện thoại + PIN. Sai PIN trả 401."""
+def login_endpoint(request: LoginRequest, http: Request, db: Session = Depends(get_db)):
+    """Đăng nhập bằng số điện thoại + PIN. Sai PIN trả 401; sai quá nhiều lần trả 429."""
+    phone, ip = request.phone.strip(), gioi_han.dia_chi(http)
+    gioi_han.kiem_tra_dang_nhap(phone, ip)
     kiem_tra_pin(request.pin)
-    user = db.query(User).filter(User.phone == request.phone.strip()).first()
+    user = db.query(User).filter(User.phone == phone).first()
     if user is None or not verify_pin(request.pin, user.pin_hash):
+        gioi_han.ghi_dang_nhap_sai(phone, ip)
         raise HTTPException(status_code=401, detail="Số điện thoại hoặc PIN không đúng")
+    gioi_han.dang_nhap_dung(phone)
     return {"token": tao_token(user.id), "user_id": user.id}
 
 # --- Task 14: hồ sơ người dùng ---
