@@ -200,7 +200,7 @@ Test dùng thư mục dữ liệu, DB và vector tạm, không đụng `data/` t
 
 Chi tiết **Bài thuốc** có mục **Nội dung trong sách**. Bản ghi đã duyệt hiển thị phần chép trong kho theo từng trường có sẵn. Với bản ghi chờ duyệt, người đọc vẫn xem được thông tin thư mục và số trang để đối chiếu.
 
-Menu trang chính gồm **Bài thuốc**, **Bữa ăn hằng ngày**, **Cây & vị thuốc**, **Kho sách** và **Hỏi đáp**. Ba mục đầu đọc danh mục từ kho JSON, có tìm kiếm theo tên và phân trang. Bấm vào tên mỗi mục để xem thông tin thư mục có sẵn, như tên khác, mục trong sách, nguồn và trang. Chi tiết bài thuốc hiện tên các vị đã được liên kết trong kho. Chi tiết vị thuốc hiện tối đa tám tên bài có liên kết. Luồng tra cứu kho sách, hỏi đáp và micro nằm trong hai mục tương ứng.
+Menu trang chính gồm **Bài thuốc**, **Bữa ăn hằng ngày**, **Nam dược**, **Kho sách** và **Hỏi đáp**. Ba mục đầu đọc danh mục từ kho JSON, có tìm kiếm theo tên và phân trang. Bấm vào tên mỗi mục để xem thông tin thư mục có sẵn, như tên khác, mục trong sách, nguồn và trang. Chi tiết bài thuốc hiện tên các vị đã được liên kết trong kho. Chi tiết vị thuốc hiện tối đa tám tên bài có liên kết. Luồng tra cứu kho sách, hỏi đáp và micro nằm trong hai mục tương ứng.
 
 - Bệnh lý: Mất ngủ (BL001), Cảm lạnh (BL002)
 - Thảo dược: Bạc Hà (TD001), Đương Quy (TD002)

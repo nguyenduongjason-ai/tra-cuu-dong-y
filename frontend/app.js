@@ -149,7 +149,7 @@ const libraryNext = document.getElementById('libraryNext');
 const libraryLabels = {
     bai_thuoc: ['Bài thuốc', 'Tìm theo tên bài thuốc'],
     mon_an: ['Bữa ăn hằng ngày', 'Tìm theo tên món ăn hoặc nguyên liệu'],
-    thuoc: ['Cây & vị thuốc', 'Tìm theo tên quen thuộc, tên Hán Việt hoặc tên khoa học'],
+    thuoc: ['Nam dược', 'Tìm theo tên quen thuộc, tên Hán Việt hoặc tên khoa học'],
 };
 let librarySection = 'bai_thuoc';
 let libraryOffset = 0;
